@@ -11,7 +11,7 @@ The shuffle is fair. The meanings come from an old tradition, with some jokes ad
 <img src="site/img/m-pack.png" alt="The table: six cards face down, ONE CARD FOR TODAY, and 78 CARDS. DOWN: JUST 22">
 </div>
 
-Plug a joystick into the left port and turn the console on. Press fire to sit down at the table, where six cards lie face down.
+Plug a joystick into the left port and turn the console on. Left and right choose who reads for you: a cheeky reader, a warm one or a mysterious one. Press fire to sit down at the table, where six cards lie face down.
 
 | Control | At the table |
 | --- | --- |
@@ -84,6 +84,7 @@ That makes 780 readings for the 78 cards.
 
 <div class="pair">
 <img src="site/img/m-reader.png" alt="The reader's page: LET ME SEE... CUPS AND MORE CUPS. WHO IS IT ABOUT? NOT MUCH IS TURNED. START WITH WHAT IS. IT ALL ADDS UP TO THE EMPRESS">
+<img src="site/img/m-mystery.png" alt="The same cards and the mysterious reader: THE TABLE IS QUIET. CUPS AND MORE CUPS. ONE OF THEM IS DEEP. LITTLE IS TURNED. WATCH WHAT IS. BEHIND THEM ALL STANDS THE EMPRESS">
 </div>
 
 People who read cards for others do not stop at the last one. They sit back and look at the whole table. So does the cartridge, after three cards or five.
@@ -94,7 +95,22 @@ It speaks a piece at a time. Fire brings the rest at once, and fire again goes o
 2. **One thing more.** All of them the right way up, or none. Two or more people. The same number twice. If there is nothing like that, how many are upside down.
 3. **The card it all adds up to.** Readers have an old trick for this, and you can check it on paper. Add up the numbers on the cards: a major card has its own, an ace is 1, a page is 11, a knight 12, a queen 13 and a king 14. If the answer is over 22, add its digits together. The answer is the number of a major card, and 22 is the Fool. [NUMERON](https://numeron-2600.retroverse.studio/) works in much the same way.
 
-It has four ways to say most of these, so the same kind of table does not always get the same words. It still knows nothing about you. It has only looked at the cards.
+There are four ways to say most of these, so the same kind of table does not always get the same words. The reader still knows nothing about you. It has only looked at the cards.
+
+### Three readers
+
+<div class="pair">
+<img src="site/img/m-voice.png" alt="The title screen, with A MYSTERIOUS READER and FIRE: TAKE A SEAT">
+<img src="site/img/m-warm.png" alt="The same three cards and the warm reader: NOW, LET US SEE. CUPS AND MORE CUPS. LET SOMEBODY FILL YOURS. NOT MUCH IS TURNED. THE REST CAN WAIT. TOGETHER THEY MAKE THE EMPRESS">
+</div>
+
+| Reader | Says of a table full of cups |
+| --- | --- |
+| Cheeky | Cups and more cups. Who is it about? |
+| Warm | Cups and more cups. Let somebody fill yours |
+| Mysterious | Cups and more cups. One of them is deep |
+
+Choose one with left and right on the title screen. The cheeky one is there when you turn the console on. When a reader has finished, left and right ask another about the same cards. All three see the same things and add up to the same card. Only the manner changes, and what each card says on its own stays as it is.
 
 ## The whole reading
 
@@ -124,11 +140,11 @@ It is exactly as wise as tossing three coins. If you find yourself hoping for on
 <img src="site/img/code.png" alt="A QR code in dark blue blocks, filling the television screen">
 </div>
 
-Choose SEND TO MY PHONE. The console works out a QR code and draws it. Point a phone's camera at the screen and open the link. The reading is there as a page, with its cards, everything they said, and what the reader made of them.
+Choose SEND TO MY PHONE. The console works out a QR code and draws it. Point a phone's camera at the screen and open the link. The reading is there as a page, with its cards, everything they said, and what the reader made of them, in the words of the reader you chose. You can ask the other two there as well.
 
 On the page you can write down what you asked, then save the reading or print it. Saved readings are listed there, to open again or delete. Save an archive makes one file of them all, to keep or to load into another browser.
 
-The code holds nothing but the web address, the spread and the cards. The cards come after a # in the link, and a browser does not send that part to the web site. Your question and your saved readings stay in the browser on that phone.
+The code holds nothing but the web address, the spread, the cards and which reader you had. The cards come after a # in the link, and a browser does not send that part to the web site. Your question and your saved readings stay in the browser on that phone.
 
 If the camera will not take it, stand back a little, and turn the brightness of the television down. Fire goes back to the reading.
 
@@ -136,7 +152,7 @@ If the camera will not take it, stand back a little, and turn the brightness of 
 
 | Control | What it does |
 | --- | --- |
-| Left, right | Chooses a spread, then a card |
+| Left, right | Chooses the reader on the title screen, then a spread, then a card. When the reader has finished, asks another |
 | Up, down | Chooses the pack, and later a line of the reading |
 | Fire | Goes on |
 | Fire held, at the table | Shuffles |
@@ -283,7 +299,7 @@ You can test it. Ask a question, turn over three cards, and make them fit. Then 
 
 ## About this cartridge
 
-ARCANON is made by RetroVerse Studios with the help of generative AI models, under the direction of Michael Borck. The models wrote the program, its tests, the readings and this manual, drew the cards, and painted the picture on the box. Michael had the idea, asked for the question, the spreads, a reading that feels like a visit to a reader, the code for a phone and the choice of 22 cards or 78, agreed to the look of the cards, and decides what comes next. [How AI was used](AI-USE.md) has the full account.
+ARCANON is made by RetroVerse Studios with the help of generative AI models, under the direction of Michael Borck. The models wrote the program, its tests, the readings and this manual, drew the cards, and painted the picture on the box. Michael had the idea, asked for the question, the spreads, a reading that feels like a visit to a reader, the code for a phone, the choice of 22 cards or 78 and the choice of reader, agreed to the look of the cards, and decides what comes next. [How AI was used](AI-USE.md) has the full account.
 
 Michael checks the work by playing it, and does not review the code line by line. Automated checks do that job: they turn over every card in every place, and compare every dot and every word. They check the reader's sums too.
 

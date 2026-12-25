@@ -7,13 +7,19 @@ whole table. First what most of the cards are: big ones, or one of the suits, or
 if they are all big, which part of the pack they come from. Then one more thing
 that is worth a remark. Then the cards are added up, as readers do, to one of
 the 22. src/reader.inc and site/report/reading.js follow the same rules.
+
+There are three readers, who see the same things and say them differently. The
+cheeky one's words are here, and the other two's in tools/reader_voices.py.
 """
 import random, sys
 
+import reader_voices
 from font import cells
 
+VOICES = ["CHEEKY", "WARM", "MYSTERIOUS"]
+
 HELLO = ["LET ME SEE...", "NOW, ALL TOGETHER", "WELL, WELL", "HERE IS WHAT I SEE"]
-ADDS, AGAIN = "IT ALL ADDS UP TO", "FIRE: ALL THE CARDS"
+ADDS, ASK, AGAIN = "IT ALL ADDS UP TO", "LEFT, RIGHT: ASK ANOTHER", "FIRE: ALL THE CARDS"
 
 # Four ways to say each. More than half of the cards are:
 MOST = {
@@ -99,9 +105,15 @@ def pairs(text):
     return [tuple(s.strip() for s in ln.split("/")) for ln in text.split("\n")]
 
 
-FIRST = [p for t in MOST.values() for p in pairs(t)]
-SECOND = [p for t in ALSO.values() for p in pairs(t)] + pairs(NUMBERS)
-assert (len(FIRST), len(SECOND)) == (40, 30)
+def voice(HELLO, ADDS, MOST, ALSO, NUMBERS):
+    assert (list(MOST), list(ALSO)) == (list(globals()["MOST"]), list(globals()["ALSO"]))
+    v = {"hello": HELLO, "adds": ADDS, "first": [p for t in MOST.values() for p in pairs(t)],
+         "second": [p for t in ALSO.values() for p in pairs(t)] + pairs(NUMBERS)}
+    assert [len(v[k]) for k in ("hello", "first", "second")] == [4, 40, 30]
+    return v
+
+
+SAYS = [voice(HELLO, ADDS, MOST, ALSO, NUMBERS), voice(**reader_voices.WARM), voice(**reader_voices.MYSTERIOUS)]
 
 
 def adds_to(took):
@@ -139,18 +151,18 @@ def sums_up(took):
     return (all_ >> 4) % 4, 4 * most + all_ % 4, second, adds_to(took)
 
 
-def page(took):
-    """The ten lines of the reader's page."""
+def page(took, voice=0):
+    """The eleven lines of the reader's page."""
     import readings as R
-    h, a, b, c = sums_up(took)
+    (h, a, b, c), says = sums_up(took), SAYS[voice]
     name = list(R.readings())[c]
-    return [HELLO[h], *FIRST[a], *SECOND[b], ADDS, name, *R.readings()[name][0][R.IS], AGAIN]
+    return [says["hello"][h], *says["first"][a], *says["second"][b], says["adds"], name, *R.readings()[name][0][R.IS], ASK, AGAIN]
 
 
 if __name__ == "__main__":
-    for t in HELLO + [ADDS, AGAIN] + [t for p in FIRST + SECOND for t in p]:
+    for t in [ASK, AGAIN] + [t for v in SAYS for t in v["hello"] + [v["adds"]] + [t for p in v["first"] + v["second"] for t in p]]:
         if len(cells(t)) > 24:
             print("too long:", len(cells(t)), t)
     rng = random.Random(3)
     for i in range(int(sys.argv[1]) if len(sys.argv) > 1 else 0):
-        print("\n".join(page([2 * c + rng.randrange(2) for c in rng.sample(range((22, 78)[i % 2]), (3, 5)[i // 2 % 2])])), "\n")
+        print("\n".join(page([2 * c + rng.randrange(2) for c in rng.sample(range((22, 78)[i % 2]), (3, 5)[i // 2 % 2])], i % 3)), "\n")

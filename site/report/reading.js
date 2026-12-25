@@ -1,24 +1,28 @@
 // A reading from its 16 digits: the spread from 1, then three digits for each of
 // five cards. A card is its number times 2, and 1 more if it is upside down. The
-// cartridge's QR code carries the same digits (src/qr.inc, tools/qr.py).
+// cartridge's QR code carries the same digits (src/qr.inc, tools/qr.py). The
+// first card has 200 more for the warm reader, and 400 for the mysterious one.
 import D from "./data.js";
 
-export const spreads = D.spreads, order = D.order, cards = D.cards;
+export const spreads = D.spreads, order = D.order, cards = D.cards, voices = D.reader.voices.map((v) => v.name);
 
-// { spread, cards: [[number, upside down]] }, or null if no cartridge could have dealt it
+// { spread, voice, cards: [[number, upside down]] }, or null if no cartridge could have dealt it
 export function parse(t) {
   if (typeof t !== "string" || !/^[1-9]\d{15}$/.test(t)) return null;
   const spread = +t[0] - 1, s = D.spreads[spread], all = t.slice(1).match(/\d{3}/g).map(Number);
   if (!s) return null;
+  const voice = Math.floor(all[0] / 200);
+  all[0] %= 200;
+  if (voice >= voices.length) return null;
   const n = s.places.length, took = all.slice(0, n);
   if (all.slice(n).some(Boolean) || took.some((c) => c >> 1 >= D.cards.length) || new Set(took.map((c) => c >> 1)).size < n) return null;
-  return { spread, cards: took.map((c) => [c >> 1, c & 1]) };
+  return { spread, voice, cards: took.map((c) => [c >> 1, c & 1]) };
 }
-export const link = (spread, took) => String(spread + 1) + [0, 1, 2, 3, 4].map((i) => String(took[i] ? took[i][0] * 2 + took[i][1] : 0).padStart(3, "0")).join("");
+export const link = (spread, took, voice = 0) => String(spread + 1) + [0, 1, 2, 3, 4].map((i) => String((took[i] ? took[i][0] * 2 + took[i][1] : 0) + (i ? 0 : 200 * voice)).padStart(3, "0")).join("");
 
 // The reader's last words, by the rules of tools/reader.py: { hello, first, second, adds, number, card, words }
-function sumsUp(all) {                      // all: [[number, upside down]]
-  const n = all.length, R = D.reader, most = (counts) => counts.findIndex((v) => 2 * v > n), suit = [0, 0, 0, 0, 0], part = [0, 0, 0], seen = new Set();
+function sumsUp(all, voice) {               // all: [[number, upside down]]
+  const n = all.length, R = D.reader.voices[voice], most = (counts) => counts.findIndex((v) => 2 * v > n), suit = [0, 0, 0, 0, 0], part = [0, 0, 0], seen = new Set();
   let total = 0, key = 0, down = 0, faces = 0, twice = -1;
   for (const [c, d] of all) {
     key += 2 * c + d;
@@ -45,5 +49,5 @@ export function tell(t) {
     const [place, kind] = D.places[s.places[i]][down];
     return { place, card: D.cards[number], number, down: !!down, words: D.words[number][down][kind] };
   });
-  return { spread: s.name, parts, answer: r.spread === 3 ? D.verdicts[parts.filter((p) => !p.down).length] : "", reader: D.reader.for.includes(r.spread) ? sumsUp(r.cards) : null };
+  return { spread: s.name, parts, answer: r.spread === 3 ? D.verdicts[parts.filter((p) => !p.down).length] : "", reader: D.reader.for.includes(r.spread) ? sumsUp(r.cards, r.voice) : null };
 }

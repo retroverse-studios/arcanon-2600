@@ -4,11 +4,12 @@
 ; tools/reader.py, and the words.
 ;
 ; It is said a piece at a time, as a person would. Fire brings the rest at
-; once, and fire again goes on to the whole reading.
+; once, and fire again goes on to the whole reading. Left and right ask another
+; reader, who looks at the same cards.
 
-RHALVES = 20                    ; halves of lines in all
+RHALVES = 22                    ; halves of lines in all
 RBEATS  = 7
-RFIXED  = 64                    ; IT ALL ADDS UP TO, in the second slice of words
+RFIXED  = 64                    ; IT ALL ADDS UP TO, in the second slice of a reader's words
 
         SUBROUTINE
 RdInit  ldx #ROOM5_END-ROOM0-1
@@ -66,7 +67,10 @@ RdInput lda btnNew
         sta nextroom
         lda #SFX_MOVE
         jmp Play0
-.wait   ldx rbeat
+.wait   lda joyNew
+        and #$C0
+        bne .ask
+        ldx rbeat
         cpx #RBEATS
         bcs .rts
         dec rwait
@@ -75,6 +79,22 @@ RdInput lda btnNew
         sta rwait
         inc rbeat
         lda #SFX_RIFF
+        jmp Play0
+.ask    ldx voice
+        asl
+        bcc .left
+        inx
+        cpx #READERS
+        bcc .v
+        ldx #0
+        beq .v
+.left   dex
+        bpl .v
+        ldx #READERS-1
+.v      stx voice
+        lda #5                  ; into this room again
+        sta nextroom
+        lda #SFX_PICK
         jmp Play0
 
 ; What is on the screen by each beat, and the frames after it: hello, the two
@@ -255,7 +275,12 @@ RdSay   lda rsay
         lda RdRow,y
         sta trow
         lda RdSlice,y
-        sta dslice
+        cmp #SL_TELL
+        bcc .slice
+        clc                     ; this reader's two slices
+        adc voice
+        adc voice
+.slice  sta dslice
         ldx RdFrom,y
         lda rline,x
         clc
@@ -274,12 +299,12 @@ RdSay   lda rsay
         lda bk
         jmp FarStr
 
-RdRow   .byte 1, 10, 16, 25, 31, 40, 46, 52, 58, 73
-RdSlice .byte SL_TELL+1, SL_TELL, SL_TELL, SL_TELL+1, SL_TELL+1, SL_TELL+1, SL_NAMES, SL_READ, SL_READ, SL_TELL+1
-RdFrom  .byte 0, 1, 1, 2, 2, 5, 3, 4, 4, 5
-RdAdd   .byte 0, 0, 1, 0, 1, 0, 0, 0, 1, 1
+RdRow   .byte 1, 10, 16, 25, 31, 40, 46, 52, 58, 65, 73
+RdSlice .byte SL_TELL+1, SL_TELL, SL_TELL, SL_TELL+1, SL_TELL+1, SL_TELL+1, SL_NAMES, SL_READ, SL_READ, SL_TELL+1, SL_TELL+1
+RdFrom  .byte 0, 1, 1, 2, 2, 5, 3, 4, 4, 5, 5
+RdAdd   .byte 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 2
 RdBit   .byte 1, 2, 4, 8, 16, 32, 64, 128
 ; By zone, three rows each: hello, the remarks, the adding up, the card and its words.
-RdHue   .byte $0E,$0E,0, $2C,$2C,$2A,$2A,0, $5C,$5C,$5A,$5A,0, $88,$88, $1E,$1E, $1A,$1A,$1A,$1A, 0, $78
+RdHue   .byte $0E,$0E,0, $2C,$2C,$2A,$2A,0, $5C,$5C,$5A,$5A,0, $88,$88, $1E,$1E, $1A,$1A,$1A,$1A, $76, $78
 RdLineLo LINES 80, $F000, 24, <
 RdLineHi LINES 80, $F000, 24, >

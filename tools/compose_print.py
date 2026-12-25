@@ -132,7 +132,7 @@ BLURB = ("Hold the button and think of a question while the cards shuffle. Let g
          "something else again upside down.")
 POINTS = ["All 78 cards, or just the 22 famous ones",
           "Five spreads, with past, present, future",
-          "780 readings, and a reader who sums them up",
+          "780 readings, and a choice of three readers",
           "Send a reading to your phone with a QR code",
           "A shuffle as fair as a real pack's",
           "Predicts nothing. Guaranteed"]

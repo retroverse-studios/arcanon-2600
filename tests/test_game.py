@@ -146,26 +146,32 @@ def one_reading(g, spread, rng, out, deck=None, again=True, all_=None):
         g.press(fire=True)
         if at + 1 < len(places):
             g.ready()
+    voice = g.z("voice")
     if spread in R.READER:
-        reader_page(g, took, say, slow=rng.random() < .3)
+        reader_page(g, took, say, voice=voice, slow=rng.random() < .3)
+        for way in rng.choice(("", "R", "L", "RR", "LLL", "RL")):       # ask another, who has the same cards
+            voice = (voice + (1 if way == "R" else -1)) % 3
+            g.press(way)
+            say("another reader", g.z("voice") == voice)
+            reader_page(g, took, say, voice=voice)
         g.press(fire=True)
-    list_page(g, spread, took, rng, say, again)
+    list_page(g, spread, took, rng, say, again, voice)
     out.append((not bad, f"{name} {[cards_name(c) for c in took]}" + (f": WRONG {bad[:4]}" if bad else "")))
     return took
 
 
-def reader_page(g, took, say, slow=False):
+def reader_page(g, took, say, slow=False, voice=0):
     """What the reader makes of them all: said a piece at a time, or all at once when fire is pressed."""
     g.until(lambda: g.z("room") == 5 and not g.z("clearing") and g.z("nextroom") == 0xFF)
-    rows, want, n = (1, 10, 16, 25, 31, 40, 46, 52, 58, 73), reader.page(took), g.n
+    rows, want, n = (1, 10, 16, 25, 31, 40, 46, 52, 58, 65, 73), reader.page(took, voice), g.n
     if slow:
         g.until(lambda: g.z("rsay") == 2)
-        say("hello comes first", [g.words(r) for r in rows] == want[:1] + [""] * 9)
-        g.until(lambda: g.z("rsay") == 20, 800)
+        say("hello comes first", [g.words(r) for r in rows] == want[:1] + [""] * 10)
+        g.until(lambda: g.z("rsay") == 22, 800)
         say(f"in its own time: {g.n - n} frames", 500 < g.n - n < 650)
     else:
         g.press(fire=True)
-        g.until(lambda: g.z("rsay") == 20, 60)
+        g.until(lambda: g.z("rsay") == 22, 60)
     got = [g.words(r) for r in rows]
     say(f"the reader says {got}, not {want}", got == want)
 
@@ -185,7 +191,7 @@ def card_page(g, place, c, say):
     say(f"what {cards_name(c)} says for {place}: {said}", said == R.reading(card.name, flip, place))
 
 
-def list_page(g, spread, took, rng, say, again):
+def list_page(g, spread, took, rng, say, again, voice):
     places = R.SPREADS[spread][1]
     there = lambda: g.z("room") == 2 and not g.z("clearing") and g.z("ldraw") == 28 and g.z("nextroom") == 0xFF
     g.until(there)
@@ -213,7 +219,7 @@ def list_page(g, spread, took, rng, say, again):
     g.frame()
     say("the phone's line is lit", lit() == [True, False])
     g.press(fire=True)
-    coded(g, spread, took, say)
+    coded(g, spread, took, say, voice)
     g.press(fire=True)
     g.until(there)
     say("the code goes back to its line", g.z("lsel") == len(took) and [g.words(1 + 6 * i) for i in range(10)] == want)
@@ -228,10 +234,10 @@ def list_page(g, spread, took, rng, say, again):
     say("shuffle again", g.z("state") == 0 and not g.z("gone") and not g.z("place"))
 
 
-def coded(g, spread, took, say):
+def coded(g, spread, took, say, voice):
     """The code for a phone: every square of it."""
     g.until(lambda: g.z("room") == 3 and not g.z("clearing") and g.z("qready") and g.z("qstep") == g.sym["QS_DONE"], 120)
-    n, text = qr.SIZES[qr.VERSION][0], qr.number_of(spread, took)
+    n, text = qr.SIZES[qr.VERSION][0], qr.number_of(spread, took, voice)
     say(f"the code for {text}", bytes(g.m.e3ram[g.sym["RAM_QR"]][:6 * n]) == bytes(qr.picture(qr.VERSION, qr.arcanon(text))))
     g.frames(3)
 
@@ -258,6 +264,7 @@ def codes(seed):
         spread = rng.randrange(5)
         hand = [2 * c + rng.randrange(2) for c in rng.sample(range(22 if i % 6 == 5 else 78), 5)] if i else [155, 154, 0, 1, 100]
         poke(g, "spread", spread)
+        poke(g, "voice", i % 3)
         poke(g, "took", *hand)
         poke(g, "nextroom", 3)
         g.until(lambda: g.z("nextroom") == 0xFF)        # the last code has gone
@@ -268,7 +275,7 @@ def codes(seed):
             g.until(lambda: g.z("room") == 2 and not g.z("clearing"))
             poke(g, "nextroom", 3)
             g.until(lambda: g.z("nextroom") == 0xFF)
-        coded(g, spread, hand[:len(R.SPREADS[spread][1])], say)
+        coded(g, spread, hand[:len(R.SPREADS[spread][1])], say, i % 3)
         if i % 3 == 0:
             g.press(**{("select", "reset")[i // 3 % 2]: True})
             g.ready()
@@ -316,18 +323,19 @@ def readers(part):
     g, bad, rng = Game(ROM, SYM), [], random.Random(part)
     say = lambda what, ok: ok or bad.append(what)
     g.ready()
-    must = telling()[part::8]
-    for hand in must + [any_hand(rng) for _ in range(70 - len(must))]:
+    must = [(h, v) for v in range(3) for h in telling()][part::8]
+    for hand, voice in must + [(any_hand(rng), rng.randrange(3)) for _ in range(70 - len(must))]:
         g.n = 100
         poke(g, "spread", 2 if len(hand) == 5 else rng.choice((1, 4)))
         poke(g, "took", *hand)
+        poke(g, "voice", voice)
         poke(g, "nextroom", 5)
         g.until(lambda: g.z("nextroom") == 0xFF)
-        reader_page(g, hand, say)
+        reader_page(g, hand, say, voice=voice)
     g.press(**{("select", "reset")[part % 2]: True})
     g.ready()
     say("RESET and SELECT shuffle again", g.z("state") == 0 and not g.z("gone") and not g.z("place"))
-    out = [(not bad, f"the reader is tools/reader.py's, for 70 hands, {len(must)} of them picked to bring out every line {bad[:2]}")]
+    out = [(not bad, f"the reader is tools/reader.py's, for 70 hands, {len(must)} of them picked to bring out every line of all three readers {bad[:2]}")]
     g.finish(out)
     return out
 
@@ -358,7 +366,7 @@ def standard():
         return [(True, "the codes were not compared with the qrcode library's: it is not here")]
     ok, rng = True, random.Random(1)
     for _ in range(60):
-        text = qr.number_of(rng.randrange(5), [rng.randrange(156) for _ in range(rng.choice((1, 3, 5)))])
+        text = qr.number_of(rng.randrange(5), [rng.randrange(156) for _ in range(rng.choice((1, 3, 5)))], rng.randrange(3))
         q = qrcode.QRCode(qr.VERSION, qrcode.constants.ERROR_CORRECT_M, border=0, mask_pattern=qr.MASK)
         for part, mode in ((qr.SITE, MODE_ALPHA_NUM), ("#", MODE_8BIT_BYTE), (text, MODE_NUMBER)):
             q.add_data(QRData(part.encode(), mode))
@@ -422,7 +430,7 @@ def opening(part):
     settled = lambda: not g.z("icols") and not g.z("ihalf") and not g.z("ibits")
     g.until(lambda: settled() and g.z("iris") == 23)
     seen, words, bad = set(), [], []
-    while g.n < (1000 if not part else 0):
+    while g.n < (1250 if not part else 0):
         g.frame()
         if settled():
             now = g.z("ieye"), g.z("itail")
@@ -437,8 +445,18 @@ def opening(part):
         out.append((not bad and len(seen) >= 6 and {e for e, _ in seen} == set(range(4)), f"the title is its drawing, {len(seen)} ways {bad[:3]}"))
         out.append((sorted(set(words)) == sorted(title.SAY), f"and says {words}"))
         out.append(([g.z("zc", i) for i in range(23)] == title.HUE, "in its own colours"))
+    at, ok = 0, True
+    for way in "RRRLLRR"[part:]:                        # left and right: who reads
+        g.press(way)
+        at = (at + (1 if way == "R" else -1)) % 3
+        g.until(settled)
+        ok &= g.z("voice") == at and (g.words(65), g.words(73)) == (title.READERS[at], title.FIRE)
+        g.frames(5)
+    out.append((ok and g.z("room") == 4, "left and right choose the reader"))
+    g.until(lambda: g.words(65) == title.SAY[0], 260)   # and then the lines take turns again
     g.press(**how)
     g.until(lambda: g.z("room") == 0 and not g.z("clearing"))
+    out.append((g.z("voice") == at, "who is still there at the table"))
     g.ready()
     out.append((g.z("state") == 0, f"{list(how)[0]} goes to the table"))
     turns = set()

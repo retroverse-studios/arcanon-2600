@@ -1,5 +1,5 @@
 // report.html: the digits after the # become the cartridge's reading, and readings are kept on a shelf in the browser.
-import { parse, tell, link, spreads, order, cards } from "./reading.js";
+import { parse, tell, link, spreads, order, cards, voices } from "./reading.js";
 import * as shelf from "./shelf.js";
 
 const KEY = "arcanon-2600-readings", $ = (id) => document.getElementById(id);
@@ -44,6 +44,18 @@ function draw() {
   if (w) {
     const i = el("img", "", { src: `img/card-${String(w.number).padStart(2, "0")}.png`, width: 336, height: 496, alt: "" }), d = el("div");
     d.append(el("h2", "The reader looks at them all"), el("p", `${w.hello}. ${end(w.first)}`), el("p", end(w.second)), el("p", `${w.adds} ${w.card}. ${end(w.words)}`));
+    const a = el("label", "Read by "), c = el("select", "", { id: "voice" });
+    voices.forEach((n, k) => c.append(el("option", `the ${n.toLowerCase()} reader`, { value: k })));
+    c.value = parse(r.cards).voice;
+    c.onchange = () => {                    // the same cards, and another reader: the link changes with it
+      const p = parse(r.cards);
+      shown = { ...shown, asked: $("asked").value, cards: link(p.spread, p.cards, +c.value) };
+      history.replaceState(null, "", "#" + shown.cards);
+      draw();
+      $("voice").focus();
+    };
+    a.append(c);
+    d.append(a);
     $("reader").replaceChildren(d, i);
   }
   $("answer").textContent = t.answer;

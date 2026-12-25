@@ -78,3 +78,11 @@
 - The rules are written three times, in Python, in the cartridge and on the web page, and the tests compare them.
 - In the first version, pressing fire very quickly made the reader talk before it had looked at the cards, and it talked nonsense. A test found that.
 - The shared part of the cartridge had 4 bytes free. The new room needed 6, so the list of spreads was packed tighter to find them. Now there are none.
+
+**Three readers, 2026-12-25.** Asked whether the reader sounded right, or should be warmer or more mysterious, Michael asked whether that could be a setting, or would take more text.
+
+- It takes more text, and there was room: 4K for each new reader. Giving every card's own reading three voices as well would have doubled the cartridge, so that is left for the web version.
+- The rules did not change. A cheeky, a warm and a mysterious reader see the same things in the cards, and there are four ways to say each, as before. The hard part of the mysterious one was to be strange without telling the future.
+- The model had said the choice would sit "next to 22 or 78 cards" on the title screen. That choice is at the table. The reader is chosen on the title, with left and right.
+- Left and right also work when a reader has finished: another one takes the same cards. That was not asked for. It cost a few bytes and makes the three easy to compare.
+- The QR code had no digits to spare. A card's number stops at 155 and has three digits, so the first card has 200 more for the warm reader and 400 for the mysterious one. Links made before still work.

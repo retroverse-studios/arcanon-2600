@@ -220,10 +220,11 @@ def tables(out):
     write(out, VERSION, FIXED, len(FIXED) // 8, 9)
 
 
-def number_of(spread, took):
+def number_of(spread, took, voice=0):
     """The reading as digits: the spread from 1, then each card times 2, and 1 more if it is
-    upside down. 78 cards go up to 155. Places the spread does not have are 000."""
-    return str(spread + 1) + "".join(f"{c:03d}" for c in (list(took) + [0] * 5)[:5])
+    upside down. 78 cards go up to 155. Places the spread does not have are 000. The first
+    card has 200 more for the warm reader and 400 for the mysterious one."""
+    return str(spread + 1) + "".join(f"{c:03d}" for c in ([took[0] + 200 * voice] + list(took[1:]) + [0] * 5)[:5])
 
 
 def link(digits_):

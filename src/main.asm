@@ -24,7 +24,7 @@ SL_QRPATH       = 42            ; and where its squares are
 SL_TITLE        = 43            ; room 4: the title, with its picture
 SL_PAST         = 44            ; to 47: a fifth kind of reading, the past
 SL_READER       = 48            ; room 5: the reader,
-SL_TELL         = 49            ; and 50: what the reader says
+SL_TELL         = 49            ; to 54: what the reader says, two slices for each of three readers
 RAM_CARD        = 1             ; the RAM bank a card is shown from,
 RAM_QR          = 2             ; and the QR code's
 
@@ -90,7 +90,7 @@ ZPEND
         include "reader.inc"
         ECHO "slice 48, the reader:", [$F800 - *]d, "bytes free"
         include "reader_words.inc"
-        ECHO "slice 50, the reader's words:", [$F800 - *]d, "bytes free"
+        ECHO "slice 54, the reader's words:", [$F800 - *]d, "bytes free"
 
         SUBROUTINE              ; the kit's local labels start afresh
         include "kit_fixed.inc"

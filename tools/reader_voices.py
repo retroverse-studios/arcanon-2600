@@ -1,0 +1,160 @@
+"""The warm reader's words and the mysterious one's. The cheeky one's are in tools/reader.py, with the rules.
+
+All three see the same things in the cards, and there are four ways to say each,
+as there. None of them says what will happen.
+"""
+WARM = dict(
+    HELLO=["NOW, LET US SEE", "THANK YOU FOR ASKING", "TAKE YOUR TIME", "HERE THEY ALL ARE"],
+    ADDS="TOGETHER THEY MAKE",
+    MOST={
+        "BIG": """MOSTLY BIG CARDS. THIS / MATTERS TO YOU. GOOD
+                  BIG CARDS, MOSTLY. LET / SOMEBODY HELP YOU
+                  SO MANY BIG CARDS. BE / PROUD THAT YOU ASKED
+                  BIG THINGS ARE ON YOUR / MIND. BREATHE FIRST""",
+        "WANDS": """MOSTLY WANDS. WHAT A / LOT OF GO YOU HAVE
+                    SO MANY WANDS. LOOK / AFTER THAT SPARK
+                    WANDS, MOSTLY. START, / AND REST WHEN TIRED
+                    WANDS AND MORE WANDS. / YOU CARE ABOUT THIS""",
+        "CUPS": """MOSTLY CUPS. YOU HAVE / A GOOD BIG HEART
+                   CUPS AND MORE CUPS. LET / SOMEBODY FILL YOURS
+                   SO MANY CUPS. WHAT YOU / FEEL IS WORTH HEARING
+                   CUPS, MOSTLY. RING / SOMEBODY YOU LOVE""",
+        "SWORDS": """MOSTLY SWORDS. GIVE / YOUR HEAD A REST
+                     SO MANY SWORDS. IT IS / A LOT TO THINK ABOUT
+                     SWORDS, MOSTLY. TALK / TO A FRIEND ABOUT IT
+                     SWORDS AND SWORDS. / SPEAK KINDLY TO YOURSELF""",
+        "PENTACLES": """MOSTLY COINS. YOU WORK / HARD, AND IT SHOWS
+                        COINS AND MORE COINS. / YOU ARE DOING ENOUGH
+                        SO MANY COINS. SMALL / STEPS ARE STEPS TOO
+                        COINS, MOSTLY. HAVE YOU / HAD A PROPER LUNCH?""",
+        "NOTHING": """A BIT OF EVERYTHING. NO / WONDER YOU ARE TIRED
+                      ALL SORTS HERE. START / WITH THE EASY ONE
+                      A MIXED TABLE. THERE IS / ROOM FOR ALL OF IT
+                      THE CARDS ARE A JUMBLE. / THAT IS ALLOWED""",
+        "EARLY": """THESE ARE PEOPLE CARDS. / YOU ARE IN GOOD COMPANY
+                    MOSTLY EARLY CARDS. YOU / NEED NOT KNOW IT ALL
+                    THE FRONT OF THE PACK. / IT IS FINE TO BE NEW
+                    THESE CARDS LOOK OUT. / GO AND SAY HELLO""",
+        "MIDDLE": """THESE CARDS LOOK IN. / BE GENTLE IN THERE
+                     MOSTLY MIDDLE CARDS. / GO SLOWLY. IT IS FINE
+                     THE QUIET CARDS CAME. / SIT WITH THEM A WHILE
+                     THE MIDDLE OF THE PACK. / LOOK HOW FAR YOU CAME""",
+        "LATE": """THESE ARE SKY CARDS. / LOOK UP FOR A BIT
+                   MOSTLY LATE CARDS. YOU / HAVE DONE SO MUCH
+                   THE BACK OF THE PACK. / BE PROUD OF THAT
+                   BIG WEATHER IN THESE. / STAY IN WITH SOMEBODY""",
+        "ALL OVER": """FROM ALL OVER THE PACK. / YOU HAVE LIVED A LOT
+                       A START, A MIDDLE AND / AN END. ALL OF IT YOURS
+                       EARLY CARDS AND LATE. / LET EACH HAVE A TURN
+                       OLD THINGS AND NEW. / THERE IS ROOM FOR BOTH""",
+    },
+    ALSO={
+        "ALL UP": """ALL THE RIGHT WAY UP. / SMILE BACK AT THEM
+                     NOT ONE UPSIDE DOWN. / WELL, THAT IS LOVELY
+                     EVERY CARD IS UPRIGHT. / THEY ARE ON YOUR SIDE
+                     ALL OF THEM FACE YOU. / YOU CAN DO THIS""",
+        "ALL DOWN": """ALL UPSIDE DOWN. NEVER / MIND. SO ARE BATS
+                       EVERY ONE ON ITS HEAD. / HARD DAYS DO HAPPEN
+                       NOT ONE THE RIGHT WAY / UP. IT IS NOT YOUR FAULT
+                       ALL UPSIDE DOWN. IT IS / STUCK, AND IT CAN WAIT""",
+        "DOWN": """MORE DOWN THAN UP. / HAVE A REST FIRST
+                   MOST STAND ON THEIR / HEADS. ASK FOR A HAND
+                   MOSTLY UPSIDE DOWN. / PUT THE KETTLE ON
+                   MORE THAN HALF ARE / TURNED. GO GENTLY""",
+        "UP": """MOSTLY THE RIGHT WAY / UP. YOU ARE DOING WELL
+                 MORE UP THAN DOWN. / TRUST YOURSELF A LITTLE
+                 NOT MUCH IS TURNED. / THE REST CAN WAIT
+                 MOSTLY UPRIGHT. YOU / HAVE GOT THIS""",
+        "FACES": """A LOT OF FACES HERE. / SOME ARE ON YOUR SIDE
+                    THE TABLE IS CROWDED. / SAVE YOURSELF A CHAIR
+                    PEOPLE, AND PEOPLE. / THANK ONE OF THEM
+                    SO MANY FACES. LET ONE / OF THEM HELP YOU""",
+    },
+    NUMBERS="""ACES KEEP TURNING UP. / BE KIND TO BEGINNERS
+               TWOS KEEP TURNING UP. / YOU NEED NOT CHOOSE YET
+               THREES KEEP COMING UP. / YOU HAVE FRIENDS. ASK
+               FOURS KEEP TURNING UP. / GO AND PUT YOUR FEET UP
+               FIVES KEEP TURNING UP. / YOU CAN SAY SORRY FIRST
+               SIXES KEEP TURNING UP. / LET IT BE EASY
+               SEVENS KEEP COMING UP. / THERE IS NO HURRY
+               EIGHTS KEEP COMING UP. / A LITTLE EVERY DAY
+               NINES KEEP TURNING UP. / YOU HAVE COME SO FAR
+               TENS KEEP TURNING UP. / PUT SOME OF IT DOWN""")
+
+MYSTERIOUS = dict(
+    HELLO=["THE TABLE IS QUIET", "LOOK AGAIN, SLOWLY", "LEAN IN A LITTLE", "SO. HERE THEY LIE"],
+    ADDS="BEHIND THEM ALL STANDS",
+    MOST={
+        "BIG": """THE GREAT CARDS CAME. / THEY DID NOT KNOCK
+                  BIG CARDS, MOSTLY. THE / ROOM FEELS SMALLER
+                  SO MANY GREAT CARDS. / SPEAK SOFTLY NEAR THEM
+                  MOSTLY THE BIG ONES. / WHO LET THEM IN?""",
+        "WANDS": """WANDS, MOSTLY. A LIGHT / UNDER A DOOR
+                    SO MANY WANDS. IS THAT / SMOKE?
+                    WANDS AND WANDS. THERE / IS HEAT IN THIS WOOD
+                    MOSTLY WANDS. A SPARK / IS LOOKING FOR STRAW""",
+        "CUPS": """MOSTLY CUPS. THE WATER / KNOWS YOUR FACE
+                   CUPS AND MORE CUPS. / ONE OF THEM IS DEEP
+                   SO MANY CUPS. LISTEN. / THE TIDE IS IN
+                   CUPS, MOSTLY. THE MOON / HAS A HAND IN THIS""",
+        "SWORDS": """MOSTLY SWORDS. THE AIR / HAS GONE THIN
+                     SO MANY SWORDS. ONE OF / THEM IS A MIRROR
+                     SWORDS, MOSTLY. / A WORD HANGS IN THE AIR
+                     SWORDS AND SWORDS. / WHAT HAVE YOU NOT SAID?""",
+        "PENTACLES": """MOSTLY COINS. ROOTS ARE / BUSY IN THE DARK
+                        COINS AND MORE COINS. / EACH HAS TWO FACES
+                        SO MANY COINS. THE / GROUND IS LISTENING
+                        COINS, MOSTLY. A SEED / KEEPS ITS OWN TIME""",
+        "NOTHING": """NO SUIT HOLDS THE TABLE. / THE DOOR IS AJAR
+                      MANY ROADS CROSS HERE. / STAND STILL A MOMENT
+                      THE CARDS DISAGREE. / ONE OF THEM IS SMILING
+                      A MIXED TABLE. THE GAP / IS WHERE TO LOOK""",
+        "EARLY": """THE FIRST CARDS CAME. / THERE IS DEW ON THEM
+                    EARLY CARDS. A CURTAIN, / AND A HAND ON IT
+                    THE FRONT OF THE PACK. / THE INK IS STILL WET
+                    THESE CARDS LOOK OUT. / SOMEBODY LOOKS BACK""",
+        "MIDDLE": """THESE CARDS LOOK IN. / TAKE A LAMP WITH YOU
+                     THE MIDDLE CARDS. A / WELL, AND A LONG ROPE
+                     THE QUIET CARDS CAME. / HEAR HOW QUIET IT IS
+                     HALF WAY THROUGH THE / PACK, THE PATH TURNS""",
+        "LATE": """THE LAST CARDS CAME. / MIND THE STARS
+                   LATE CARDS, MOSTLY. / KEEP A CANDLE BY YOU
+                   THE BACK OF THE PACK. / FEW LIGHTS, ALL BRIGHT
+                   SKY CARDS, MOSTLY. THE / ROOF IS NOT THERE""",
+        "ALL OVER": """FROM ALL OVER THE PACK. / THE CIRCLE IS NOT SHUT
+                       A START, A MIDDLE AND / AN END, ALL AT ONCE
+                       OLD CARDS AND YOUNG. / THEY HAVE MET BEFORE
+                       EARLY CARDS AND LATE. / THE SNAKE HAS ITS TAIL""",
+    },
+    ALSO={
+        "ALL UP": """ALL UPRIGHT. NOTHING IS / HIDDEN. THAT IS ODD
+                     NOT ONE IS TURNED. THEY / WANT TO BE SEEN
+                     EVERY CARD STANDS. THE / LAMP BURNS STEADY
+                     ALL OF THEM FACE YOU. / DO NOT LOOK AWAY""",
+        "ALL DOWN": """ALL UPSIDE DOWN. / WE SEE THEM IN WATER
+                       EVERY ONE IS TURNED. / READ THEM BACKWARDS
+                       NOT ONE IS UPRIGHT. THE / HOUSE IS ASLEEP
+                       ALL TURNED. THE KEY IS / IN THE OTHER POCKET""",
+        "DOWN": """MORE DOWN THAN UP. THE / RIVER IS UNDER ICE
+                   MOST ARE TURNED. THEY / ARE KEEPING A SECRET
+                   MOSTLY UPSIDE DOWN. / THE CLOCK HAS STOPPED
+                   MORE THAN HALF HIDE / THEIR FACES. WAIT""",
+        "UP": """MOSTLY UPRIGHT. A DOOR / STANDS OPEN
+                 MORE UP THAN DOWN. THE / WIND IS BEHIND YOU
+                 LITTLE IS TURNED. / WATCH WHAT IS
+                 MOSTLY THE RIGHT WAY / UP. THE MIST IS THIN""",
+        "FACES": """SO MANY FACES. ONE IS / WEARING YOURS
+                    THE TABLE HAS EYES. / WHO IS WATCHING?
+                    THE COURT HAS COME. / SOMEBODY KNOWS YOU
+                    PEOPLE, AND PEOPLE. ONE / HAS NOT SPOKEN YET""",
+    },
+    NUMBERS="""THE ACE COMES BACK. / A CANDLE, JUST LIT
+               THE TWO COMES BACK. / A ROAD, AND ITS SHADOW
+               THE THREE COMES BACK. / SOMEBODY IS AT THE GATE
+               THE FOUR COMES BACK. / FOUR WALLS AND A LAMP
+               THE FIVE COMES BACK. / THUNDER, A LONG WAY OFF
+               THE SIX COMES BACK. / THE FAR BANK IS CLOSER
+               THE SEVEN COMES BACK. / THERE IS A FALSE DOOR
+               THE EIGHT COMES BACK. / THE WHEEL IS SPINNING
+               THE NINE COMES BACK. / ONE STAIR FROM THE TOP
+               THE TEN COMES BACK. / THE JAR IS FULL""")

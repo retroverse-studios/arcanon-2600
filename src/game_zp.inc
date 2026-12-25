@@ -13,6 +13,7 @@ rnd     ds 4                    ; the dice: 32 bits, never 0
 deck    ds 6                    ; the cards on the table, in order: the card times 2, and 1 if it is upside down
 pick    ds 1                    ; the one that was picked
 spread  ds 1                    ; which spread: 0 to 4
+voice   ds 1                    ; which reader: 0 cheeky, 1 warm, 2 mysterious
 pack    ds 1                    ; 0: the 22 cards. 1: all 78
 place   ds 1                    ; how many of its places have a card
 gone    ds 1                    ; a bit for each card taken from the table

@@ -35,8 +35,9 @@ def data():
         "cards": [titled(n) for n in CARDS],
         "words": [[[small(" ".join(pair)) for pair in way] for way in ways] for ways in CARDS.values()],
         "order": R.ORDER,
-        "reader": {"for": R.READER, "hello": [small(t).rstrip(".") for t in reader.HELLO], "adds": small(reader.ADDS),
-                   "first": [small(" ".join(p)) for p in reader.FIRST], "second": [small(" ".join(p)) for p in reader.SECOND]},
+        "reader": {"for": R.READER, "voices": [{"name": small(n), "hello": [small(t).rstrip(".") for t in v["hello"]], "adds": small(v["adds"]),
+                                                "first": [small(" ".join(p)) for p in v["first"]], "second": [small(" ".join(p)) for p in v["second"]]}
+                                               for n, v in zip(reader.VOICES, reader.SAYS)]},
         "verdicts": [". ".join(small(t) for t in v if t) + "." for v in R.VERDICT],
     }
 
@@ -48,10 +49,11 @@ def cases(n):
         s = i % len(R.SPREADS)
         places = R.SPREADS[s][1]
         took = [2 * c + rng.randrange(2) for c in rng.sample(range(*((0, 22), (0, 78), (22, 78), (0, 78))[i // 5 % 4]), len(places))]
-        out.append({"link": qr.number_of(s, took), "names": [titled(names[c >> 1]) for c in took], "down": [c & 1 for c in took],
+        voice = i // 7 % 3
+        out.append({"link": qr.number_of(s, took, voice), "voice": voice, "names": [titled(names[c >> 1]) for c in took], "down": [c & 1 for c in took],
                     "words": [" ".join(R.reading(names[c >> 1], c & 1, p)) for p, c in zip(places, took)],
                     "answer": " ".join(t for t in R.VERDICT[sum(not c & 1 for c in took)] if t) if s == 3 else "",
-                    "reader": " ".join(reader.page(took)[:-1]) if s in R.READER else ""})
+                    "reader": " ".join(reader.page(took, voice)[:-2]) if s in R.READER else ""})
     return out
 
 

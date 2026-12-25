@@ -16,7 +16,9 @@ FX, PIVOT = 40, 74                              # the middle of the fan, and the
 EYES = ["ahead", "left", "right", "shut"]
 EYE_ROW, EYE_ROWS, EYE_COL = 28, 8, 4           # the rows and the two columns the eyes are in
 TAIL_ROW, TAIL_ROWS, TAIL_COL = 47, 16, 11
-SAY = ["WHAT IS ON YOUR MIND?", "THE CARDS DO NOT KNOW.", "THE DOG MIGHT.", "22 CARDS, OR ALL 78"]
+SAY = ["WHAT IS ON YOUR MIND?", "THE CARDS DO NOT KNOW.", "THE DOG MIGHT.", "22 CARDS, OR ALL 78",
+       "LEFT, RIGHT: YOUR READER"]
+READERS = ["A CHEEKY READER", "A WARM READER", "A MYSTERIOUS READER"]        # when one is chosen
 FIRE = "FIRE: TAKE A SEAT"
 # The eyes: which, and for how many frames.
 LOOKS = [(0, 110), (1, 45), (0, 40), (2, 60), (0, 70), (3, 6), (0, 8), (3, 6)]

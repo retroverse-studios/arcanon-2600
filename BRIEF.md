@@ -25,12 +25,12 @@ There will be a web version too. The cartridge comes first, because its limits d
 - Five spreads: one card, three, past, present and future, five, and yes or no. The player thinks of a question while the cards are shuffled, then picks a card for each place from six on the table.
 - Past, present and future was left out at first, because it sounds like predicting. Michael asked for it, and its third card suggests something to do.
 - A reading for every card in five kinds of place, either way up: 780, two lines each. The future is something to try, because no card says what will happen.
-- The reader, after three cards or five: what most of them are, one remark, and the card they add up to. A yes comes with a help and a no with a snag.
+- The reader, after three cards or five: what most of them are, one remark, and the card they add up to. There are three to choose from, cheeky, warm and mysterious, on the title screen or when one has finished. A yes comes with a help and a no with a snag.
 - The whole reading on one page, to look back over.
-- SEND TO MY PHONE, at the end of a reading: a QR code to `arcanon-2600.retroverse.studio`, and a page there that shows the reading, takes the question, and saves, prints and archives it. The link is 16 digits: the spread, and three for each of five cards. It has room for all 78 cards.
+- SEND TO MY PHONE, at the end of a reading: a QR code to `arcanon-2600.retroverse.studio`, and a page there that shows the reading, takes the question, and saves, prints and archives it. The link is 16 digits: the spread, and three for each of five cards. It has room for all 78 cards, and the reader is in the first card's digits.
 - The same page takes cards from a real pack.
 - A box, labels, a poster of the 22 cards and one of all 78, and the pack itself to print and cut out, eight to a sheet.
-- The cartridge is 128K, with 12 of its 64 slices empty. A Harmony Encore holds 512K. Whether the other flash cartridges run a 3E game of 128K is still to be tested, so the last 64K build, with the 22 cards, is kept in `downloads/`.
+- The cartridge is 128K, with 8 of its 64 slices empty. A Harmony Encore holds 512K. Whether the other flash cartridges run a 3E game of 128K is still to be tested, so the last 64K build, with the 22 cards, is kept in `downloads/`.
 
 ## Next, *proposed*
 

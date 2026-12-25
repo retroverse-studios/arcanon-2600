@@ -2,7 +2,7 @@
 ; cards while the dog wags its tail. tools/title.py draws it.
 ;
 ; The table sends the player here at power on, and after two minutes with
-; nothing touched. Fire runs a rainbow through the cards, and the table is next.
+; nothing touched. Left and right choose the reader. Fire runs a rainbow through the cards, and the table is next.
 ; The eyes and the tail are a few rows each, copied over the picture just after
 ; it has been shown.
 
@@ -80,7 +80,32 @@ TiInput lda icols               ; not while it is dark
 .gone   sta nextroom            ; 0: the table
 .out    rts
 
-.wait   inc itick
+.wait   lda joyNew
+        and #$C0
+        beq .time
+        ldx voice
+        asl
+        bcc .left
+        inx
+        cpx #READERS
+        bcc .v
+        ldx #0
+        beq .v
+.left   dex
+        bpl .v
+        ldx #READERS-1
+.v      stx voice
+        txa
+        clc
+        adc #TI_SAYS+1
+        sta isay                ; the first line says who, and then takes turns again
+        lda #0
+        sta iwait
+        lda #4
+        sta ihalf
+        lda #SFX_MOVE
+        jsr Play0
+.time   inc itick
         lda iris                ; the light comes up
         cmp #TI_ZONES
         bcs .say
@@ -119,15 +144,15 @@ TiInput lda icols               ; not while it is dark
         lda #3
         sta ibits
 .tail   lda itick               ; two seconds still, and two of wagging
-        bpl .out
+        bpl .done
         and #7
-        bne .out
+        bne .done
         lda itail
         eor #1
         sta itail
         lda #3
         sta ibits
-        rts
+.done   rts
 
 ; ---------------------------------------------------------------- colour
 ; The zones light from the ground up, and the name last. After fire a rainbow
@@ -241,6 +266,6 @@ TiEyeLo LINES 8, TiEyes, TI_EYE_ROWS, <
 TiEyeHi LINES 8, TiEyes, TI_EYE_ROWS, >
 TiTailLo LINES 2, TiTails, TI_TAIL_ROWS, <
 TiTailHi LINES 2, TiTails, TI_TAIL_ROWS, >
-TiSayLo LINES TI_SAYS+1, TiWords, 24, <
-TiSayHi LINES TI_SAYS+1, TiWords, 24, >
+TiSayLo LINES TI_SAYS+1+READERS, TiWords, 24, <
+TiSayHi LINES TI_SAYS+1+READERS, TiWords, 24, >
         include "title_pic.inc"

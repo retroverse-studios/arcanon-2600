@@ -10,7 +10,8 @@
 ;
 ; The message is 16 digits: the spread, and three for each of five cards. A
 ; card is its number times 2, and 1 more if it is upside down, so there is room
-; for all 78. A place the spread does not have is 000.
+; for all 78. A place the spread does not have is 000. The first card has 200
+; more for the warm reader, and 400 for the mysterious one.
 ;
 ; The squares are playfield, 4 dots wide and QR_LINES high, solid and dark on
 ; light, because a phone has to read them. The kernel runs from the RAM, beside
@@ -178,6 +179,10 @@ QrDigits
         inc bj
         cpx #QR_DIGITS
         bcc .card
+        lda voice               ; the reader, in the first card's hundreds
+        asl
+        adc qec+1
+        sta qec+1
         rts
 
 ; The bits. First the message's own mark and how many digits, then three digits

@@ -116,10 +116,12 @@ def main(out):
     turn = lambda way: bytes_([R.ORDER[(R.ORDER.index(s) + way) % len(R.ORDER)] for s in range(len(R.ORDER))])
     with open(os.path.join(out, "order.inc"), "w") as f:
         f.write(head + "SpNext\n" + turn(1) + "SpPrev\n" + turn(-1))
-    with open(os.path.join(out, "reader_words.inc"), "w") as f:     # two slices of lines
+    with open(os.path.join(out, "reader_words.inc"), "w") as f:     # two slices of lines for each reader
         flat = lambda ps: "".join(say(t) for p in ps for t in p)
-        f.write(head + "        org SL_TELL * $800\n        rorg $F000\n" + flat(reader.FIRST))
-        f.write("        org (SL_TELL+1) * $800\n        rorg $F000\n" + flat(reader.SECOND) + "".join(say(t) for t in reader.HELLO + [reader.ADDS, reader.AGAIN]))
+        f.write(head + f"READERS = {len(reader.SAYS)}\n")
+        for n, v in enumerate(reader.SAYS):
+            f.write(f"        org (SL_TELL+{2 * n}) * $800\n        rorg $F000\n" + flat(v["first"]))
+            f.write(f"        org (SL_TELL+{2 * n + 1}) * $800\n        rorg $F000\n" + flat(v["second"]) + "".join(say(t) for t in v["hello"] + [v["adds"], reader.ASK, reader.AGAIN]))
     with open(os.path.join(out, "kinds.inc"), "w") as f:
         f.write(head + "KindOf\n" + "".join(f"        .byte {'SL_PAST-SL_READ' if R.KIND[p][flip] == R.WAS else 4 * R.KIND[p][flip]}\n" for p in R.PLACE for flip in (0, 1)))
     with open(os.path.join(out, "list_words.inc"), "w") as f:
@@ -150,7 +152,7 @@ def main(out):
         f.write("TiPic\n" + "".join(bytes_(column(shown[0], n)) for n in range(12)))
         f.write("TiEyes\n" + "".join(bytes_(cut(g, title.EYE_COL + c, title.EYE_ROW, title.EYE_ROWS)) for g in shown for c in (0, 1)))
         f.write("TiTails\n" + "".join(bytes_(cut(g, title.TAIL_COL, title.TAIL_ROW, title.TAIL_ROWS)) for g in tails))
-        f.write("TiWords\n" + "".join(say(t) for t in title.SAY + [title.FIRE]))
+        f.write("TiWords\n" + "".join(say(t) for t in title.SAY + [title.FIRE] + title.READERS))
     lines = [s for s, _ in R.SPREADS] + list(TABLE.values()) + [R.PLACES[p][0] for p in R.PLACE]
     with open(os.path.join(out, "table_words.inc"), "w") as f:
         f.write(head + "".join(f"{name} = {len(R.SPREADS) + n}\n" for n, name in enumerate(TABLE)))

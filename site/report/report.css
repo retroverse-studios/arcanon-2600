@@ -17,6 +17,8 @@
 .part .place { color:var(--gold); margin-top:.7rem; }
 .part .also { color:var(--soft); font-style:italic; margin-bottom:.3rem; }
 #answer { font:400 1.9rem/1.25 var(--disp); color:var(--gold); margin:1.8rem 0 0; }
+#reader label { display:block; margin-top:.9rem; font-weight:700; }
+#reader select { width:auto; max-width:100%; font-weight:400; margin-left:.3rem; }
 .keep { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:.5rem; margin-top:2.2rem; max-width:46rem; }
 .keep label, #lay label { font-weight:700; }
 .keep label { grid-column:1/-1; }
@@ -41,7 +43,7 @@ input:focus-visible, select:focus-visible, .btn:focus-visible, a:focus-visible {
   .keep input { grid-column:1/-1; }
 }
 @media print {
-  .notice, .keep, #shelf, #make { display:none; }
+  .notice, .keep, #reader label, #shelf, #make { display:none; }
   .part img { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
   #parts, #parts[data-n="5"] { gap:5mm; }
 }

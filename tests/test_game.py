@@ -7,7 +7,9 @@ are turned over, both ways up, in all five places of the five-card spread, and
 every dot, ink and paper is compared with the drawing, and every word with the
 readings. The other spreads, the answers to yes or no, and the page with the
 whole reading are played through too. The shuffle is run 12,000 times to see
-that every card is as likely in every place. Then buttons at random, and the
+that every card is as likely in every place. The QR code is made for readings of
+all 78 cards, those still to come among them, and every square compared with
+tools/qr.py, which is compared with another QR maker. Then buttons at random, and the
 checks every kit cartridge owes: every frame 262 lines, no stray read or
 write, the stack clear.
 """
@@ -18,7 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kit", "tools"))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from labtest import Lab, report     # noqa: E402
-import cards, data                  # noqa: E402, E401
+import cards, data, qr              # noqa: E402, E401
 import readings as R                # noqa: E402
 from font import G, uncells         # noqa: E402
 
@@ -126,11 +128,7 @@ def one_reading(g, spread, rng, out, deck=None, again=True):
         g.press(fire=True)
         if at + 1 < len(places):
             g.ready()
-    if len(places) == 1:
-        g.ready()
-        say("one card goes back to the table", g.z("state") == 0 and not g.z("gone"))
-    else:
-        list_page(g, spread, took, rng, say, again)
+    list_page(g, spread, took, rng, say, again)
     out.append((not bad, f"{name} {[cards_name(c) for c in took]}" + (f": WRONG {bad[:4]}" if bad else "")))
     return took
 
@@ -152,7 +150,7 @@ def card_page(g, place, c, say):
 
 def list_page(g, spread, took, rng, say, again):
     places = R.SPREADS[spread][1]
-    there = lambda: g.z("room") == 2 and not g.z("clearing") and g.z("ldraw") == 28
+    there = lambda: g.z("room") == 2 and not g.z("clearing") and g.z("ldraw") == 28 and g.z("nextroom") == 0xFF
     g.until(there)
     want = [t for p, c in zip(places, took) for t in (R.PLACES[p][1 + (c & 1)], DECK[c >> 1].name)]
     if spread == 3:
@@ -171,11 +169,98 @@ def list_page(g, spread, took, rng, say, again):
         g.press(fire=True)
         g.until(there)
         say("back to the same line", g.z("lsel") == n)
+    lit = lambda: [g.z("zc", z) == 0x0E for z in (21, 22)]
+    way = rng.choice("UD")
     while g.z("lsel") != len(took):
-        g.press("D")
+        g.press(way)
+    g.frame()
+    say("the phone's line is lit", lit() == [True, False])
+    g.press(fire=True)
+    coded(g, spread, took, say)
+    g.press(fire=True)
+    g.until(there)
+    say("the code goes back to its line", g.z("lsel") == len(took) and [g.words(1 + 6 * i) for i in range(10)] == want)
+    g.press("D")
+    g.frame()
+    say("the last line is lit", lit() == [False, True] and g.z("lsel") == len(took) + 1)
+    g.press("D")
+    say("and down from it is the first", g.z("lsel") == 0)
+    g.press("U")
     g.press(fire=True)
     g.ready()
     say("shuffle again", g.z("state") == 0 and not g.z("gone") and not g.z("place"))
+
+
+def coded(g, spread, took, say):
+    """The code for a phone: every square of it."""
+    g.until(lambda: g.z("room") == 3 and not g.z("clearing") and g.z("qready") and g.z("qstep") == g.sym["QS_DONE"], 120)
+    n, text = qr.SIZES[qr.VERSION][0], qr.number_of(spread, took)
+    say(f"the code for {text}", bytes(g.m.e3ram[g.sym["RAM_QR"]][:6 * n]) == bytes(qr.picture(qr.VERSION, qr.arcanon(text))))
+    g.frames(3)
+
+
+def codes(seed):
+    """Any reading at all, put in the cartridge's hands, those of the 56 cards to come too; and every way out."""
+    g, bad, rng = Game(ROM, SYM), [], random.Random(seed)
+    say = lambda what, ok: ok or bad.append(what)
+    g.ready()
+    needs, took = ("QrCopy", "QrDigits", "QrBits", "QrByte"), {}
+    at, step, now = {g.sym[k] & 0xFFFF: k for k in needs}, g.m.step, []
+
+    def timing():
+        m = g.m
+        if not now and m.pc in at and g.z("room") == 3:
+            now.extend((at[m.pc], m.clk, m.sp))
+        step()
+        if now and m.sp > now[2]:
+            took[now[0]] = max(took.get(now[0], 0), m.clk - now[1])
+            now.clear()
+    g.m.step = timing
+    poke = lambda name, *v: [g.m.ram.__setitem__((g.sym[name] & 0x7F) + i, b) for i, b in enumerate(v)]
+    for i in range(24):
+        g.n = 100
+        spread = rng.randrange(4)
+        hand = [2 * c + rng.randrange(2) for c in rng.sample(range(22 if i % 6 == 5 else 78), 5)] if i else [155, 154, 0, 1, 100]
+        poke("spread", spread)
+        poke("took", *hand)
+        poke("nextroom", 3)
+        g.until(lambda: g.z("nextroom") == 0xFF)        # the last code has gone
+        if i % 6 == 5:                                  # out before it is finished, and in again
+            g.until(lambda: g.z("room") == 3 and not g.z("clearing"))
+            g.frames(rng.randrange(30))
+            g.press(fire=True)
+            g.until(lambda: g.z("room") == 2 and not g.z("clearing"))
+            poke("nextroom", 3)
+            g.until(lambda: g.z("nextroom") == 0xFF)
+        coded(g, spread, hand[:len(R.SPREADS[spread][1])], say)
+        if i % 3 == 0:
+            g.press(**{("select", "reset")[i // 3 % 2]: True})
+            g.ready()
+            say("RESET and SELECT start again", g.z("state") == 0 and not g.z("gone") and not g.z("place") and not g.z("review"))
+    out = [(not bad, f"24 codes for a phone, any of 78 cards {bad[:3]}")]
+    at_ = g.sym["SL_QR"] * 2048 + (g.sym["QrNeed"] & 0x7FF)
+    ask = dict(zip(("QrCopy", "", "QrDigits", "QrBits", "QrByte"), g.rom[at_:at_ + 5]))
+    out += [(took[k] <= (ask[k] - 1) * 64, f"{k} takes {took[k]} cycles at most, and asks for {ask[k] * 64}") for k in needs]
+    g.finish(out)
+    return out
+
+
+def standard():
+    """tools/qr.py against another maker of QR codes, if this computer has it."""
+    try:
+        import qrcode
+        from qrcode.util import MODE_8BIT_BYTE, MODE_ALPHA_NUM, MODE_NUMBER, QRData
+    except ImportError:
+        return [(True, "the codes were not compared with the qrcode library's: it is not here")]
+    ok, rng = True, random.Random(1)
+    for _ in range(60):
+        text = qr.number_of(rng.randrange(4), [rng.randrange(156) for _ in range(rng.choice((1, 3, 5)))])
+        q = qrcode.QRCode(qr.VERSION, qrcode.constants.ERROR_CORRECT_M, border=0, mask_pattern=qr.MASK)
+        for part, mode in ((qr.SITE, MODE_ALPHA_NUM), ("#", MODE_8BIT_BYTE), (text, MODE_NUMBER)):
+            q.add_data(QRData(part.encode(), mode))
+        q.make(fit=False)
+        ok &= [[bool(v) for v in r] for r in q.get_matrix()] == qr.arcanon(text)
+    return [(ok, "60 codes from tools/qr.py are the qrcode library's, square for square")]
 
 
 def fives(part):
@@ -264,7 +349,8 @@ if __name__ == "__main__":
         fairs = [pool.submit(fair, s) for s in range(8)]        # the longest first
         plays = [pool.submit(fives, p) for p in range(11)] + [pool.submit(others, p) for p in range(3)]
         wild = [pool.submit(anyhow, s) for s in range(4)]
-        for t in plays + wild:
+        made = [pool.submit(standard)] + [pool.submit(codes, s) for s in range(3)]
+        for t in plays + made + wild:
             results += t.result()
         seen, pairs, twice = [[0] * 44 for _ in range(6)], {}, 0
         for f in fairs:

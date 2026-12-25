@@ -1,7 +1,8 @@
 ; list.inc: the whole reading on one page. The kit's room 2.
 ;
 ; A place and its card on two lines, for each place in the spread. Up and down
-; choose one, and fire looks at the card again. The last line shuffles again.
+; choose one, and fire looks at the card again. The last two lines are the code
+; for a phone, and shuffling again.
 ; Yes or no has its answer here: how many of the three cards came up the right
 ; way. Three cards are as fair a coin as any.
 
@@ -53,7 +54,8 @@ LsInput lda btnNew
         txa
         ldy spread
         cmp SpreadN,y
-        beq .again
+        beq .send
+        bcs .again
         stx at                  ; look at it again
         lda took,x
         sta pick
@@ -62,6 +64,12 @@ LsInput lda btnNew
         sta nextroom
         lda #SFX_PICK
         jmp Play0
+.send   stx at                  ; the code comes back to this line
+        lda #1
+        sta review
+        lda #3
+        sta nextroom
+        rts
 .again  lda #0
         sta place
         sta gone
@@ -77,13 +85,15 @@ LsInput lda btnNew
         beq .up
         txa                     ; down
         inx
-        cmp SpreadN,y
-        bne .set
+        cmp SpreadN,y           ; carry: past the cards, unless on the phone's line
+        beq .set
+        bcc .set
         ldx #0
         beq .set
 .up     dex
         bpl .set
         ldx SpreadN,y
+        inx
 .set    stx lsel
         lda #SFX_MOVE
         jmp Play0
@@ -112,16 +122,18 @@ LsCols  ldx #Z_SAY-1
 .put    sta zc,x
         dex
         bpl .z
-        ldy spread
+        ldy spread              ; the two lines at the bottom
         lda lsel
-        cmp SpreadN,y
-        lda #$78
-        bcc .b
+        sec
+        sbc SpreadN,y
+        ldx #$78
+        stx zc+Z_SAY
+        stx zc+Z_SAY+1
+        bcc .rts
+        tax                     ; 0 or 1
         lda #$0E
-.b      sta zc+Z_SAY
-        lda #$74
-        sta zc+Z_SAY+1
-        rts
+        sta zc+Z_SAY,x
+.rts    rts
 .hue    .byte $76, $8A, $2C, $0E ; the place, the card, and both when chosen
 
 ; LsSay: the next half of a line, or nothing if this spread has no such line.

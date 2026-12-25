@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&family=Marcellus&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>if (/^#\d{16}$/.test(location.hash)) location.replace("report.html" + location.hash);</script>
 </head>
 <body>
 
@@ -26,6 +27,7 @@
   <nav>
     <a href="#play">Play</a>
     <a href="#spreads">Spreads</a>
+    <a href="report.html">Readings</a>
     <a href="#cards">The cards</a>
     <a href="#history">History</a>
     <a href="ai-use.html">How made</a>
@@ -72,7 +74,7 @@
         <tr><td>Left, right</td><td>Choose a spread, then a card</td></tr>
         <tr><td>Hold fire</td><td>Shuffle, while you think of your question</td></tr>
         <tr><td>Fire</td><td>Turn a card over, then read it</td></tr>
-        <tr><td>Up, down</td><td>At the end, choose a card to look at again</td></tr>
+        <tr><td>Up, down</td><td>At the end, choose a card to look at again, or send the reading to a phone</td></tr>
         <tr><td>RESET</td><td>Start again</td></tr>
       </table>
       <div class="switches" role="group" aria-label="Console switches">
@@ -90,7 +92,7 @@
   <div class="three">
     <figure><img src="img/think.png" width="640" height="424" loading="lazy" alt="THINK OF YOUR QUESTION. LET GO WHEN READY, under six cards in rainbow colours"><figcaption><b>Think of your question</b>The cards shuffle for as long as you hold the button. However long that is, every card is as likely as any other.</figcaption></figure>
     <figure><img src="img/star.png" width="640" height="424" loading="lazy" alt="The Star, drawn in bright blocks. POUR SOME OUT. THERE IS MORE"><figcaption><b>Turn them over</b>Pick a card for each place. It turns over slowly, and it may be upside down, which changes what it says.</figcaption></figure>
-    <figure><img src="img/yes.png" width="640" height="424" loading="lazy" alt="Three cards and their answers. TWO OF THREE SAY YES. IT LEANS TO YES"><figcaption><b>See the whole reading</b>It ends on one page. This one was a yes or no question, and it is as fair as tossing three coins.</figcaption></figure>
+    <figure><img src="img/yes.png" width="640" height="424" loading="lazy" alt="Three cards and their answers. TWO OF THREE SAY NO. IT LEANS TO NO"><figcaption><b>See the whole reading</b>It ends on one page. This one was a yes or no question, and it is as fair as tossing three coins.</figcaption></figure>
   </div>
   <table class="controls" style="margin-top:2rem;max-width:46rem">
     <tr><td>One card</td><td>For today</td></tr>
@@ -98,6 +100,17 @@
     <tr><td>Five cards</td><td>The heart of it, what is behind it, what helps, the snag, a suggestion</td></tr>
     <tr><td>Yes or no</td><td>Three cards. The right way up says yes, and upside down says no</td></tr>
   </table>
+</section>
+
+<section id="phone">
+  <h2>Take it with you</h2>
+  <div class="phone">
+    <img src="img/code.png" width="640" height="424" loading="lazy" alt="A QR code in dark blue blocks, filling the television screen">
+    <div class="prose">
+      <p>At the end of a reading, choose SEND TO MY PHONE. The console works out a QR code and draws it. Point a phone at the screen and the reading opens as a page, with its cards and all they said.</p>
+      <p>Write down what you asked, if you like, then save it or print it. Readings stay in your own browser. You can also lay out cards from a real pack there. <a href="report.html">Your readings</a></p>
+    </div>
+  </div>
 </section>
 
 <section id="cards">

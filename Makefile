@@ -14,7 +14,7 @@ all: $(ROM)
 $(GEN)/font.inc: tools/font.py $(KIT)/tools/make_font.py
 	@mkdir -p $(GEN)
 	$(PY) tools/font.py $@
-$(GEN)/cards.inc: tools/data.py tools/font.py tools/cards.py tools/readings.py
+$(GEN)/cards.inc: tools/data.py tools/font.py tools/cards.py tools/readings.py tools/qr.py
 	@mkdir -p $(GEN)
 	$(PY) tools/data.py $(GEN)
 
@@ -25,6 +25,14 @@ $(ROM): $(SRC) $(GEN)/font.inc $(GEN)/cards.inc
 test: $(ROM)
 	$(PY) $(KIT)/tools/vendor.py --check .
 	$(PY) tests/test_game.py
+	$(MAKE) test-report
+
+# The web page's readings, in site/report/, against the same Python. Needs Node.
+test-report:
+	@mkdir -p build
+	$(PY) tools/web_data.py build/data.js
+	cmp build/data.js site/report/data.js
+	node tests/test_report.mjs
 
 # The web page's copies of the ROM and the cards, and its document pages. Needs
 # Pillow, pandoc, Chrome and the studio's landing-kit beside this folder.
@@ -32,8 +40,9 @@ site: $(ROM)
 	cp $(ROM) site/$(NAME).bin
 	cp $(ROM) downloads/$(NAME).bin
 	$(PY) tools/site_art.py
+	$(PY) tools/web_data.py site/report/data.js
 	node ../landing-kit/pages.mjs
 	node ../landing-kit/pages.mjs check
 
-.PHONY: all test site
+.PHONY: all test test-report site
 .DELETE_ON_ERROR:

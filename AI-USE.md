@@ -1,19 +1,20 @@
 # How AI was used
 
-ARCANON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-25: the cards, the spreads, the readings and the web page.
+ARCANON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-25: the cards, the spreads, the readings, the QR code and the web page.
 
 ## What generative AI models did
 
 - **The brief.** Suggested the shuffle, the fan of cards, the upside-down cards and the name, and wrote [`BRIEF.md`](BRIEF.md).
 - **The code.** Wrote the program and the display that draws a card.
 - **The spreads.** Chose the places in each, and the way yes or no is answered.
+- **The code for a phone.** Fitted ASTRON's routine that makes a QR code on the console to this cartridge, and wrote the web page that shows, saves and prints a reading.
 - **The pictures.** Drew the cards and the name, as shapes and dots in a Python program. An image model painted the Fool at the top of the web page: [`art/README.md`](art/README.md) has the words it was given.
 - **The words.** Wrote the 176 readings, the web page, with its short history of tarot, and the documents here.
 - **The tests.** Wrote them, and ran them.
 
 ## What I did
 
-I asked for a tarot cartridge to go with NUMERON and ASTRON, and for a better name than "tarot". I agreed to ARCANON, asked for the disclaimer, and asked for earlier programs to be credited. I approved the look of the first three cards. I asked for the player to think of a question and draw three to five cards to answer it, and for different layouts. I asked for the web page to tell some of the history and to explain the major and minor arcana.
+I asked for a tarot cartridge to go with NUMERON and ASTRON, and for a better name than "tarot". I agreed to ARCANON, asked for the disclaimer, and asked for earlier programs to be credited. I approved the look of the first three cards. I asked for the player to think of a question and draw three to five cards to answer it, and for different layouts. I asked for a QR code at the end of a reading, as NUMERON and ASTRON have. I asked for the web page to tell some of the history and to explain the major and minor arcana.
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
@@ -26,7 +27,9 @@ I have followed the Atari 2600 scene for years and I am not an expert on this ma
 ## How the work is checked
 
 - I check the work by playing it. I do not review the code line by line; the automated checks below do that job.
-- `make test` runs the cartridge in a model of the console's processor and plays it with the joystick. It turns over all 22 cards, both ways up, in every place of the five-card spread, and compares every dot, colour and word with the drawings and the readings. It plays the other spreads through too. It shuffles 12,000 times and checks that every card is as likely in every place. It presses buttons at random, and checks that every frame is 262 lines.
+- `make test` runs the cartridge in a model of the console's processor and plays it with the joystick. It turns over all 22 cards, both ways up, in every place of the five-card spread, and compares every dot, colour and word with the drawings and the readings. It plays the other spreads through too. It shuffles 12,000 times and checks that every card is as likely in every place. It makes the QR code for readings of any of 78 cards and compares every square with a Python version, which is compared with a well-known QR library. It presses buttons at random, and checks that every frame is 262 lines.
+- It also compares the web page's words with the cartridge's on 2,000 readings, and tries the shelf that saves them.
+- The Mac's own QR reader read the code from an emulator's screen for all four spreads.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/arcanon-2600/issues) or send a pull request.
 

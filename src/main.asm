@@ -4,7 +4,8 @@
 ; Built on the lab kit (kit/KIT.md): a 3E cartridge of 2K ROM slices with 1K
 ; banks of RAM. The table, where cards are shuffled and picked, is the kit's
 ; room 0. A card, large, is room 1, with a kernel of its own in the fixed
-; slice. The whole reading, on one page, is room 2. tools/data.py makes the
+; slice. The whole reading, on one page, is room 2, and the QR code that takes it
+; to a phone is room 3. tools/data.py makes the
 ; pictures and the words.
 
         processor 6502
@@ -17,7 +18,10 @@ SL_DECK         = 3             ; to 8: the cards' pictures, four to a slice, an
 SL_READ         = 9             ; to 13: the readings, 42 to a slice
 SL_NAMES        = 13            ; and after the last of them the names of the cards and the places
 SL_LIST         = 14            ; room 2: the whole reading
-RAM_CARD        = 1             ; the RAM bank a card is shown from
+SL_QR           = 15            ; room 3: the QR code,
+SL_QRPATH       = 16            ; and where its squares are
+RAM_CARD        = 1             ; the RAM bank a card is shown from,
+RAM_QR          = 2             ; and the QR code's
 
 KIT_SCANLINES   = 1             ; a picture that does not flicker
 KIT_NO_MULTIPLY = 1
@@ -62,6 +66,13 @@ ZPEND
         rorg $F000
         include "list.inc"
         ECHO "slice 14, the reading:", [$F800 - *]d, "bytes free"
+
+        include "qr.inc"
+        ECHO "slice 15, the QR code:", [$F800 - *]d, "bytes free"
+        org SL_QRPATH * $800
+        rorg $F000
+        include "qr_path.inc"
+        ECHO "slice 16, its squares:", [$F800 - *]d, "bytes free"
 
         SUBROUTINE              ; the kit's local labels start afresh
         include "kit_fixed.inc"

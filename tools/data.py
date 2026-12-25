@@ -4,13 +4,13 @@
 """
 import os, sys
 
-import cards, readings as R
+import cards, qr, readings as R
 from font import cells
 
 # The table's own lines. Four spreads come first, then these, then a line for each of the ten places.
 TABLE = {"SAY_HOLD": "HOLD FIRE TO SHUFFLE", "SAY_THINK": "THINK OF YOUR QUESTION", "SAY_ASK": "ASK A YES OR NO QUESTION",
          "SAY_LET": "LET GO WHEN READY", "SAY_TURN": "FIRE: TURN IT OVER"}
-LIST = ["SHUFFLE AGAIN", "UP AND DOWN, THEN FIRE"]
+LIST = ["SEND TO MY PHONE", "SHUFFLE AGAIN"]
 
 # The table: 96 dots by 80 rows.
 PLACES = 6                              # cards face down, two columns of 8 dots each
@@ -105,6 +105,7 @@ def main(out):
         f.write(head + "KindOf\n" + bytes_([44 * R.KIND[p][flip] for p in R.PLACE for flip in (0, 1)]))
     with open(os.path.join(out, "list_words.inc"), "w") as f:
         f.write(head + "ListSay\n" + "".join(say(t) for v in R.VERDICT for t in v) + "".join(say(t) for t in LIST))
+    qr.tables(out)
     g = table()
     with open(os.path.join(out, "table_pic.inc"), "w") as f:
         f.write(head + "TabPic\n")

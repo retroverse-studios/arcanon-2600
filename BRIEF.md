@@ -25,15 +25,16 @@ There will be a web version too. The cartridge comes first, because its limits d
 - Not past, present and future, which sounds like predicting. The three are the situation, the snag and a suggestion.
 - A reading for every card in four kinds of place, either way up: 176, two lines each. A yes comes with a help and a no with a snag.
 - The whole reading on one page, to look back over.
-- The cartridge is 64K, with 16 of its 32 slices empty.
+- SEND TO MY PHONE, at the end of a reading: a QR code to `arcanon-2600.retroverse.studio`, and a page there that shows the reading, takes the question, and saves, prints and archives it. The link is 16 digits: the spread, and three for each of five cards. It has room for all 78 cards, so it will not change when the other 56 come.
+- The same page takes cards from a real pack.
+- The cartridge is 64K, with 14 of its 32 slices empty.
 
 ## Next, *proposed*
 
-1. The QR code at the end of a reading, to a report page at `arcanon-2600.retroverse.studio` (Michael, 2026-12-25). It carries the spread and the cards. The web page is up.
-2. A title screen.
-3. A manual, a box and labels.
-4. The 56 minor cards, as a choice before the shuffle: the 22, or all 78. Pictures and readings like the 22's would take about 50K, so the cartridge would be 128K. A Harmony Encore holds 512K. Whether the other flash cartridges run a 3E game of 128K is still to be tested.
-5. An options screen: upside-down cards on or off, and perhaps a second voice.
+1. A title screen.
+2. A manual, a box and labels.
+3. The 56 minor cards, as a choice before the shuffle: the 22, or all 78. Pictures and readings like the 22's would take about 50K, so the cartridge would be 128K. A Harmony Encore holds 512K. Whether the other flash cartridges run a 3E game of 128K is still to be tested.
+4. An options screen: upside-down cards on or off, and perhaps a second voice.
 
 ## Ideas from the newer programs, *proposed*
 
@@ -47,9 +48,9 @@ On the cartridge:
 
 On the report page and in the web app:
 
-- **The link holds the whole reading** (thetarot.online). NUMERON's and ASTRON's QR codes already work this way, so ARCANON's would carry the three cards and which way up they are.
-- **A note with each saved reading** (Psykeon, TarotCaster). The older report pages save readings and archive them to a file, but have no notes.
-- **Enter the cards from a real pack** (TarotCaster, Psykeon), and get ARCANON's words for them.
+- **The link holds the whole reading** (thetarot.online). Built.
+- **A note with each saved reading** (Psykeon, TarotCaster). Built, as the question that was asked.
+- **Enter the cards from a real pack** (TarotCaster, Psykeon), and get ARCANON's words for them. Built.
 - **Pick from a fan of all 78** (thetarot.online, Arcana Observatory).
 
 For the full web app, a big ARCANON beside the big NUMERON and ASTRON (Michael, 2026-12-25), also *proposed*:

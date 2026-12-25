@@ -6,7 +6,7 @@ A tarot toy for the Atari 2600. Think of a question, shuffle, and turn over a ca
 
 The shuffle is fair. The meaning belongs to the tradition, and there is no scientific evidence that tarot works. It is for fun, and nothing here predicts anything.
 
-**Status, 2026-12-25:** the 22 famous cards, either way up, and four spreads. A title screen, a QR code, a manual and a box are still to come.
+**Status, 2026-12-25:** the 22 famous cards, either way up, four spreads, and a QR code that sends a reading to a phone. A title screen, a manual, a box and the 56 minor cards are still to come.
 
 ## To play
 
@@ -17,7 +17,8 @@ The shuffle is fair. The meaning belongs to the tradition, and there is no scien
 - **Left and right** (or SELECT) choose a spread.
 - **Hold fire** (Space in Stella) and think of your question. Let go when you are ready.
 - **Left and right** choose a card for the place it asks for, and **fire** turns it over. Fire again reads it.
-- At the end the whole reading is on one page. **Up and down** and **fire** look at a card again, or shuffle again.
+- At the end the whole reading is on one page. **Up and down** and **fire** look at a card again, send the reading to a phone, or shuffle again.
+- **SEND TO MY PHONE** draws a QR code. Point a phone's camera at the screen and the reading opens as [a page](https://arcanon-2600.retroverse.studio/report.html), where you can write down the question, save it and print it. Fire goes back.
 - **RESET** (F2 in Stella) starts again.
 
 ## The spreads
@@ -33,7 +34,7 @@ A card says something different in different places. Each has a line for how thi
 
 ## To build
 
-Needs dasm, Python 3.11 or later, and Pillow. `make` builds it and `make test` checks it. `python3 tools/cards.py OUT.png` draws the cards as a television shows them, and `python3 tools/readings.py` checks that every line of words fits.
+Needs dasm, Python 3.11 or later, and Pillow. `make` builds it and `make test` checks it (that part needs Node too, for the web page). `python3 tools/cards.py OUT.png` draws the cards as a television shows them, and `python3 tools/readings.py` checks that every line of words fits.
 
 [`BRIEF.md`](BRIEF.md) says what is planned, and [`JOURNAL.md`](JOURNAL.md) how it came about.
 

@@ -8,6 +8,7 @@
 ;   CdRow     a row of a card, from its slice to the RAM, either way up
 ;   Rand      a byte from the dice
 ;   FarStr    half a line of words from another slice
+;   QrPut, QrTurn, QrShow, Peek   the QR code's
 ;   PlaceId   which place of the spread this is
 ;   Sound, Play0   the sounds
 
@@ -432,6 +433,31 @@ PlaceId clc
         rts
 Fives   .byte 0, 5, 10, 15
         include "spreads.inc"
+
+; ---------------------------------------------------------------- the QR code
+; What must run while its bank of RAM is in the window, or another slice.
+;   QrPut   A to the RAM at wp, and Y        QrTurn  the dots qmask of byte X, turned over
+;   QrShow  the kernel, in the RAM           Peek    A = the byte at sptr, and Y, of slice dslice
+        SUBROUTINE
+QrPut   ldx #RAM_QR
+        stx $3E
+        sta (wp),y
+        jmp AsBack
+QrTurn  lda #RAM_QR
+        sta $3E
+        lda $F000,x
+        eor qmask
+        sta $F000+WOFF,x
+        jmp AsBack
+QrShow  lda #RAM_QR
+        sta $3E
+        jmp $F100               ; QrKern's copy
+Peek    ldx dslice
+        stx $3F
+        lda (sptr),y
+        ldx curslice
+        stx $3F
+        rts
 
 ; FarStr: 12 characters of the line at tptr, in slice dslice, to row trow.
 ; A = 0 the left half, 12 the right. A tick more than the kit's DrawStr.

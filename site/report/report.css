@@ -1,0 +1,47 @@
+/* report.html: a reading, the shelf of them, and the form for a real pack. style.css has the rest. */
+.page-report main { padding-top:2rem; }
+.page-report nav a[aria-current] { color:var(--ink); }
+[hidden] { display:none !important; }
+.notice { background:var(--card); border:1px solid var(--gold); padding:.7rem 1rem; margin:0 0 1.5rem; }
+.notice button { margin-left:.8rem; }
+.page-report h1 { font-size:clamp(2.2rem,5.5vw,3.6rem); line-height:1.08; letter-spacing:0; margin:.2rem 0 1.4rem; overflow-wrap:anywhere; outline:none; }
+#parts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2rem 1.8rem; }
+#parts[data-n="5"] { grid-template-columns:repeat(5,minmax(0,1fr)); gap:1.2rem; }
+#parts[data-n="1"] { grid-template-columns:minmax(0,34rem); }
+#parts[data-n="1"] .part { display:grid; grid-template-columns:14rem minmax(0,1fr); gap:1.6rem; align-items:center; }
+.part { break-inside:avoid; margin:0; }
+.part img { width:100%; height:auto; image-rendering:pixelated; border:2px solid var(--line); display:block; }
+.part img.down { transform:rotate(180deg); }
+.part h2 { font-size:1.6rem; margin:0 0 .3rem; }
+.part p { margin:0; }
+.part .place { color:var(--gold); margin-top:.7rem; }
+.part .also { color:var(--soft); font-style:italic; margin-bottom:.3rem; }
+#answer { font:400 1.9rem/1.25 var(--disp); color:var(--gold); margin:1.8rem 0 0; }
+.keep { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:.5rem; margin-top:2.2rem; max-width:46rem; }
+.keep label, #lay label { font-weight:700; }
+.keep label { grid-column:1/-1; }
+.keep .small { grid-column:1/-1; margin:.2rem 0 0; }
+.keep input, select { font:400 1.1rem/1.2 var(--body); color:var(--ink); background:var(--card); border:2px solid var(--line); min-height:44px; padding:.4rem .7rem; width:100%; }
+input:focus-visible, select:focus-visible, .btn:focus-visible, a:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+#list { list-style:none; margin:0; padding:0; }
+#list li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.2rem 1rem; align-items:center; border-top:1px solid var(--line); padding:.7rem 0; }
+#list li:last-child { border-bottom:1px solid var(--line); }
+#list a { font-weight:700; font-size:1.2rem; overflow-wrap:anywhere; display:inline-block; padding:.3rem 0; }
+#list small { display:block; color:var(--soft); font-size:1rem; }
+#lay { max-width:34rem; }
+.row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1rem; align-items:end; margin-top:.8rem; }
+.flip { display:flex; align-items:center; gap:.5rem; min-height:44px; cursor:pointer; }
+.flip input { width:1.3rem; height:1.3rem; accent-color:var(--gold); }
+#lay .btn { margin-top:1.2rem; }
+@media (max-width:800px) {
+  #parts, #parts[data-n="5"] { grid-template-columns:minmax(0,1fr); gap:1.4rem; }
+  .part, #parts[data-n="1"] .part { display:grid; grid-template-columns:8rem minmax(0,1fr); gap:1.1rem; align-items:center; }
+  .part .place { margin-top:0; }
+  .keep { grid-template-columns:1fr 1fr; }
+  .keep input { grid-column:1/-1; }
+}
+@media print {
+  .notice, .keep, #shelf, #make { display:none; }
+  .part img { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  #parts, #parts[data-n="5"] { gap:5mm; }
+}

@@ -57,8 +57,20 @@ ROOM1_END
 
 ; Room 2's, the whole reading. The colours first, where the kernel looks for them.
         org ROOM0+23
-lsel    ds 1                    ; the line chosen: a place, or, after the last, SHUFFLE AGAIN
+lsel    ds 1                    ; the line chosen: a place, or, after the last, the phone and SHUFFLE AGAIN
 ldraw   ds 1                    ; halves of lines drawn
 lyes    ds 1                    ; how many cards are the right way up
 ROOM2_END
-        org ROOM0_END
+
+; Room 3's, the QR code.
+        org ROOM0
+qec     ds 26                   ; the correction bytes; before that, the reading's digits
+qstep   ds 1                    ; what to do next
+qi      ds 1                    ; how far it has got
+qready  ds 1                    ; 1: there is a code to show
+qk      ds 1                    ; the byte of the message
+qb      ds 1                    ; and its bits, as they go
+qv      ds 9                    ; the nine bytes that change
+qmask   ds 1                    ; the dots of a byte to turn over
+ROOM3_END
+        org ROOM3_END

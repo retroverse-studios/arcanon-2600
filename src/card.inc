@@ -103,9 +103,7 @@ CdInput lda btnNew
         ldx spread
         lda place
         cmp SpreadN,x
-        bcc .table
-        txa                     ; every place has a card. One card needs no list
-        beq .fresh
+        bcc .table              ; every place has a card: the list
 .list   lda #2
         sta nextroom
 .out    rts

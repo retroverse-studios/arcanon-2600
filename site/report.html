@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your reading: ARCANON for the Atari 2600</title>
+<meta name="description" content="A tarot reading from the ARCANON cartridge, with its cards and words. Write down your question, save it, print it, or keep a shelf of them in your browser.">
+<meta name="theme-color" content="#170a2b">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&family=Marcellus&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="report/report.css">
+<script type="module" src="report/report.js"></script>
+</head>
+<body class="page-report">
+
+<header class="bar"><div class="wrap">
+  <a class="brand" href="./">ARCANON</a>
+  <nav>
+    <a href="./#play">Play</a>
+    <a href="report.html" aria-current="page">Readings</a>
+    <a href="./#cards">The cards</a>
+    <a href="./#history">History</a>
+    <a href="ai-use.html">How made</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<noscript><p class="notice">This page needs JavaScript to look up the reading.</p></noscript>
+<p id="notice" class="notice" role="status" hidden></p>
+
+<article id="report" hidden>
+  <p class="over" id="kind"></p>
+  <h1 id="title" tabindex="-1"></h1>
+  <div id="parts"></div>
+  <p id="answer" hidden></p>
+  <form id="keep" class="keep">
+    <label for="asked">What did you ask?</label>
+    <input id="asked" maxlength="140" autocomplete="off" placeholder="Only if you want to write it down">
+    <button class="btn go" id="save">Save</button>
+    <button class="btn" type="button" id="print">Print</button>
+    <p class="small">Your question is kept in this browser, on this device, and nowhere else.</p>
+  </form>
+</article>
+
+<section id="shelf">
+  <h2>Your readings</h2>
+  <p class="sub">If you clear the browser's data they go too, so keep an archive.</p>
+  <p id="none">Nothing saved yet.</p>
+  <ul id="list"></ul>
+  <div class="buttons">
+    <button class="btn" type="button" id="export">Save an archive</button>
+    <button class="btn" type="button" id="import">Load an archive</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+</section>
+
+<section id="make">
+  <h2>Cards from a real pack</h2>
+  <p class="sub">Shuffle your own tarot cards, lay out some of the 22 major ones, and give them here for ARCANON's words. The cartridge can send you its own: at the end of a reading choose SEND TO MY PHONE, and point the camera at the screen.</p>
+  <form id="lay">
+    <label>Spread <select id="spread"></select></label>
+    <div id="rows"></div>
+    <button class="btn go">Read them</button>
+  </form>
+  <p class="small">The words are the cartridge's own. The cards are in the part of the link after the #, which a browser does not send to the web site.</p>
+</section>
+</main>
+
+<footer><div class="wrap">
+  ARCANON is a <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> cartridge for the Atari 2600, made with the help of generative AI models: <a href="ai-use.html">how</a>.
+  For fun. There is no scientific evidence that tarot works, and nothing here predicts anything.
+  Atari and Atari 2600 are trademarks of their owner, which has no part in this.
+</div></footer>
+</body>
+</html>

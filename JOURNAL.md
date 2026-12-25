@@ -30,3 +30,12 @@
 
 - The first paintings were of a card table by candlelight, and they looked like poker. The Fool on the cliff, the first card of the pack, was the better cover. It took 22 paintings, because the dog kept multiplying.
 - Every card is on the page, and turns upside down when it is pressed.
+
+**The QR code, 2026-12-25.** Michael said "lets do the QR code", and asked for the emulator's author, Christian Speckner, to be credited on ASTRON's page as well as this one.
+
+- The routine is ASTRON's. The message is new: 16 digits, for the spread and up to five cards, with room for all 78.
+- The first codes were wrong. ARCANON's address is a letter longer than ASTRON's, and the routine had been told that ten bytes of the message change when it is nine.
+- A reading of one card used to go straight back to the table. It ends on the whole reading now, like the others, so that it can be sent too.
+- The report page asks "What did you ask?", because the console never knows. The question stays in the browser.
+- It also takes cards laid out from a real pack.
+- The first few yes or no games in a browser nearly all said no. The fairness test started the dice from anywhere, and a console always starts them from the same place, so the first half hour and more after switching on was tested too: 10,000 hands, as even as they should be. It had been luck.

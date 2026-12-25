@@ -2,34 +2,41 @@
 
     python3 tests/test_game.py          (after make)
 
-Drives the ROM with the joystick in the kit's cycle-exact 6507. All 22 cards
+Drives the ROM with the joystick in the kit's cycle-exact 6507. All 78 cards
 are turned over, both ways up, in all five places of the five-card spread, and
 every dot, ink and paper is compared with the drawing, and every word with the
 readings. The other spreads, the answers to yes or no, and the page with the
-whole reading are played through too. The shuffle is run 12,000 times to see
-that every card is as likely in every place. The QR code is made for readings of
-all 78 cards, those still to come among them, and every square compared with
+whole reading are played through too. The shuffle is copied in C, in fair.c. The
+cartridge's own is compared with it over 6,000 hands, and the copy is run 120
+million times, to see that every card is as likely in every place and beside
+every other. The title is compared with its drawing, dot for dot, as the eyes and the
+tail move. The QR code is made for readings of any cards, and every square compared with
 tools/qr.py, which is compared with another QR maker. Then buttons at random, and the
 checks every kit cartridge owes: every frame 262 lines, no stray read or
 write, the stack clear.
 """
-import os, random, sys
+import os, random, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kit", "tools"))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from labtest import Lab, report     # noqa: E402
-import cards, data, qr              # noqa: E402, E401
+import cards, data, pack, qr, title # noqa: E402, E401
 import readings as R                # noqa: E402
 from font import G, uncells         # noqa: E402
 
 ROM, SYM = (os.path.join(ROOT, "build", "arcanon." + e) for e in ("bin", "sym"))
 GLYPH = {tuple(rows): ch for ch, rows in G.items()}
-DECK = [f() for f in cards.DECK]
+DECK = [f() for f in pack.DECK]
+MANY = (44, 156)                        # cards, either way up, in each pack
+MODEL = os.path.join(ROOT, "build", "fair")
+HANDS, DEALS = 750, 30_000_000
 
 
 class Game(Lab):
+    begun = False
+
     def until(self, what, limit=400):
         for _ in range(limit):
             if what():
@@ -38,6 +45,12 @@ class Game(Lab):
         raise AssertionError("never happened")
 
     def ready(self):
+        if not self.begun:                              # power on: the title first
+            self.begun = True
+            self.until(lambda: self.z("room") == 4)
+        if self.z("room") == 4:
+            self.until(lambda: not self.z("clearing") and not self.z("icols"))
+            self.press(fire=True)
         self.until(lambda: self.z("room") == 0 and not self.z("clearing") and self.z("nextroom") == 0xFF
                    and not self.z("tcols") and not self.z("thalf") and self.z("up") == self.z("want"))
 
@@ -85,7 +98,7 @@ def table_dots(gone, up):
     return {(x, y) for y, r in enumerate(g) for x, v in enumerate(r) if v}
 
 
-def one_reading(g, spread, rng, out, deck=None, again=True):
+def one_reading(g, spread, rng, out, deck=None, again=True, all_=None):
     """Choose a spread, shuffle, pick a card for each place, and read it all, by the joystick alone.
     deck: the six cards to put on the table once they have been shuffled."""
     g.ready()
@@ -96,6 +109,10 @@ def one_reading(g, spread, rng, out, deck=None, again=True):
     bad = []
     say = lambda what, ok: ok or bad.append(what)
     say("the table's words", (g.words(65), g.words(73)) == (name, data.TABLE["SAY_HOLD"]))
+    all_ = rng.randrange(2) if all_ is None else all_
+    g.press("DU"[all_])                                 # the 22, or all 78
+    g.ready()
+    say("the pack's words", g.z("pack") == all_ and (g.words(65), g.words(73)) == (name, data.TABLE[("SAY_PACK", "SAY_ALL")[all_]]))
     for _ in range(rng.randrange(8, 30)):
         g.frame(fire=True)
     say("the shuffle's words", (g.words(65), g.words(73)) == (data.TABLE["SAY_ASK" if spread == 3 else "SAY_THINK"], data.TABLE["SAY_LET"]))
@@ -105,7 +122,7 @@ def one_reading(g, spread, rng, out, deck=None, again=True):
         for i, c in enumerate(deck):
             g.m.ram[(g.sym["deck"] & 0x7F) + i] = c
     on = [g.z("deck", i) for i in range(6)]
-    say(f"six different cards: {on}", len({c >> 1 for c in on}) == 6 and max(on) < 44)
+    say(f"six different cards: {on}", len({c >> 1 for c in on}) == 6 and max(on) < (156 if deck else MANY[all_]))
     left, took = list(range(6)), []
     for at, place in enumerate(places):
         gone = sum(1 << n for n in range(6) if n not in left)
@@ -200,7 +217,7 @@ def coded(g, spread, took, say):
 
 
 def codes(seed):
-    """Any reading at all, put in the cartridge's hands, those of the 56 cards to come too; and every way out."""
+    """Any reading at all, put in the cartridge's hands; and every way out."""
     g, bad, rng = Game(ROM, SYM), [], random.Random(seed)
     say = lambda what, ok: ok or bad.append(what)
     g.ready()
@@ -264,10 +281,10 @@ def standard():
 
 
 def fives(part):
-    """Every card, both ways up, in every place of five: 44 readings, shared between eleven."""
+    """Every card, both ways up, in every place of five: 156 readings, shared between 26."""
     g, out, rng = Game(ROM, SYM), [], random.Random(part)
-    for r in range(part, 44, 11):
-        one_reading(g, 2, rng, out, deck=[(r + 2 * p) % 44 for p in range(6)], again=r % 4 == 0)
+    for r in range(part, 156, 26):
+        one_reading(g, 2, rng, out, deck=[(r + 2 * p) % 156 for p in range(6)], again=r % 4 == 0)
     g.finish(out)
     return out
 
@@ -280,8 +297,8 @@ def others(part):
             ways = r * 2 + part - 1
             one_reading(g, 3, rng, out, deck=[2 * (3 * r + p) + (ways >> p & 1) for p in range(6)])
     else:
-        for spread in (0, 1, 3, 1, 0, 2):
-            one_reading(g, spread, rng, out)
+        for n, spread in enumerate((0, 1, 3, 1, 0, 2, 2, 3)):
+            one_reading(g, spread, rng, out, all_=n % 2)
         for room in (0, 1, 2):                          # RESET starts again from anywhere
             g.shuffle(9)
             g.press(fire=True)
@@ -299,33 +316,91 @@ def others(part):
     return out
 
 
+def opening(part):
+    """The title, as it is drawn, with every look and wag; and the way in and back."""
+    g, out = Game(ROM, SYM), []
+    g.begun = True
+    g.until(lambda: g.z("room") == 4 and not g.z("clearing"))
+    how = (dict(fire=True), dict(select=True), dict(reset=True))[part]
+    dots = {(e, t): {(x, y) for y, r in enumerate(title.scene(data.name(), e, t)) for x, v in enumerate(r) if v and y < 64} for e in range(4) for t in (0, 1)}
+    settled = lambda: not g.z("icols") and not g.z("ihalf") and not g.z("ibits")
+    g.until(lambda: settled() and g.z("iris") == 23)
+    seen, words, bad = set(), [], []
+    while g.n < (1000 if not part else 0):
+        g.frame()
+        if settled():
+            now = g.z("ieye"), g.z("itail")
+            if {d for d in g.picture() if d[1] < 64} != dots[now]:
+                bad.append((g.n, now))
+            seen.add(now)
+            if [g.words(65)] != words[-1:]:
+                words.append(g.words(65))
+            if g.words(73) != title.FIRE:
+                bad.append(g.words(73))
+    if not part:
+        out.append((not bad and len(seen) >= 6 and {e for e, _ in seen} == set(range(4)), f"the title is its drawing, {len(seen)} ways {bad[:3]}"))
+        out.append((sorted(set(words)) == sorted(title.SAY), f"and says {words}"))
+        out.append(([g.z("zc", i) for i in range(23)] == title.HUE, "in its own colours"))
+    g.press(**how)
+    g.until(lambda: g.z("room") == 0 and not g.z("clearing"))
+    g.ready()
+    out.append((g.z("state") == 0, f"{list(how)[0]} goes to the table"))
+    turns = set()
+    n = g.n
+    while g.z("room") == 0 and g.n < n + 8000:      # nothing touched: the title comes back
+        g.frame()
+        if g.z("state") == 0 and not g.z("thalf") and not g.z("tcols") and g.z("room") == 0 and not g.z("clearing"):
+            turns.add(g.words(73))
+    out.append((g.z("room") == 4 and 7000 < g.n - n < 7400, f"left alone, the title comes back after {(g.n - n) / 60:.0f} seconds"))
+    out.append((turns == {data.TABLE["SAY_HOLD"], data.TABLE["SAY_PACK"]}, f"and until then the table says {sorted(turns)}"))
+    g.until(lambda: g.z("room") == 4 and not g.z("clearing") and not g.z("icols"))
+    g.finish(out)
+    return out
+
+
+def model(*args):
+    """tests/fair.c: the dice and the deal again, fast."""
+    return subprocess.run([MODEL, *map(str, args)], check=True, capture_output=True, text=True).stdout
+
+
 def fair(seed):
-    """The cartridge's own deal, over and over from wherever the dice are."""
+    """The cartridge's own deal, over and over from wherever the dice are, against the model, hand for hand.
+    Even seeds: the 22. Odd: all 78. Half with two draws a frame, as it mostly does, and half with one."""
     g = Game(ROM, SYM)
     g.ready()
     m, z = g.m, lambda n: g.sym[n] & 0x7F
     rng = random.Random(seed)
+    dice, draws, n, ok = rng.randrange(1, 1 << 32), 1 + seed // 2 % 2, (22, 78)[seed % 2], 0
     for i in range(4):
-        m.ram[z("rnd") + i] = rng.randrange(1, 256)
-    seen, pairs, twice = [[0] * 44 for _ in range(6)], {}, 0
+        m.ram[z("rnd") + i] = dice >> 8 * i & 255
+    m.ram[z("pack")] = seed % 2
     halt = 0xFFF0
-    for _ in range(1500):
+    want = [[int(v) for v in ln.split()] for ln in model("hands", n, draws, HANDS, dice).splitlines()]
+    for hand in want:
         m.ram[z("deal")] = 0
         while m.ram[z("deal")] < 6:
-            for name in ("Rand", "TaDeal"):             # a frame's worth
+            for name in ("Rand", "TaDeal", "TaDeal")[:1 + draws]:       # a frame's worth
+                if m.ram[z("deal")] == 6:
+                    break
                 m.push((halt - 1) >> 8)
                 m.push((halt - 1) & 0xFF)
                 m.e3slice, m.e3bank = 0, None
                 m.pc = g.sym[name]
                 while m.pc != halt:
                     m.step()
-        d = [m.ram[z("deck") + i] for i in range(6)]
-        twice += len({c >> 1 for c in d}) != 6
-        for i, c in enumerate(d):
-            seen[i][c] += 1
-        for a, b in zip(d, d[1:]):
-            pairs[a >> 1, b >> 1] = pairs.get((a >> 1, b >> 1), 0) + 1
-    return seen, pairs, twice
+        ok += [m.ram[z("deck") + i] for i in range(6)] == hand
+    return [(ok == len(want) == HANDS, f"{n} cards, {draws} drawn a frame: {ok} of {HANDS} hands are the model's")]
+
+
+def even(job):
+    """The model, 30 million times: is every card as likely in every place, and beside every other?"""
+    n, draws, dice = job
+    x, a, y, b = map(float, model("stats", n, draws, DEALS, dice).split())
+    out = []
+    for what, chi, free in (("every card, either way up, in every place", x, a), ("every card beside every other", y, b)):
+        most = free * (1 - 2 / (9 * free) + 3.72 * (2 / (9 * free)) ** .5) ** 3     # the usual rule for many degrees of freedom
+        out.append((chi < most, f"{n} cards, {draws} drawn a frame, {DEALS:,} shuffles, {what}: chi-square {chi:.0f} ({free:.0f} is typical, over {most:.0f} would be 1 in 10,000)"))
+    return out
 
 
 def anyhow(seed):
@@ -346,24 +421,14 @@ def anyhow(seed):
 if __name__ == "__main__":
     results = []
     with ProcessPoolExecutor(max(2, (os.cpu_count() or 4) - 2)) as pool:
-        fairs = [pool.submit(fair, s) for s in range(8)]        # the longest first
-        plays = [pool.submit(fives, p) for p in range(11)] + [pool.submit(others, p) for p in range(3)]
+        fairs = [pool.submit(even, (n, d, 0x5A17C3E9 + 97 * d + n)) for n in (22, 78) for d in (1, 2)] + [pool.submit(fair, s) for s in range(8)]
+        plays = [pool.submit(fives, p) for p in range(26)] + [pool.submit(others, p) for p in range(3)]
+        plays += [pool.submit(opening, p) for p in range(3)]
         wild = [pool.submit(anyhow, s) for s in range(4)]
         made = [pool.submit(standard)] + [pool.submit(codes, s) for s in range(3)]
-        for t in plays + made + wild:
-            results += t.result()
-        seen, pairs, twice = [[0] * 44 for _ in range(6)], {}, 0
-        for f in fairs:
-            s, o, w = f.result()
-            seen = [[a + b for a, b in zip(x, y)] for x, y in zip(seen, s)]
-            twice += w
-            for k, v in o.items():
-                pairs[k] = pairs.get(k, 0) + v
-    n = sum(seen[0])
-    results.append((not twice, f"{n} shuffles: never the same card twice"))
-    chi = sum((v - n / 44) ** 2 / (n / 44) for row in seen for v in row)
-    results.append((chi < 333, f"every card, either way up, in every place: chi-square {chi:.0f} (258 is typical, over 333 would be 1 in 1,000)"))
-    e = 5 * n / 462
-    chi = sum((pairs.get((a, b), 0) - e) ** 2 / e for a in range(22) for b in range(22) if a != b)
-    results.append((chi < 562, f"every card beside every other: chi-square {chi:.0f} (461 is typical, over 562 would be 1 in 1,000)"))
+        for t in plays + made + wild + fairs:
+            try:
+                results += t.result()
+            except Exception as e:                      # one part that breaks does not lose the others
+                results.append((False, f"a part stopped: {e!r}"))
     report(results)

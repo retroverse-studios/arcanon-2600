@@ -78,6 +78,7 @@ if (location.hash === "#pack") location.replace("report.html#make");</script>
       <h3>Controls</h3>
       <table class="controls">
         <tr><td>Left, right</td><td>Choose a spread, then a card</td></tr>
+        <tr><td>Up, down</td><td>Before you shuffle, all 78 cards or just the 22 famous ones</td></tr>
         <tr><td>Hold fire</td><td>Shuffle, while you think of your question</td></tr>
         <tr><td>Fire</td><td>Turn a card over, then read it</td></tr>
         <tr><td>Up, down</td><td>At the end, choose a card to look at again, or send the reading to a phone</td></tr>
@@ -87,7 +88,7 @@ if (location.hash === "#pack") location.replace("report.html#make");</script>
         <button class="btn" id="reset" type="button" disabled>RESET</button>
         <button class="btn" id="sound" type="button">Sound on</button>
       </div>
-      <p class="small">The ROM is a 64K cartridge of type 3E. It plays in Stella, where F2 is RESET. The emulator on this page is <a href="https://github.com/6502ts/6502.ts">6502.ts</a>, by Christian Speckner.</p>
+      <p class="small">The ROM is a 128K cartridge of type 3E. It plays in Stella, where F2 is RESET. The emulator on this page is <a href="https://github.com/6502ts/6502.ts">6502.ts</a>, by Christian Speckner.</p>
     </div>
   </div>
 </section>
@@ -120,48 +121,116 @@ if (location.hash === "#pack") location.replace("report.html#make");</script>
 </section>
 
 <section id="cards">
-  <h2>The 22 cards</h2>
-  <p class="sub">Each is drawn as the console draws it, 48 dots by 62 rows, with two colours to a row. Press one to turn it upside down and hear its other side.</p>
+  <h2>The 78 cards</h2>
+  <p class="sub">Each is drawn as the console draws it, 48 dots by 62 rows, with two colours to a row. Press one to turn it upside down and hear its other side. These are the 22 major ones, and the four suits follow.</p>
   <div class="wall">
 <!-- wall -->
-    <button class="tarot" type="button" data-up="Leap, but look first. Take the dog" data-down="Ask the dog. The dog has seen this before"><img src="img/card-00.png" width="336" height="496" alt=""><b>0. The Fool</b><span>Leap, but look first. Take the dog</span></button>
-    <button class="tarot" type="button" data-up="Pick up one tool and begin" data-down="Put down the wand and read the manual"><img src="img/card-01.png" width="336" height="496" alt=""><b>1. The Magician</b><span>Pick up one tool and begin</span></button>
-    <button class="tarot" type="button" data-up="Say less and notice more" data-down="Write it down, then read it back"><img src="img/card-02.png" width="336" height="496" alt=""><b>2. The High Priestess</b><span>Say less and notice more</span></button>
-    <button class="tarot" type="button" data-up="Water it, feed it, and give it time" data-down="Have lunch first. A proper one"><img src="img/card-03.png" width="336" height="496" alt=""><b>3. The Empress</b><span>Water it, feed it, and give it time</span></button>
-    <button class="tarot" type="button" data-up="Decide, say so, and stick to it" data-down="Bend the rule before it breaks something"><img src="img/card-04.png" width="336" height="496" alt=""><b>4. The Emperor</b><span>Decide, say so, and stick to it</span></button>
-    <button class="tarot" type="button" data-up="Learn the usual way. Then choose" data-down="Try it your way once and see"><img src="img/card-05.png" width="336" height="496" alt=""><b>5. The Hierophant</b><span>Learn the usual way. Then choose</span></button>
-    <button class="tarot" type="button" data-up="Choose the one you would miss" data-down="Say what you mean, then listen"><img src="img/card-06.png" width="336" height="496" alt=""><b>6. The Lovers</b><span>Choose the one you would miss</span></button>
-    <button class="tarot" type="button" data-up="Point it somewhere, then go" data-down="Stop and ask for directions"><img src="img/card-07.png" width="336" height="496" alt=""><b>7. The Chariot</b><span>Point it somewhere, then go</span></button>
-    <button class="tarot" type="button" data-up="Be gentle with it. It is only a lion" data-down="Lie in the sun a while. The lion does"><img src="img/card-08.png" width="336" height="496" alt=""><b>8. Strength</b><span>Be gentle with it. It is only a lion</span></button>
-    <button class="tarot" type="button" data-up="Go for a walk on your own" data-down="Come down and tell us what you saw"><img src="img/card-09.png" width="336" height="496" alt=""><b>9. The Hermit</b><span>Go for a walk on your own</span></button>
-    <button class="tarot" type="button" data-up="Hold on, and enjoy the ride" data-down="Get off, stretch, and get back on"><img src="img/card-10.png" width="336" height="496" alt=""><b>10. Wheel of Fortune</b><span>Hold on, and enjoy the ride</span></button>
-    <button class="tarot" type="button" data-up="Look at both sides. Both, mind" data-down="Put it right, even if nobody saw"><img src="img/card-11.png" width="336" height="496" alt=""><b>11. Justice</b><span>Look at both sides. Both, mind</span></button>
-    <button class="tarot" type="button" data-up="Look at it upside down" data-down="Stop waiting. Put a foot down"><img src="img/card-12.png" width="336" height="496" alt=""><b>12. The Hanged Man</b><span>Look at it upside down</span></button>
-    <button class="tarot" type="button" data-up="Clear a shelf for the new thing" data-down="Let go of the old thing"><img src="img/card-13.png" width="336" height="496" alt=""><b>13. Death</b><span>Clear a shelf for the new thing</span></button>
-    <button class="tarot" type="button" data-up="Mix the two ideas and taste it" data-down="Do half as much, twice as well"><img src="img/card-14.png" width="336" height="496" alt=""><b>14. Temperance</b><span>Mix the two ideas and taste it</span></button>
-    <button class="tarot" type="button" data-up="Have the treat. Skip the guilt" data-down="Put it in a drawer for a week"><img src="img/card-15.png" width="336" height="496" alt=""><b>15. The Devil</b><span>Have the treat. Skip the guilt</span></button>
-    <button class="tarot" type="button" data-up="Stand clear, then keep the good bricks" data-down="Fix the crack while it is only a crack"><img src="img/card-16.png" width="336" height="496" alt=""><b>16. The Tower</b><span>Stand clear, then keep the good bricks</span></button>
-    <button class="tarot" type="button" data-up="Pour some out. There is more" data-down="Do one small thing you used to love"><img src="img/card-17.png" width="336" height="496" alt=""><b>17. The Star</b><span>Pour some out. There is more</span></button>
-    <button class="tarot" type="button" data-up="Wait for daylight, then decide" data-down="Turn on the light and look"><img src="img/card-18.png" width="336" height="496" alt=""><b>18. The Moon</b><span>Wait for daylight, then decide</span></button>
-    <button class="tarot" type="button" data-up="Go outside. Take a friend" data-down="Look for the good bit. It is small"><img src="img/card-19.png" width="336" height="496" alt=""><b>19. The Sun</b><span>Go outside. Take a friend</span></button>
-    <button class="tarot" type="button" data-up="Get up and answer it. You are ready" data-down="Forgive yourself and have another go"><img src="img/card-20.png" width="336" height="496" alt=""><b>20. Judgement</b><span>Get up and answer it. You are ready</span></button>
-    <button class="tarot" type="button" data-up="Finish it. Then dance about" data-down="Do the last dull bit and call it done"><img src="img/card-21.png" width="336" height="496" alt=""><b>21. The World</b><span>Finish it. Then dance about</span></button>
+    <button class="tarot" type="button" data-up="Leap, but look first. Take the dog" data-down="Ask the dog. The dog has seen this before"><img src="img/card-00.png" width="336" height="496" alt="" loading="lazy"><b>0. The Fool</b><span>Leap, but look first. Take the dog</span></button>
+    <button class="tarot" type="button" data-up="Pick up one tool and begin" data-down="Put down the wand and read the manual"><img src="img/card-01.png" width="336" height="496" alt="" loading="lazy"><b>1. The Magician</b><span>Pick up one tool and begin</span></button>
+    <button class="tarot" type="button" data-up="Say less and notice more" data-down="Write it down, then read it back"><img src="img/card-02.png" width="336" height="496" alt="" loading="lazy"><b>2. The High Priestess</b><span>Say less and notice more</span></button>
+    <button class="tarot" type="button" data-up="Water it, feed it, and give it time" data-down="Have lunch first. A proper one"><img src="img/card-03.png" width="336" height="496" alt="" loading="lazy"><b>3. The Empress</b><span>Water it, feed it, and give it time</span></button>
+    <button class="tarot" type="button" data-up="Decide, say so, and stick to it" data-down="Bend the rule before it breaks something"><img src="img/card-04.png" width="336" height="496" alt="" loading="lazy"><b>4. The Emperor</b><span>Decide, say so, and stick to it</span></button>
+    <button class="tarot" type="button" data-up="Learn the usual way. Then choose" data-down="Try it your way once and see"><img src="img/card-05.png" width="336" height="496" alt="" loading="lazy"><b>5. The Hierophant</b><span>Learn the usual way. Then choose</span></button>
+    <button class="tarot" type="button" data-up="Choose the one you would miss" data-down="Say what you mean, then listen"><img src="img/card-06.png" width="336" height="496" alt="" loading="lazy"><b>6. The Lovers</b><span>Choose the one you would miss</span></button>
+    <button class="tarot" type="button" data-up="Point it somewhere, then go" data-down="Stop and ask for directions"><img src="img/card-07.png" width="336" height="496" alt="" loading="lazy"><b>7. The Chariot</b><span>Point it somewhere, then go</span></button>
+    <button class="tarot" type="button" data-up="Be gentle with it. It is only a lion" data-down="Lie in the sun a while. The lion does"><img src="img/card-08.png" width="336" height="496" alt="" loading="lazy"><b>8. Strength</b><span>Be gentle with it. It is only a lion</span></button>
+    <button class="tarot" type="button" data-up="Go for a walk on your own" data-down="Come down and tell us what you saw"><img src="img/card-09.png" width="336" height="496" alt="" loading="lazy"><b>9. The Hermit</b><span>Go for a walk on your own</span></button>
+    <button class="tarot" type="button" data-up="Hold on, and enjoy the ride" data-down="Get off, stretch, and get back on"><img src="img/card-10.png" width="336" height="496" alt="" loading="lazy"><b>10. Wheel of Fortune</b><span>Hold on, and enjoy the ride</span></button>
+    <button class="tarot" type="button" data-up="Look at both sides. Both, mind" data-down="Put it right, even if nobody saw"><img src="img/card-11.png" width="336" height="496" alt="" loading="lazy"><b>11. Justice</b><span>Look at both sides. Both, mind</span></button>
+    <button class="tarot" type="button" data-up="Look at it upside down" data-down="Stop waiting. Put a foot down"><img src="img/card-12.png" width="336" height="496" alt="" loading="lazy"><b>12. The Hanged Man</b><span>Look at it upside down</span></button>
+    <button class="tarot" type="button" data-up="Clear a shelf for the new thing" data-down="Let go of the old thing"><img src="img/card-13.png" width="336" height="496" alt="" loading="lazy"><b>13. Death</b><span>Clear a shelf for the new thing</span></button>
+    <button class="tarot" type="button" data-up="Mix the two ideas and taste it" data-down="Do half as much, twice as well"><img src="img/card-14.png" width="336" height="496" alt="" loading="lazy"><b>14. Temperance</b><span>Mix the two ideas and taste it</span></button>
+    <button class="tarot" type="button" data-up="Have the treat. Skip the guilt" data-down="Put it in a drawer for a week"><img src="img/card-15.png" width="336" height="496" alt="" loading="lazy"><b>15. The Devil</b><span>Have the treat. Skip the guilt</span></button>
+    <button class="tarot" type="button" data-up="Stand clear, then keep the good bricks" data-down="Fix the crack while it is only a crack"><img src="img/card-16.png" width="336" height="496" alt="" loading="lazy"><b>16. The Tower</b><span>Stand clear, then keep the good bricks</span></button>
+    <button class="tarot" type="button" data-up="Pour some out. There is more" data-down="Do one small thing you used to love"><img src="img/card-17.png" width="336" height="496" alt="" loading="lazy"><b>17. The Star</b><span>Pour some out. There is more</span></button>
+    <button class="tarot" type="button" data-up="Wait for daylight, then decide" data-down="Turn on the light and look"><img src="img/card-18.png" width="336" height="496" alt="" loading="lazy"><b>18. The Moon</b><span>Wait for daylight, then decide</span></button>
+    <button class="tarot" type="button" data-up="Go outside. Take a friend" data-down="Look for the good bit. It is small"><img src="img/card-19.png" width="336" height="496" alt="" loading="lazy"><b>19. The Sun</b><span>Go outside. Take a friend</span></button>
+    <button class="tarot" type="button" data-up="Get up and answer it. You are ready" data-down="Forgive yourself and have another go"><img src="img/card-20.png" width="336" height="496" alt="" loading="lazy"><b>20. Judgement</b><span>Get up and answer it. You are ready</span></button>
+    <button class="tarot" type="button" data-up="Finish it. Then dance about" data-down="Do the last dull bit and call it done"><img src="img/card-21.png" width="336" height="496" alt="" loading="lazy"><b>21. The World</b><span>Finish it. Then dance about</span></button>
+  </div>
+  <h3 id="wands">Wands, for doing</h3>
+  <div class="wall">
+    <button class="tarot" type="button" data-up="Start it today, badly" data-down="Let this one go. You have others"><img src="img/card-22.png" width="336" height="496" alt="" loading="lazy"><b>Ace of Wands</b><span>Start it today, badly</span></button>
+    <button class="tarot" type="button" data-up="Pick a road. Any good road" data-down="Go as far as the corner and look"><img src="img/card-23.png" width="336" height="496" alt="" loading="lazy"><b>Two of Wands</b><span>Pick a road. Any good road</span></button>
+    <button class="tarot" type="button" data-up="Look up. Plan the next bit" data-down="Send a note and ask where it is"><img src="img/card-24.png" width="336" height="496" alt="" loading="lazy"><b>Three of Wands</b><span>Look up. Plan the next bit</span></button>
+    <button class="tarot" type="button" data-up="Mark it. Even a small cake counts" data-down="Invite one person, not twenty"><img src="img/card-25.png" width="336" height="496" alt="" loading="lazy"><b>Four of Wands</b><span>Mark it. Even a small cake counts</span></button>
+    <button class="tarot" type="button" data-up="Take turns. You go second" data-down="Say the thing, kindly, out loud"><img src="img/card-26.png" width="336" height="496" alt="" loading="lazy"><b>Five of Wands</b><span>Take turns. You go second</span></button>
+    <button class="tarot" type="button" data-up="Take the bow. Then thank the horse" data-down="Clap for somebody else"><img src="img/card-27.png" width="336" height="496" alt="" loading="lazy"><b>Six of Wands</b><span>Take the bow. Then thank the horse</span></button>
+    <button class="tarot" type="button" data-up="Hold on to this one. It is yours" data-down="Choose a smaller hill"><img src="img/card-28.png" width="336" height="496" alt="" loading="lazy"><b>Seven of Wands</b><span>Hold on to this one. It is yours</span></button>
+    <button class="tarot" type="button" data-up="Answer it now, while it is warm" data-down="Do not press send yet"><img src="img/card-29.png" width="336" height="496" alt="" loading="lazy"><b>Eight of Wands</b><span>Answer it now, while it is warm</span></button>
+    <button class="tarot" type="button" data-up="One more go. Then sit down" data-down="Take one post out and call it a gate"><img src="img/card-30.png" width="336" height="496" alt="" loading="lazy"><b>Nine of Wands</b><span>One more go. Then sit down</span></button>
+    <button class="tarot" type="button" data-up="Put some down. Count who picks them up" data-down="Hand one over today"><img src="img/card-31.png" width="336" height="496" alt="" loading="lazy"><b>Ten of Wands</b><span>Put some down. Count who picks them up</span></button>
+    <button class="tarot" type="button" data-up="Try it for ten minutes" data-down="Finish the last one first"><img src="img/card-32.png" width="336" height="496" alt="" loading="lazy"><b>Page of Wands</b><span>Try it for ten minutes</span></button>
+    <button class="tarot" type="button" data-up="Go. But take a snack" data-down="Walk the horse round once"><img src="img/card-33.png" width="336" height="496" alt="" loading="lazy"><b>Knight of Wands</b><span>Go. But take a snack</span></button>
+    <button class="tarot" type="button" data-up="Wear the loud one" data-down="Stay in. Let them miss you"><img src="img/card-34.png" width="336" height="496" alt="" loading="lazy"><b>Queen of Wands</b><span>Wear the loud one</span></button>
+    <button class="tarot" type="button" data-up="Say it in one sentence" data-down="Ask them what they think. Then wait"><img src="img/card-35.png" width="336" height="496" alt="" loading="lazy"><b>King of Wands</b><span>Say it in one sentence</span></button>
+  </div>
+  <h3 id="cups">Cups, for feelings</h3>
+  <div class="wall">
+    <button class="tarot" type="button" data-up="Say the nice thing out loud" data-down="Have a drink of water. Really"><img src="img/card-36.png" width="336" height="496" alt="" loading="lazy"><b>Ace of Cups</b><span>Say the nice thing out loud</span></button>
+    <button class="tarot" type="button" data-up="Meet halfway. Bring cake" data-down="Ask how they are, and mean it"><img src="img/card-37.png" width="336" height="496" alt="" loading="lazy"><b>Two of Cups</b><span>Meet halfway. Bring cake</span></button>
+    <button class="tarot" type="button" data-up="Ring them. Tonight, if you can" data-down="Leave while it is still fun"><img src="img/card-38.png" width="336" height="496" alt="" loading="lazy"><b>Three of Cups</b><span>Ring them. Tonight, if you can</span></button>
+    <button class="tarot" type="button" data-up="Look up. Somebody is holding one out" data-down="Say yes to the next small thing"><img src="img/card-39.png" width="336" height="496" alt="" loading="lazy"><b>Four of Cups</b><span>Look up. Somebody is holding one out</span></button>
+    <button class="tarot" type="button" data-up="Be sad. Then turn round" data-down="Get a cloth, and then get the two"><img src="img/card-40.png" width="336" height="496" alt="" loading="lazy"><b>Five of Cups</b><span>Be sad. Then turn round</span></button>
+    <button class="tarot" type="button" data-up="Do a thing you loved when you were nine" data-down="Keep one thing. Give away the rest"><img src="img/card-41.png" width="336" height="496" alt="" loading="lazy"><b>Six of Cups</b><span>Do a thing you loved when you were nine</span></button>
+    <button class="tarot" type="button" data-up="Pick one cup and look inside" data-down="Cross three things off the list"><img src="img/card-42.png" width="336" height="496" alt="" loading="lazy"><b>Seven of Cups</b><span>Pick one cup and look inside</span></button>
+    <button class="tarot" type="button" data-up="Go and see what is over the hill" data-down="Give it one more honest week"><img src="img/card-43.png" width="336" height="496" alt="" loading="lazy"><b>Eight of Cups</b><span>Go and see what is over the hill</span></button>
+    <button class="tarot" type="button" data-up="Ask for the thing. Out loud" data-down="Share the shelf"><img src="img/card-44.png" width="336" height="496" alt="" loading="lazy"><b>Nine of Cups</b><span>Ask for the thing. Out loud</span></button>
+    <button class="tarot" type="button" data-up="Put the phone down and look at them" data-down="Fix one small thing with one of them"><img src="img/card-45.png" width="336" height="496" alt="" loading="lazy"><b>Ten of Cups</b><span>Put the phone down and look at them</span></button>
+    <button class="tarot" type="button" data-up="Make something for no reason" data-down="Draw it badly and show someone"><img src="img/card-46.png" width="336" height="496" alt="" loading="lazy"><b>Page of Cups</b><span>Make something for no reason</span></button>
+    <button class="tarot" type="button" data-up="Write the letter. Send it, too" data-down="Turn up on time"><img src="img/card-47.png" width="336" height="496" alt="" loading="lazy"><b>Knight of Cups</b><span>Write the letter. Send it, too</span></button>
+    <button class="tarot" type="button" data-up="Listen first. Fix nothing" data-down="Have a bath and tell nobody"><img src="img/card-48.png" width="336" height="496" alt="" loading="lazy"><b>Queen of Cups</b><span>Listen first. Fix nothing</span></button>
+    <button class="tarot" type="button" data-up="Keep your voice low and your words short" data-down="Say you are cross before you are"><img src="img/card-49.png" width="336" height="496" alt="" loading="lazy"><b>King of Cups</b><span>Keep your voice low and your words short</span></button>
+  </div>
+  <h3 id="swords">Swords, for thinking</h3>
+  <div class="wall">
+    <button class="tarot" type="button" data-up="Say it plainly, once" data-down="Sleep on it, then cut"><img src="img/card-50.png" width="336" height="496" alt="" loading="lazy"><b>Ace of Swords</b><span>Say it plainly, once</span></button>
+    <button class="tarot" type="button" data-up="Toss a coin and see which you hope for" data-down="Put one sword down"><img src="img/card-51.png" width="336" height="496" alt="" loading="lazy"><b>Two of Swords</b><span>Toss a coin and see which you hope for</span></button>
+    <button class="tarot" type="button" data-up="Cry if you like. Then eat something" data-down="Tell it to someone as a story"><img src="img/card-52.png" width="336" height="496" alt="" loading="lazy"><b>Three of Swords</b><span>Cry if you like. Then eat something</span></button>
+    <button class="tarot" type="button" data-up="Have a lie down. That is the advice" data-down="Do half a day"><img src="img/card-53.png" width="336" height="496" alt="" loading="lazy"><b>Four of Swords</b><span>Have a lie down. That is the advice</span></button>
+    <button class="tarot" type="button" data-up="Let them have the last word" data-down="Give one back"><img src="img/card-54.png" width="336" height="496" alt="" loading="lazy"><b>Five of Swords</b><span>Let them have the last word</span></button>
+    <button class="tarot" type="button" data-up="Keep rowing. Do not stand up" data-down="Untie it first. Then row"><img src="img/card-55.png" width="336" height="496" alt="" loading="lazy"><b>Six of Swords</b><span>Keep rowing. Do not stand up</span></button>
+    <button class="tarot" type="button" data-up="Take the back door, but take what is yours" data-down="Put them back. Nobody minds"><img src="img/card-56.png" width="336" height="496" alt="" loading="lazy"><b>Seven of Swords</b><span>Take the back door, but take what is yours</span></button>
+    <button class="tarot" type="button" data-up="Take one step sideways" data-down="Walk out as if you meant to"><img src="img/card-57.png" width="336" height="496" alt="" loading="lazy"><b>Eight of Swords</b><span>Take one step sideways</span></button>
+    <button class="tarot" type="button" data-up="Write it down. Put the light out" data-down="Tell one person at breakfast"><img src="img/card-58.png" width="336" height="496" alt="" loading="lazy"><b>Nine of Swords</b><span>Write it down. Put the light out</span></button>
+    <button class="tarot" type="button" data-up="Let it be over" data-down="Pull out one a day"><img src="img/card-59.png" width="336" height="496" alt="" loading="lazy"><b>Ten of Swords</b><span>Let it be over</span></button>
+    <button class="tarot" type="button" data-up="Ask one more question" data-down="Check it before you pass it on"><img src="img/card-60.png" width="336" height="496" alt="" loading="lazy"><b>Page of Swords</b><span>Ask one more question</span></button>
+    <button class="tarot" type="button" data-up="Do the hard one first" data-down="Count to ten. Use all of them"><img src="img/card-61.png" width="336" height="496" alt="" loading="lazy"><b>Knight of Swords</b><span>Do the hard one first</span></button>
+    <button class="tarot" type="button" data-up="Tell the truth and keep it short" data-down="Say one nice thing first"><img src="img/card-62.png" width="336" height="496" alt="" loading="lazy"><b>Queen of Swords</b><span>Tell the truth and keep it short</span></button>
+    <button class="tarot" type="button" data-up="Write down for and against" data-down="Explain it as you would to a child"><img src="img/card-63.png" width="336" height="496" alt="" loading="lazy"><b>King of Swords</b><span>Write down for and against</span></button>
+  </div>
+  <h3 id="pentacles">Pentacles, for work and money</h3>
+  <div class="wall">
+    <button class="tarot" type="button" data-up="Plant it. Do not dig it up to look" data-down="Check the pockets of the old coat"><img src="img/card-64.png" width="336" height="496" alt="" loading="lazy"><b>Ace of Pentacles</b><span>Plant it. Do not dig it up to look</span></button>
+    <button class="tarot" type="button" data-up="Keep two going. Not three" data-down="Put one on the table until Monday"><img src="img/card-65.png" width="336" height="496" alt="" loading="lazy"><b>Two of Pentacles</b><span>Keep two going. Not three</span></button>
+    <button class="tarot" type="button" data-up="Show it to them half done" data-down="Ask what done looks like"><img src="img/card-66.png" width="336" height="496" alt="" loading="lazy"><b>Three of Pentacles</b><span>Show it to them half done</span></button>
+    <button class="tarot" type="button" data-up="Spend a little on something good" data-down="Count what you have. Just once"><img src="img/card-67.png" width="336" height="496" alt="" loading="lazy"><b>Four of Pentacles</b><span>Spend a little on something good</span></button>
+    <button class="tarot" type="button" data-up="Knock " data-down="Say yes to the soup"><img src="img/card-68.png" width="336" height="496" alt="" loading="lazy"><b>Five of Pentacles</b><span>Knock </span></button>
+    <button class="tarot" type="button" data-up="Give a bit. Do not watch where it goes" data-down="Pay back the small one today"><img src="img/card-69.png" width="336" height="496" alt="" loading="lazy"><b>Six of Pentacles</b><span>Give a bit. Do not watch where it goes</span></button>
+    <button class="tarot" type="button" data-up="Water it and go inside" data-down="Pull up what is not working"><img src="img/card-70.png" width="336" height="496" alt="" loading="lazy"><b>Seven of Pentacles</b><span>Water it and go inside</span></button>
+    <button class="tarot" type="button" data-up="Do it again, a bit more neatly" data-down="Stop at five o&#x27;clock"><img src="img/card-71.png" width="336" height="496" alt="" loading="lazy"><b>Eight of Pentacles</b><span>Do it again, a bit more neatly</span></button>
+    <button class="tarot" type="button" data-up="Sit in it. Do not weed" data-down="Cancel one thing"><img src="img/card-72.png" width="336" height="496" alt="" loading="lazy"><b>Nine of Pentacles</b><span>Sit in it. Do not weed</span></button>
+    <button class="tarot" type="button" data-up="Ask the oldest person how they did it" data-down="Write down who gets the clock"><img src="img/card-73.png" width="336" height="496" alt="" loading="lazy"><b>Ten of Pentacles</b><span>Ask the oldest person how they did it</span></button>
+    <button class="tarot" type="button" data-up="Learn one small thing properly" data-down="Do the next page. Just the page"><img src="img/card-74.png" width="336" height="496" alt="" loading="lazy"><b>Page of Pentacles</b><span>Learn one small thing properly</span></button>
+    <button class="tarot" type="button" data-up="Do a little every day" data-down="Change one thing. Try the cheese"><img src="img/card-75.png" width="336" height="496" alt="" loading="lazy"><b>Knight of Pentacles</b><span>Do a little every day</span></button>
+    <button class="tarot" type="button" data-up="Cook something. Sit down to eat it" data-down="Leave the dishes. Go outside"><img src="img/card-76.png" width="336" height="496" alt="" loading="lazy"><b>Queen of Pentacles</b><span>Cook something. Sit down to eat it</span></button>
+    <button class="tarot" type="button" data-up="Buy the good boots. One pair" data-down="Give something away that you like"><img src="img/card-77.png" width="336" height="496" alt="" loading="lazy"><b>King of Pentacles</b><span>Buy the good boots. One pair</span></button>
     <!-- /wall -->
   </div>
 </section>
 
 <section id="print">
   <h2>Print it</h2>
-  <p class="sub">The 22 cards to cut out and shuffle, a poster, a box and labels.</p>
+  <p class="sub">The cards to cut out and shuffle, two posters, a box and labels.</p>
   <div class="print">
-    <div><img src="print/deck-small.jpg" width="900" height="636" loading="lazy" alt="A sheet of eight cards to cut out: the Tower, the Star, the Moon, the Sun, Judgement, the World, and two that say how to play">The pack, on <a href="print/arcanon-deck-a4.pdf">A4 (PDF)</a> or <a href="print/arcanon-deck-letter.pdf">Letter (PDF)</a></div>
-    <div><img src="print/poster-small.jpg" width="700" height="990" loading="lazy" alt="A poster of all 22 cards on deep violet">The poster, <a href="print/arcanon-poster-a3.pdf">A3 (PDF)</a>. It prints well at A2</div>
+    <div><img src="print/deck-small.jpg" width="900" height="636" loading="lazy" alt="A sheet of eight cards to cut out: the Tower, the Star, the Moon, the Sun, Judgement, the World, and two that say how to play">All 78 cards, on <a href="print/arcanon-deck-78-a4.pdf">A4 (PDF)</a> or <a href="print/arcanon-deck-78-letter.pdf">Letter (PDF)</a>. Just the 22, on <a href="print/arcanon-deck-a4.pdf">A4</a> or <a href="print/arcanon-deck-letter.pdf">Letter</a></div>
+    <div><img src="print/poster-78-small.jpg" width="1000" height="707" loading="lazy" alt="A wide poster of all 78 cards on deep violet, with a row for each suit">A poster of all 78, <a href="print/arcanon-poster-78-a3.pdf">A3 (PDF)</a>, or of <a href="print/arcanon-poster-a3.pdf">just the 22</a>. Both print well at A2</div>
     <div><img src="print/box-front-small.jpg" width="600" height="800" loading="lazy" alt="The front of the box: the Fool on a cliff raises a bundle to a huge sun, with a small white dog behind and six of the cards down the side">The box, <a href="print/arcanon-box.pdf">front and back (PDF)</a></div>
     <div><img src="print/label-front-small.jpg" width="600" height="724" loading="lazy" alt="The cartridge label, with the same painting">The labels, on <a href="print/arcanon-labels-a4.pdf">A4 (PDF)</a> or <a href="print/arcanon-labels-letter.pdf">Letter (PDF)</a></div>
   </div>
   <h3>To make the pack</h3>
-  <p class="prose">Print all six pages on both sides of three sheets of card, 250 to 300 gsm, at 100% and in colour. Either way of turning the paper works. If your printer does one side at a time, print pages 1, 3 and 5, put the sheets back, and print 2, 4 and 6. Cut between the marks with a craft knife and a ruler. A card is 70 by 100 mm, a little under A7, so A7 sleeves and laminating pouches fit. A print shop can do the same from the same file.</p>
-  <p class="prose">Two cards are left over from 22, so one says how to play. The other has a code that opens <a href="report.html#make">the page that reads your cards</a>.</p>
+  <p class="prose">Print every page on both sides of the card, 250 to 300 gsm, at 100% and in colour. All 78 take ten sheets, and the 22 take three. Either way of turning the paper works. If your printer does one side at a time, print the odd pages, put the sheets back, and print the even ones. Cut between the marks with a craft knife and a ruler. A card is 70 by 100 mm, a little under A7, so A7 sleeves and laminating pouches fit. A print shop can do the same from the same file.</p>
+  <p class="prose">Each pack has room for two more cards, so one says how to play. The other has a code that opens <a href="report.html#make">the page that reads your cards</a>.</p>
 </section>
 
 <section id="history">
@@ -188,7 +257,7 @@ if (location.hash === "#pack") location.replace("report.html#make");</script>
       <p>In a reading they are taken to be everyday things: wands for doing, cups for feelings, swords for thinking and pentacles for work and money.</p>
     </div>
   </div>
-  <p class="prose">ARCANON deals the 22 major cards, which many readers use on their own. The other 56 are planned.</p>
+  <p class="prose">ARCANON can deal all 78, or only the 22 major cards, which many readers use on their own.</p>
   <h3>Does it work?</h3>
   <p class="prose">There is no scientific evidence that it does. A picture and a few open words can still give you a new way to look at a question, and that is most of the fun. The shuffle here is fair, and the meanings belong to the tradition, with some jokes added.</p>
 </section>

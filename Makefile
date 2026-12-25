@@ -14,16 +14,17 @@ all: $(ROM)
 $(GEN)/font.inc: tools/font.py $(KIT)/tools/make_font.py
 	@mkdir -p $(GEN)
 	$(PY) tools/font.py $@
-$(GEN)/cards.inc: tools/data.py tools/font.py tools/cards.py tools/readings.py tools/qr.py
+$(GEN)/cards.inc: tools/data.py tools/font.py tools/cards.py tools/minors.py tools/pack.py tools/readings.py tools/minor_words.py tools/title.py tools/qr.py
 	@mkdir -p $(GEN)
 	$(PY) tools/data.py $(GEN)
 
 $(ROM): $(SRC) $(GEN)/font.inc $(GEN)/cards.inc
 	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/$(NAME).lst -sbuild/$(NAME).sym
-	@size=$$(wc -c < $@); if [ $$size -ne 65536 ]; then echo "FAIL: ROM is $$size bytes, not 65536"; exit 1; fi
+	@size=$$(wc -c < $@); if [ $$size -ne 131072 ]; then echo "FAIL: ROM is $$size bytes, not 131072"; exit 1; fi
 
 test: $(ROM)
 	$(PY) $(KIT)/tools/vendor.py --check .
+	$(CC) -O2 -o build/fair tests/fair.c
 	$(PY) tests/test_game.py
 	$(MAKE) test-report
 

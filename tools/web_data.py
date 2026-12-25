@@ -18,6 +18,7 @@ CARDS = R.readings()
 def small(text):
     """A capital at the start of each sentence, and for I."""
     t = re.sub(r"\bi\b", "I", text.lower())
+    t = re.sub(r"\b(in|on|until) (may|march|monday)\b", lambda m: f"{m[1]} {m[2].title()}", t)
     return re.sub(r"(^|[.?!] )([a-z])", lambda m: m[1] + m[2].upper(), t)
 
 
@@ -42,7 +43,7 @@ def cases(n):
     for i in range(n):
         s = i % 4
         places = R.SPREADS[s][1]
-        took = [2 * c + rng.randrange(2) for c in rng.sample(range(22), len(places))]
+        took = [2 * c + rng.randrange(2) for c in rng.sample(range(len(names)), len(places))]
         out.append({"link": qr.number_of(s, took), "names": [titled(names[c >> 1]) for c in took], "down": [c & 1 for c in took],
                     "words": [" ".join(R.reading(names[c >> 1], c & 1, p)) for p, c in zip(places, took)],
                     "answer": " ".join(t for t in R.VERDICT[sum(not c & 1 for c in took)] if t) if s == 3 else ""})

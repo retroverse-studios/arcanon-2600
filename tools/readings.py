@@ -6,7 +6,10 @@ A line is 24 cells, and an M or a W takes two of them. A reading is two lines.
 None of it says what will happen: a card says how things look, or suggests
 something to try.
 """
+from functools import lru_cache
+
 from font import cells
+from minor_words import MINOR, RANKS, SUITS
 
 # Each spread: its line on the table, and its places in the order they are picked.
 SPREADS = [
@@ -267,20 +270,38 @@ THE WORLD
 """
 
 
+def split(text):
+    """One line as two: at the end of a sentence if it can be, or else as even as it can be."""
+    words, best = text.split(), None
+    for i in range(1, len(words)):
+        a, b = " ".join(words[:i]), " ".join(words[i:])
+        long = max(len(cells(a)), len(cells(b)))
+        if long <= 24:
+            cost = abs(len(cells(a)) - len(cells(b))) - 12 * (a[-1] in ".?") - 3 * (a[-1] == ",")
+            if best is None or cost < best[0]:
+                best = cost, (a, b)
+    if best is None and len(cells(text)) <= 24:             # one word
+        return text, ""
+    assert best, f"{text!r} will not go on two lines"
+    return best[1]
+
+
+@lru_cache(None)
 def readings():
-    """{card: ((four pairs of lines), (four more, upside down))}"""
+    """{card: ((four pairs of lines), (four more, upside down))}: the 22, then the 56."""
     out, name = {}, None
-    for ln in READ.strip("\n").split("\n"):
+    for ln in (READ.strip("\n") + MINOR.rstrip("\n")).split("\n"):
         if ln == "-":
             out[name].append([])
         elif ln[0] != " ":
             name = ln
             out[name] = [[]]
         else:
-            a, b = ln.split(" / ")
+            a, b = ln.split(" / ") if " / " in ln else split(ln.strip())
             out[name][-1].append((a.strip(), b.strip()))
     for name, ways in out.items():
         assert [len(w) for w in ways] == [4, 4], name
+    assert list(out)[22:] == [f"{r} OF {s}" for s in SUITS for r in RANKS]
     return out
 
 

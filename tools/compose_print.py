@@ -122,7 +122,7 @@ def box_front():
     ry = ty + (tb[3] - tb[1]) + 40
     d.text((pad, ry), TAG.upper(), font=font(38, "Medium"), fill=GOLD)
     beside(img, pad, W - pad, ry + 75, H - 185, 26)
-    foot(d, (("VIDEO GAME CARTRIDGE  ·  64K", PAPER),
+    foot(d, (("VIDEO GAME CARTRIDGE  ·  128K", PAPER),
              ("FOR THE ATARI 2600  ·  NOT MADE OR ENDORSED BY ATARI", DIM)))
     return img
 
@@ -130,9 +130,9 @@ def box_front():
 BLURB = ("Hold the button and think of a question while the cards shuffle. Let go, pick one, and it turns over: the "
          "Hermit, the Star, the Fool and a small dog. Each says one thing as the snag and another as the suggestion, and "
          "something else again upside down.")
-POINTS = ["The 22 famous cards, in the 2600's own colours",
+POINTS = ["All 78 cards, or just the 22 famous ones",
           "Four spreads: one card, three, five, and yes or no",
-          "176 readings, short and mostly kind",
+          "624 readings, short and mostly kind",
           "Send a reading to your phone with a QR code",
           "A shuffle as fair as a real pack's",
           "Predicts nothing. Guaranteed"]

@@ -8,7 +8,8 @@
 ; the whole reading when every place has a card.
 
 CROW_TICKS = 9                  ; a row of a card
-BACK_PAGE = $F4                 ; the back comes after the 22: the third card of the sixth slice
+BACK_PAGE = $F4                 ; the back comes after the 78: the third card of its slice
+BACK_SLICE = SL_DECK+19
 C_SHOW  = 30                    ; frames the back is seen
 
         SUBROUTINE
@@ -28,7 +29,7 @@ CdInit  ldx #ROOM1_END-ROOM0-1
         sta crow
         lda #BACK_PAGE
         sta csrc
-        lda #SL_DECK+5
+        lda #BACK_SLICE
         sta dslice
         rts
 
@@ -158,18 +159,20 @@ CdSay   dec chalf
         sta tptr
         lda CNameHi,y
         jmp .go
-.place  lda CPlaceLo,x
+.place  lda #SL_LIST            ; the places' names are there
+        sta dslice
+        lda CPlaceLo,x
         sta tptr
         lda CPlaceHi,x
         jmp .go
-.read   ldy KindOf,x            ; which of its readings: 0, 44, 88 or 132 on
-        tya
+.read   lda KindOf,x            ; which of its readings: four slices to a kind
         clc
-        adc pick
-        ldy #SL_READ
-.s      cmp #42                 ; 42 to a slice
+        adc #SL_READ
+        tay
+        lda pick
+.s      cmp #39                 ; 39 to a slice
         bcc .got
-        sbc #42
+        sbc #39
         iny
         bne .s
 .got    sty dslice
@@ -202,10 +205,10 @@ CSayCol .byte 12, 0, 12, 0
 .k      SET .k+1
         REPEND
         ENDM
-CNameLo LINES 22, Names, 24, <
-CNameHi LINES 22, Names, 24, >
+CNameLo LINES 78, Names, 24, <
+CNameHi LINES 78, Names, 24, >
 CPlaceLo LINES 20, PlaceNames, 24, <
 CPlaceHi LINES 20, PlaceNames, 24, >
-CReadLo LINES 42, $F000, 48, <
-CReadHi LINES 42, $F000, 48, >
+CReadLo LINES 39, $F000, 48, <
+CReadHi LINES 39, $F000, 48, >
         include "kinds.inc"

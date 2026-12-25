@@ -102,7 +102,7 @@ function rows() {
   const s = spreads[+$("spread").value], was = [...$("rows").children].map((r) => [r.querySelector("select").value, r.querySelector("input").checked]);
   $("rows").replaceChildren(...s.places.map((p, i) => {
     const row = el("div", "", { className: "row" }), a = el("label", s.places.length > 1 ? `Card ${i + 1}` : "Your card"), c = el("select"), b = el("label", "", { className: "flip" }), f = el("input", "", { type: "checkbox" });
-    cards.forEach((n, k) => c.append(el("option", `${k}. ${n}`, { value: k })));
+    cards.forEach((n, k) => c.append(el("option", k < 22 ? `${k}. ${n}` : n, { value: k })));
     c.value = was[i] ? was[i][0] : i;
     f.checked = was[i] ? was[i][1] : false;
     a.append(c);

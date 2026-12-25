@@ -13,6 +13,7 @@ rnd     ds 4                    ; the dice: 32 bits, never 0
 deck    ds 6                    ; the cards on the table, in order: the card times 2, and 1 if it is upside down
 pick    ds 1                    ; the one that was picked
 spread  ds 1                    ; which spread: 0 to 3
+pack    ds 1                    ; 0: the 22 cards. 1: all 78
 place   ds 1                    ; how many of its places have a card
 gone    ds 1                    ; a bit for each card taken from the table
 took    ds 5                    ; the card in each place
@@ -36,7 +37,7 @@ want    ds 1                    ; and for each that should be
 half    ds 1                    ; the card being moved is half done
 sel     ds 1                    ; the card chosen
 held    ds 1                    ; frames, up to 255
-deal    ds 1                    ; the last shuffle's step
+deal    ds 1                    ; the last shuffle's step. While waiting, how often the second line has changed
 glow    ds 1                    ; the cards' colours move with it
 ROOM0_END
 
@@ -73,4 +74,20 @@ qb      ds 1                    ; and its bits, as they go
 qv      ds 9                    ; the nine bytes that change
 qmask   ds 1                    ; the dots of a byte to turn over
 ROOM3_END
+
+; Room 4's, the title. The colours first, as in room 2.
+        org ROOM0+23
+icols   ds 1                    ; columns of the picture still to draw
+ihalf   ds 1                    ; halves of the words to draw
+ibits   ds 1                    ; the eyes' two columns and the tail, to draw again
+iris    ds 1                    ; how many zones are lit
+imode   ds 1                    ; 0, or frames since fire
+itick   ds 1                    ; frames
+iwait   ds 1                    ; frames the words have been there
+isay    ds 1                    ; which words
+istep   ds 1                    ; which look
+ilook   ds 1                    ; frames left of it
+ieye    ds 1                    ; the eyes: ahead, left, right, shut
+itail   ds 1
+ROOM4_END
         org ROOM3_END

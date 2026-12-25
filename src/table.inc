@@ -1,15 +1,17 @@
 ; table.inc: the table, the kit's room 0. Six cards face down. Left and right
-; choose a spread, and fire held shuffles while the player thinks of a
+; choose a spread, up and down the 22 cards or all 78, and fire held shuffles while the player thinks of a
 ; question. Then the player picks a card for each place in the spread. A card
 ; that has been taken leaves a gap.
 ;
 ; The dice turn on every frame of a shuffle. When fire is let go, six cards are
-; drawn from the 22, one at a time and each either way up, so every card is as
+; drawn from the pack, one at a time and each either way up, so every card is as
 ; likely as any other and a short hold is as fair as a long one.
 
 TCOL_TICKS = 42                 ; a column of 80 rows
 THOP_TICKS = 28                 ; half a card, raised or put back
-TDEAL_TICKS = 15                ; a card drawn: 12 at most
+TDEAL_TICKS = 30                ; a card drawn: 27 at most
+TSAY_FRAMES = 150               ; how long the second line stays while it takes turns
+TIDLE = 48                      ; times it changes before the title comes back: two minutes
 HOP_LOW = 20                    ; the kernel's index of a card's bottom row, and the 42 rows it moves in
 HOP_ROWS = 41
 
@@ -27,7 +29,7 @@ TaInit  ldx #ROOM0_END-ROOM0-1
         stx tcols
         ldx #4
         stx thalf
-        lda rnd                 ; at power on: any start but 0
+        lda rnd                 ; at power on: any start but 0, and the title first
         ora rnd+1
         ora rnd+2
         ora rnd+3
@@ -37,6 +39,8 @@ TaInit  ldx #ROOM0_END-ROOM0-1
         sta rnd+1
         sta rnd+2
         sta rnd+3
+        lda #4
+        sta nextroom
 .out    lda place               ; back from a card, with more to pick?
         beq TaFresh
         lda #3
@@ -49,6 +53,9 @@ TaInit  ldx #ROOM0_END-ROOM0-1
 ; TaFresh: nothing picked, and a spread to choose.
 TaFresh ldx spread
         stx say                 ; the first four lines are the spreads
+        lda #0
+        sta held
+        sta deal
         lda #SAY_HOLD
         bne TaSays
 
@@ -136,8 +143,9 @@ TaInput lda btnNew
         lda joyNew
         bmi .more
         asl
-        bpl .out
-        dec spread
+        bmi .left
+        jmp TaPack
+.left   dec spread
         jmp .sp
 .more   inc spread
 .sp     lda spread
@@ -213,6 +221,45 @@ TaInput lda btnNew
         lda #SFX_PICK
         jmp Play0
 
+; TaPack: up and down, while waiting: the 22 cards, or all 78. A = the stick, turned left once.
+        SUBROUTINE
+TaPack  asl                     ; down: the 22. Up: all 78
+        bmi .less
+        asl
+        bmi .all
+        inc held                ; the second line takes turns
+        lda held
+        cmp #TSAY_FRAMES
+        bcc .rts
+        inc deal
+        lda deal
+        cmp #TIDLE
+        bcs .title
+        lsr
+        lda #SAY_HOLD
+        bcc .two
+        bcs .pack
+.less   lda #0
+        beq .p
+.all    lda #1
+.p      sta pack
+        lda #SFX_MOVE
+        jsr Play0
+        lda #1                  ; so that HOLD FIRE is next
+        sta deal
+.pack   lda pack
+        clc
+        adc #SAY_PACK
+.two    sta say+1
+        lda #0
+        sta held
+        lda #2                  ; only the second line
+        sta thalf
+.rts    rts
+.title  lda #4
+        sta nextroom
+        rts
+
 ; TaRight: choose the next card right of X. There is always one: six cards, five places at most.
 TaRight inx
         cpx #6
@@ -229,13 +276,17 @@ TaSel   stx sel
 
 Bit6    .byte 1, 2, 4, 8, 16, 32
 
-; TaDeal: draw the next of the six. The low six bits of a roll are a card and
-; which way up it is. 44 and over is no card, and a card that is there already
+; TaDeal: draw the next of the six. A roll is a card and which way up it is: its
+; low six bits for the 22, all eight for the 78. 44 and over, or 156, is no card, and a card that is there already
 ; will not do: both are rolled again, so nothing is favoured.
         SUBROUTINE
-TaDeal  jsr Rand
-        and #$3F
-        cmp #44
+TaDeal  ldx #3                  ; three rolls, and only the last is used: one
+.roll   jsr Rand                ; roll has a little to do with the next, and
+        dex                     ; some of the 78 came up together too often
+        bne .roll
+        ldx pack
+        and .mask,x
+        cmp .many,x
         bcs .out
         sta bi
         ldx deal
@@ -257,6 +308,8 @@ TaDeal  jsr Rand
         ldx #$FF
         jmp TaNext
 .out    rts
+.mask   .byte $3F, $FF
+.many   .byte 44, 156
 
 ; ---------------------------------------------------------------- drawing
         SUBROUTINE

@@ -16,26 +16,25 @@ There will be a web version too. The cartridge comes first, because its limits d
 - Each row has an ink and a paper of its own. Nothing flickers.
 - The six sprites side by side are the ink, the background is the paper, and a black playfield covers what is beside the card.
 - A card is shown from the cartridge's RAM, so it can be turned over a row at a time, and drawn upside down from the same picture.
-- A picture takes 512 bytes, four to a slice. The 22 famous cards and the back take 11.5K.
+- A picture takes 512 bytes, four to a slice. All 78 and the back take 40K.
 
 ## Built, 2026-12-25
 
-- The 22 famous cards, either way up, and a card back.
+- All 78 cards, either way up, and a card back. Up and down on the table choose the whole pack or just the 22 famous cards. The minor cards show a scene, as Pamela Colman Smith's do, and each suit has a sky of its own.
+- A title screen: the Fool looks over a fan of cards, and the dog wags its tail.
 - Four spreads: one card, three, five, and yes or no. The player thinks of a question while the cards are shuffled, then picks a card for each place from six on the table.
 - Not past, present and future, which sounds like predicting. The three are the situation, the snag and a suggestion.
-- A reading for every card in four kinds of place, either way up: 176, two lines each. A yes comes with a help and a no with a snag.
+- A reading for every card in four kinds of place, either way up: 624, two lines each. A yes comes with a help and a no with a snag.
 - The whole reading on one page, to look back over.
-- SEND TO MY PHONE, at the end of a reading: a QR code to `arcanon-2600.retroverse.studio`, and a page there that shows the reading, takes the question, and saves, prints and archives it. The link is 16 digits: the spread, and three for each of five cards. It has room for all 78 cards, so it will not change when the other 56 come.
+- SEND TO MY PHONE, at the end of a reading: a QR code to `arcanon-2600.retroverse.studio`, and a page there that shows the reading, takes the question, and saves, prints and archives it. The link is 16 digits: the spread, and three for each of five cards. It has room for all 78 cards.
 - The same page takes cards from a real pack.
-- A box, labels, a poster of the 22 cards, and the pack itself to print and cut out, eight to a sheet.
-- The cartridge is 64K, with 14 of its 32 slices empty.
+- A box, labels, a poster of the 22 cards and one of all 78, and the pack itself to print and cut out, eight to a sheet.
+- The cartridge is 128K, with 19 of its 64 slices empty. A Harmony Encore holds 512K. Whether the other flash cartridges run a 3E game of 128K is still to be tested, so the last 64K build, with the 22 cards, is kept in `downloads/`.
 
 ## Next, *proposed*
 
-1. A title screen.
-2. A manual.
-3. The 56 minor cards, as a choice before the shuffle: the 22, or all 78. Pictures and readings like the 22's would take about 50K, so the cartridge would be 128K. A Harmony Encore holds 512K. Whether the other flash cartridges run a 3E game of 128K is still to be tested.
-4. An options screen: upside-down cards on or off, and perhaps a second voice.
+1. A manual.
+2. An options screen: upside-down cards on or off, and perhaps a second voice.
 
 ## Ideas from the newer programs, *proposed*
 
@@ -56,6 +55,7 @@ On the report page and in the web app:
 
 For the full web app, a big ARCANON beside the big NUMERON and ASTRON (Michael, 2026-12-25), also *proposed*:
 
+- **A painted deck** (Michael), made with an image model, beside the cartridge's own cards. The player picks which to use. It stays off the cartridge: 48 dots by 62 rows is too coarse for a painting. All 78 need one style and one palette, so a few cards come first as a trial.
 - **Three kinds of reading, as ASTRON has.** Put together from fixed pieces; ready-made paragraphs that work offline; and, only for a player who brings their own key, one written live by a language model, with a plain note that the question and cards leave the computer.
 - **Light, truth and shadow** for each card, as in NUMERON and ASTRON.
 - **More layouts**, up to the ten-card Celtic Cross, and a choice of old decks beside our own (Arcana Observatory, TarotCaster). Check the source of every scan first.

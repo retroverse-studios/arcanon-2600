@@ -8,6 +8,6 @@
 
 **Words:** A cheerful young traveller in a feathered cap and a red tunic, carrying a small cloth bundle tied to a stick over the shoulder, strides with one foot over the very edge of a high cliff, looking up at the sky, one small white dog jumping at their heels, an enormous golden sun low behind, blue and violet dawn sky with stars fading, sea of cloud far below. Painted 1980s video game box art, gouache on board, dramatic cinematic light, rich colour, tall view, no text, no letters, no logos.
 
-[`tools/deck.py`](../tools/deck.py) makes the pack to cut out and the poster, from the cartridge's own drawings and lettering. No image model had a part in those.
+[`tools/deck.py`](../tools/deck.py) makes the packs to cut out and the posters, from the cartridge's own drawings and lettering. No image model had a part in those.
 
-`cards.png` and `all-cards.png` are the cartridge's own cards, drawn by [`tools/cards.py`](../tools/cards.py) in the colours of a television.
+`cards.png` and `all-cards.png` are the cartridge's own cards, drawn by [`tools/cards.py`](../tools/cards.py) and [`tools/minors.py`](../tools/minors.py) in the colours of a television. `title.png` is the title screen, from an emulator.

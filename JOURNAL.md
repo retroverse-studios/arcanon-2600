@@ -50,3 +50,16 @@
 **A song, 2026-12-25.** *Leap, but Look First*, hot-club gypsy swing, is on the page, with a **Listen to the song** button near the top. Generative AI models wrote the words from the cartridge's own readings and made the music and singing, and Michael picked it by ear from three takes. It was going to be called *Take the Dog*, from the Fool's card, but Michael found that confusing. It belongs to [Third Voice](https://third-voice.retroverse.studio/). It is not on the cartridge.
 
 **A trailer, 2026-12-25.** Michael asked for one the day the page went up, watched it, and asked for it on the page. Three painted cards tell its story: the Fool, the Tower, and Death with a rose. The shuffle in it is the cartridge's own. A program shuffled until it had tables worth filming, and the poor deals were cut out.
+
+**A title screen, and all 78 cards, 2026-12-25.** Michael asked for a title screen, and then for a choice of "22 or all 78".
+
+- The title is the Fool, looking over a fan of cards, with the dog beside them. They were on the box already. The eyes and the tail move by copying a few rows of the picture over again.
+- The 56 minor cards could have been a count of cups or swords, as in the old packs. Each shows a scene instead. That meant the readings could talk about what is in the picture: the fish in the cup, the boat with six swords in it, the cat on the Queen of Wands.
+- The readings were written first, 448 of them, and the pictures drawn to match. Two lines out of the 448 were too long for the screen.
+- In the first drawings the couple on the Four of Wands were one red block, eight flying sticks were a zigzag, and six swords in a boat looked like candles. They were drawn again.
+- Up and down on the table choose the pack. The second line of words takes turns to say so, because nobody would guess.
+- The cartridge went from 64K to 128K.
+- The shuffle of all 78 was not quite fair. The old test passed, but one figure was higher than it should be, so the shuffle was copied in C and run 30 million times. Some cards came up beside each other about five percent too often, because one roll of the dice had a little to do with the next, and the old test did not roll them as fast as the cartridge does. Three rolls for each card, using only the last, cured it. The 22-card shuffle was close to fair all along.
+- 78 cards and the two spare ones come to 80, which is exactly ten sheets of eight.
+
+**A painted deck, 2026-12-25.** Michael asked whether an image model could make a second deck, for the cartridge or for the bigger web version. It is in the brief for the web version. A painting has too much in it for 48 dots by 62 rows.

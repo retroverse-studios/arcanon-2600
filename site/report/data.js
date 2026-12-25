@@ -158,7 +158,63 @@ export default {
 "The Moon",
 "The Sun",
 "Judgement",
-"The World"
+"The World",
+"Ace of Wands",
+"Two of Wands",
+"Three of Wands",
+"Four of Wands",
+"Five of Wands",
+"Six of Wands",
+"Seven of Wands",
+"Eight of Wands",
+"Nine of Wands",
+"Ten of Wands",
+"Page of Wands",
+"Knight of Wands",
+"Queen of Wands",
+"King of Wands",
+"Ace of Cups",
+"Two of Cups",
+"Three of Cups",
+"Four of Cups",
+"Five of Cups",
+"Six of Cups",
+"Seven of Cups",
+"Eight of Cups",
+"Nine of Cups",
+"Ten of Cups",
+"Page of Cups",
+"Knight of Cups",
+"Queen of Cups",
+"King of Cups",
+"Ace of Swords",
+"Two of Swords",
+"Three of Swords",
+"Four of Swords",
+"Five of Swords",
+"Six of Swords",
+"Seven of Swords",
+"Eight of Swords",
+"Nine of Swords",
+"Ten of Swords",
+"Page of Swords",
+"Knight of Swords",
+"Queen of Swords",
+"King of Swords",
+"Ace of Pentacles",
+"Two of Pentacles",
+"Three of Pentacles",
+"Four of Pentacles",
+"Five of Pentacles",
+"Six of Pentacles",
+"Seven of Pentacles",
+"Eight of Pentacles",
+"Nine of Pentacles",
+"Ten of Pentacles",
+"Page of Pentacles",
+"Knight of Pentacles",
+"Queen of Pentacles",
+"King of Pentacles"
 ],
 "words": [
 [
@@ -467,6 +523,790 @@ export default {
 "Perfect is getting in the way of done",
 "You are closer than it looks",
 "Do the last dull bit and call it done"
+]
+],
+[
+[
+"A stick with a new leaf on it. It is alive",
+"Great ideas at midnight are often just late",
+"You feel like doing it. Use that",
+"Start it today, badly"
+],
+[
+"The spark is there. The wood is damp",
+"You bought the kit, but not the time",
+"An idea can sit in a drawer until spring",
+"Let this one go. You have others"
+]
+],
+[
+[
+"You are looking at the map, with your coat on",
+"Planning feels a lot like going",
+"You can see a long way from here",
+"Pick a road. Any good road"
+],
+[
+"Home is comfy, and the map is folded",
+"Two plans, and both need the car",
+"Staying put is a plan too",
+"Go as far as the corner and look"
+]
+],
+[
+[
+"The ships are out, and you are on the hill",
+"You are watching the sea, not the pot",
+"The first part is done, and done well",
+"Look up. Plan the next bit"
+],
+[
+"A ship is late. Ships often are",
+"You sent it off with no address",
+"Late is not the same as lost",
+"Send a note and ask where it is"
+]
+],
+[
+[
+"There is bunting up, and a good reason",
+"The party is lovely. Who is washing up?",
+"People are glad you came",
+"Mark it. Even a small cake counts"
+],
+[
+"A quiet party, with the good biscuits",
+"Everyone is polite. It is exhausting",
+"Home is where your shoes come off",
+"Invite one person, not twenty"
+]
+],
+[
+[
+"Five people, five sticks, one tent",
+"Everyone is talking, so nobody is wrong yet",
+"A good argument clears the air",
+"Take turns. You go second"
+],
+[
+"The row is over, or hiding",
+"Keeping the peace is keeping you busy",
+"They are cross with the tent, not you",
+"Say the thing, kindly, out loud"
+]
+],
+[
+[
+"You won something. There is a hat",
+"The cheering stops. The washing does not",
+"People noticed. You may as well enjoy it",
+"Take the bow. Then thank the horse"
+],
+[
+"You did well, and nobody said so",
+"You are waiting for clapping",
+"You know it was good. That will do",
+"Clap for somebody else"
+]
+],
+[
+[
+"You are on the hill, and they want it",
+"You are guarding it from people who left",
+"High ground, dry feet. Good spot",
+"Hold on to this one. It is yours"
+],
+[
+"It is a small hill, and a long day",
+"You are arguing out of habit",
+"You can put the stick down and still be right",
+"Choose a smaller hill"
+]
+],
+[
+[
+"It is all coming at once, and fast",
+"Quick answers, and one to the wrong person",
+"Things are moving. No need to push",
+"Answer it now, while it is warm"
+],
+[
+"It is in the post, somewhere",
+"Hurrying it made it later",
+"A slow day is a chance to read it twice",
+"Do not press send yet"
+]
+],
+[
+[
+"Tired, a bit bruised, and still here",
+"You are ready for a fight nobody planned",
+"You have come through worse than this",
+"One more go. Then sit down"
+],
+[
+"The fence is up, with you behind it",
+"You are guarding an empty shed",
+"Not every noise is a wolf",
+"Take one post out and call it a gate"
+]
+],
+[
+[
+"You have all the sticks. All of them",
+"You said yes ten times",
+"You are nearly at the door",
+"Put some down. Count who picks them up"
+],
+[
+"The load is slipping. Let some of it",
+"Half of those are not your sticks",
+"Putting it down is not dropping it",
+"Hand one over today"
+]
+],
+[
+[
+"Somebody keen has had an idea",
+"All start and no middle",
+"You do not need to be good at it yet",
+"Try it for ten minutes"
+],
+[
+"Keen, but hiding it",
+"The new hobby has a lot of gear",
+"Bored is where ideas come in",
+"Finish the last one first"
+]
+],
+[
+[
+"Off at a gallop, in great boots",
+"He left before the directions",
+"Brave gets you through the gate",
+"Go. But take a snack"
+],
+[
+"A lot of dust, and not much road",
+"The horse would like a word",
+"Slowing down is also riding",
+"Walk the horse round once"
+]
+],
+[
+[
+"She walks in and the room warms up",
+"Being the fun one is a lot of work",
+"You are good at this, and it shows",
+"Wear the loud one"
+],
+[
+"Still warm. Just not for everyone today",
+"You are comparing. Stop comparing",
+"The cat likes you as you are",
+"Stay in. Let them miss you"
+]
+],
+[
+[
+"A big plan, and the voice to go with it",
+"He has the vision. You have the list",
+"People will follow a clear idea",
+"Say it in one sentence"
+],
+[
+"Lots of orders, and no lunch",
+"He heard you. He just said it louder",
+"You can lead from the back",
+"Ask them what they think. Then wait"
+]
+],
+[
+[
+"The cup is full, and you did not pour it",
+"It is running over on to the good rug",
+"You have plenty of heart for this",
+"Say the nice thing out loud"
+],
+[
+"The cup is empty. Cups get like that",
+"You are pouring for everybody else",
+"Empty cups are easy to fill",
+"Have a drink of water. Really"
+]
+],
+[
+[
+"Two cups, one toast, good company",
+"You are both waiting to be asked",
+"Someone gets the joke. Keep them",
+"Meet halfway. Bring cake"
+],
+[
+"One cup is a bit further away",
+"You are keeping score. So are they",
+"It is a chip, not a crack",
+"Ask how they are, and mean it"
+]
+],
+[
+[
+"Three friends, and no agenda",
+"One more round was the wrong round",
+"Your friends are funnier than you remember",
+"Ring them. Tonight, if you can"
+],
+[
+"Three is a crowd, on some days",
+"There is gossip, and you are holding some",
+"An early night is also a treat",
+"Leave while it is still fun"
+]
+],
+[
+[
+"Three cups there, and a fourth on offer",
+"You are bored, which is hard to shop for",
+"There is more here than you are looking at",
+"Look up. Somebody is holding one out"
+],
+[
+"You have had enough of sitting under trees",
+"No is a habit. A tidy one",
+"You are hungry again. Good",
+"Say yes to the next small thing"
+]
+],
+[
+[
+"Three spilt. Two still standing",
+"You are only counting the wet ones",
+"It was worth being sad about",
+"Be sad. Then turn round"
+],
+[
+"The floor is nearly dry",
+"You keep going back to the puddle",
+"Two cups is enough for company",
+"Get a cloth, and then get the two"
+]
+],
+[
+[
+"An old photo, and a smell of cut grass",
+"It was not that sunny. Nobody checked",
+"An old friend still knows your laugh",
+"Do a thing you loved when you were nine"
+],
+[
+"The past is nice, and it has no kitchen",
+"You kept the box. You never open it",
+"You are taller now. It helps",
+"Keep one thing. Give away the rest"
+]
+],
+[
+[
+"Seven cups, and one has a dragon in it",
+"It is easy to want all of them",
+"Nice problem. It is still a choice",
+"Pick one cup and look inside"
+],
+[
+"The fog is off, and two cups are real",
+"You chose. Now you miss the cloud",
+"Fewer choices, better sleep",
+"Cross three things off the list"
+]
+],
+[
+[
+"You stacked them neatly, and walked on",
+"Leaving is easy. Explaining is not",
+"You are allowed to have had enough",
+"Go and see what is over the hill"
+],
+[
+"Halfway up the hill, looking back",
+"You left, but you kept the key",
+"Coming back is not losing",
+"Give it one more honest week"
+]
+],
+[
+[
+"A full shelf, and a very pleased face",
+"You got what you asked for. Dust it",
+"It is fine to like what you have",
+"Ask for the thing. Out loud"
+],
+[
+"Nearly everything, and one small itch",
+"Smug is not a good colour on anyone",
+"Small treats work. That is science, nearly",
+"Share the shelf"
+]
+],
+[
+[
+"A rainbow, and everyone is in the garden",
+"Happy families have a rota",
+"These are your people. Odd, but yours",
+"Put the phone down and look at them"
+],
+[
+"The picture is nice. The frame is tight",
+"You want it perfect. They want tea",
+"Family can be people you picked",
+"Fix one small thing with one of them"
+]
+],
+[
+[
+"There is a fish in the cup, and it is chatty",
+"It is a sweet idea, and it is wet",
+"A silly idea can be a good one",
+"Make something for no reason"
+],
+[
+"The fish has gone quiet",
+"Sulking is a slow way to ask",
+"You are not too old for this",
+"Draw it badly and show someone"
+]
+],
+[
+[
+"He has come a long way with a full cup",
+"Lovely speech. What was the question?",
+"Somebody means well, and says so",
+"Write the letter. Send it, too"
+],
+[
+"A lot of sighing, and very little horse",
+"You like the idea more than the thing",
+"A small promise kept beats a poem",
+"Turn up on time"
+]
+],
+[
+[
+"She can tell how you are by the doorbell",
+"You are carrying somebody else's rain",
+"You are a good listener. Someone noticed",
+"Listen first. Fix nothing"
+],
+[
+"Everybody's feelings, and no towel",
+"You said you were fine. Twice",
+"A shut door can be a kindness",
+"Have a bath and tell nobody"
+]
+],
+[
+[
+"Rough sea, steady chair",
+"He is calm. He is also not telling you",
+"You can feel it and still steer",
+"Keep your voice low and your words short"
+],
+[
+"The lid is on, and it is rattling",
+"It will come out at the wrong dinner",
+"It is all right to be a bit splashed",
+"Say you are cross before you are"
+]
+],
+[
+[
+"One clear thought, and it is sharp",
+"Being right can cut the wrong way",
+"You already know the word for it",
+"Say it plainly, once"
+],
+[
+"The thought is there. So is the fog",
+"A clever answer to another question",
+"Not knowing yet is honest",
+"Sleep on it, then cut"
+]
+],
+[
+[
+"A draw, with both eyes shut",
+"Not choosing is tiring your arms",
+"It can wait one night. Only one",
+"Toss a coin and see which you hope for"
+],
+[
+"One eye is open. You saw it",
+"You asked ten people and got ten answers",
+"Either one will do. That is the secret",
+"Put one sword down"
+]
+],
+[
+[
+"That hurt, and it is allowed to",
+"You keep pressing it to see if it is sore",
+"It is clean. Clean ones mend",
+"Cry if you like. Then eat something"
+],
+[
+"It is mending, and it itches",
+"You are over it, you say, again",
+"It hurts less than it did in May",
+"Tell it to someone as a story"
+]
+],
+[
+[
+"Lying down, on purpose",
+"You are resting and feeling bad about it",
+"Nothing will catch fire in an hour",
+"Have a lie down. That is the advice"
+],
+[
+"Up again, and a little too soon",
+"A rest with a phone is not a rest",
+"Your legs work. Go gently",
+"Do half a day"
+]
+],
+[
+[
+"You won, and now you eat alone",
+"You have the swords. They have the pub",
+"Walking off is also a move",
+"Let them have the last word"
+],
+[
+"The fight is done. The sulk is not",
+"You are still winning it, in the shower",
+"Sorry is only five letters",
+"Give one back"
+]
+],
+[
+[
+"Moving on, slowly, in a small boat",
+"You packed the trouble as well",
+"The water is smoother on this side",
+"Keep rowing. Do not stand up"
+],
+[
+"The boat is tied to something",
+"You are rowing, and so are they, backwards",
+"You know this river by now",
+"Untie it first. Then row"
+]
+],
+[
+[
+"Tiptoeing off with five of the seven",
+"It is clever, and someone is looking",
+"You do not have to tell them everything",
+"Take the back door, but take what is yours"
+],
+[
+"It is coming out, a little at a time",
+"You are fooling one person. Guess who",
+"Owning up is lighter than five swords",
+"Put them back. Nobody minds"
+]
+],
+[
+[
+"It looks like a cage. Count the bars",
+"You cannot see the gap with your eyes shut",
+"The knot is a bow. Pull one end",
+"Take one step sideways"
+],
+[
+"The blindfold is off. It is bright",
+"You are free, and still standing there",
+"You got out of one like this before",
+"Walk out as if you meant to"
+]
+],
+[
+[
+"Three in the morning, and thinking",
+"It all looks bigger in pyjamas",
+"Most of it has not happened",
+"Write it down. Put the light out"
+],
+[
+"It is getting light outside",
+"You are worried that you are not worried",
+"Somebody else has this exact worry",
+"Tell one person at breakfast"
+]
+],
+[
+[
+"Well, that is all ten. None left",
+"A bit much, lying there. One would do",
+"From the floor, the sun is coming up",
+"Let it be over"
+],
+[
+"You are sitting up. Look at you",
+"You are polishing the swords",
+"The worst bit is behind you. In your back",
+"Pull out one a day"
+]
+],
+[
+[
+"Sharp eyes, and a lot of questions",
+"You are asking to win, not to know",
+"Curious is better than sure",
+"Ask one more question"
+],
+[
+"All talk, and the wind is up",
+"That was a secret, and now it is news",
+"You can change your mind. It is yours",
+"Check it before you pass it on"
+]
+],
+[
+[
+"Straight at it, with the visor down",
+"He is right, and he is in the pond",
+"Get to the point. It is a good point",
+"Do the hard one first"
+],
+[
+"Very fast, and the wrong windmill",
+"You answered before they finished",
+"A second thought is free",
+"Count to ten. Use all of them"
+]
+],
+[
+[
+"Kind, clear, and not fooled",
+"Your joke had an edge on it",
+"No is a whole sentence",
+"Tell the truth and keep it short"
+],
+[
+"The words are cold. Put the kettle on",
+"You are marking them out of ten",
+"She has been hurt. It is not you",
+"Say one nice thing first"
+]
+],
+[
+[
+"He has read all of the rules. Twice",
+"It is logical, and nobody likes it",
+"A fair person is looking at this",
+"Write down for and against"
+],
+[
+"A good brain in a bad mood",
+"He is using long words at you",
+"You do not have to win by logic",
+"Explain it as you would to a child"
+]
+],
+[
+[
+"One good coin, or one good seed",
+"You are keeping it for best",
+"There is enough to start with",
+"Plant it. Do not dig it up to look"
+],
+[
+"The coin rolled under something",
+"A bargain, and you have three already",
+"Waiting costs nothing this week",
+"Check the pockets of the old coat"
+]
+],
+[
+[
+"Two things in the air, and you are dancing",
+"It all works until the phone rings",
+"You are better at this than it feels",
+"Keep two going. Not three"
+],
+[
+"One has dropped. It bounced",
+"You are juggling the diary as well",
+"Nobody saw, and nobody minds",
+"Put one on the table until Monday"
+]
+],
+[
+[
+"Good work, with other people in it",
+"Three experts and one ladder",
+"Somebody knows the bit you do not",
+"Show it to them half done"
+],
+[
+"Everyone is working. On different churches",
+"Nobody said who has the drawings",
+"You can do this part alone",
+"Ask what done looks like"
+]
+],
+[
+[
+"It is safe. You are sitting on it",
+"Holding on this tight, you cannot wave",
+"You saved some. Well done",
+"Spend a little on something good"
+],
+[
+"The purse is open. So is the window",
+"You bought it to feel better. Did it work?",
+"Letting go of one leaves three",
+"Count what you have. Just once"
+]
+],
+[
+[
+"Cold out, and there is a light on",
+"You walked past the door. It was open",
+"You are not the only one in the snow",
+"Knock "
+],
+[
+"The snow is stopping",
+"You got used to being cold",
+"Someone wants to help and feels awkward",
+"Say yes to the soup"
+]
+],
+[
+[
+"Someone is giving, someone is counting",
+"A gift with a string on it is a lead",
+"There is enough to go round",
+"Give a bit. Do not watch where it goes"
+],
+[
+"It is a loan in a party hat",
+"You give a lot and say so",
+"You may take help and owe nothing",
+"Pay back the small one today"
+]
+],
+[
+[
+"Leaning on the spade, looking at beans",
+"Watching it does not make it grow",
+"It is going better than it was in March",
+"Water it and go inside"
+],
+[
+"A lot of digging for one bean",
+"You are staying because you have stayed",
+"You learned the soil. That is worth having",
+"Pull up what is not working"
+]
+],
+[
+[
+"Head down, making the eighth one",
+"It was good enough at number six",
+"You are getting better. Look at the first",
+"Do it again, a bit more neatly"
+],
+[
+"Busy, and not sure what at",
+"You are sanding the back of the drawer",
+"A job can be just a job",
+"Stop at five o'clock"
+]
+],
+[
+[
+"A good garden, and all your own work",
+"It is lovely, and nobody is invited",
+"You can look after yourself. You have",
+"Sit in it. Do not weed"
+],
+[
+"Nice things, and a lot of dusting",
+"You are working to pay for the shed",
+"You need less than the catalogue says",
+"Cancel one thing"
+]
+],
+[
+[
+"Old walls, old dogs, a full table",
+"Everyone has a view about the house",
+"It was built to last, and so were you",
+"Ask the oldest person how they did it"
+],
+[
+"There is a will, and so there are cousins",
+"You kept it all, even the lamp",
+"You can start your own tradition",
+"Write down who gets the clock"
+]
+],
+[
+[
+"A beginner with a notebook. Good sign",
+"Reading about it is not doing it",
+"Slow learners keep it longer",
+"Learn one small thing properly"
+],
+[
+"The course is paid for. The book is shut",
+"You are waiting until you are good",
+"You know more than you did on Monday",
+"Do the next page. Just the page"
+]
+],
+[
+[
+"The horse is standing still, and so is he",
+"Reliable, yes. Like a wardrobe",
+"Slow and steady is at least steady",
+"Do a little every day"
+],
+[
+"Stuck in a field, with good reasons",
+"It is the same sandwich again",
+"Dull jobs do end",
+"Change one thing. Try the cheese"
+]
+],
+[
+[
+"There is soup on, and a rabbit by the door",
+"You feed everyone and eat standing up",
+"You make a place feel like home",
+"Cook something. Sit down to eat it"
+],
+[
+"The house is tidy. The queen is not",
+"Worrying is not housework",
+"Good enough is good, and it is enough",
+"Leave the dishes. Go outside"
+]
+],
+[
+[
+"He has done well, and the chair is comfy",
+"Enough keeps moving. Have you seen it?",
+"A steady person will give you a hand",
+"Buy the good boots. One pair"
+],
+[
+"A lot of gold, and nobody to play with",
+"He knows what it all costs",
+"You are richer in biscuits than most",
+"Give something away that you like"
 ]
 ]
 ],

@@ -2,19 +2,22 @@
 
 A tarot toy for the Atari 2600. Think of a question, shuffle, and turn over a card for each place in a spread.
 
+![The title screen: the Fool looks over a fan of cards, with a dog beside them](art/title.png)
+
 ![Six of the cards](art/cards.png)
 
 The shuffle is fair. The meaning belongs to the tradition, and there is no scientific evidence that tarot works. It is for fun, and nothing here predicts anything.
 
-**Status, 2026-12-25:** the 22 famous cards, either way up, four spreads, and a QR code that sends a reading to a phone. There is a box, labels, a poster and [a pack to print and cut out](https://arcanon-2600.retroverse.studio/#print). A title screen, a manual and the 56 minor cards are still to come.
+**Status, 2026-12-25:** all 78 cards, or just the 22 famous ones, either way up, with four spreads and a QR code that sends a reading to a phone. There is a title screen, a box, labels, two posters and [a pack to print and cut out](https://arcanon-2600.retroverse.studio/#print). A manual is still to come.
 
 ## To play
 
 **[Play it in your browser](https://arcanon-2600.retroverse.studio/)**, or in Stella:
 
-`stella -bs 3E downloads/arcanon.bin`. It is a 64K cartridge of type 3E.
+`stella -bs 3E downloads/arcanon.bin`. It is a 128K cartridge of type 3E. Some flash cartridges may stop at 64K. `downloads/arcanon-22-cards-64k.bin` is an earlier build for those, with the 22 famous cards and no title screen.
 
-- **Left and right** (or SELECT) choose a spread.
+- **Fire** leaves the title screen.
+- **Left and right** (or SELECT) choose a spread. **Up** plays with all 78 cards, and **down** with just the 22.
 - **Hold fire** (Space in Stella) and think of your question. Let go when you are ready.
 - **Left and right** choose a card for the place it asks for, and **fire** turns it over. Fire again reads it.
 - At the end the whole reading is on one page. **Up and down** and **fire** look at a card again, send the reading to a phone, or shuffle again.
@@ -30,11 +33,11 @@ The shuffle is fair. The meaning belongs to the tradition, and there is no scien
 | Five cards | The heart of it, what is behind it, what helps, the snag, a suggestion |
 | Yes or no | Three cards. The right way up says yes and upside down says no, and most of the three wins. It is as fair as tossing three coins |
 
-A card says something different in different places. Each has a line for how things are, for a snag, for a help and for something to try, and another four for upside down: 176 readings in all, in [`tools/readings.py`](tools/readings.py).
+A card says something different in different places. Each has a line for how things are, for a snag, for a help and for something to try, and another four for upside down: 624 readings in all, in [`tools/readings.py`](tools/readings.py) and [`tools/minor_words.py`](tools/minor_words.py).
 
 ## To build
 
-Needs dasm, Python 3.11 or later, and Pillow. `make` builds it and `make test` checks it (that part needs Node too, for the web page). `python3 tools/cards.py OUT.png` draws the cards as a television shows them, and `python3 tools/readings.py` checks that every line of words fits.
+Needs dasm, Python 3.11 or later, and Pillow. `make` builds it and `make test` checks it (that part needs Node too, for the web page, and a C compiler, for the shuffle). `python3 tools/cards.py OUT.png` draws the 22 cards as a television shows them, `python3 tools/minors.py OUT.png` the other 56, and `python3 tools/readings.py` checks that every line of words fits.
 
 [`BRIEF.md`](BRIEF.md) says what is planned, and [`JOURNAL.md`](JOURNAL.md) how it came about.
 
@@ -56,7 +59,7 @@ Newer ones, all open source. `BRIEF.md` says which of their ideas ARCANON may bo
 - [**The Psykeon Tarot Journal**](https://github.com/PsykeonOfficial/psykeon-tarot-journal), Nikodemus of Psykeon (GPL 3): a web page that keeps a diary of readings on your own computer.
 - [**Arcanite**](https://github.com/katelouie/arcanite) (MIT), in Python: a card's meaning depends on its place in the layout.
 
-It is the third of a set, after [NUMERON](https://numeron-2600.retroverse.studio/) and [ASTRON](https://astron-2600.retroverse.studio/). More at [2600.retroverse.studio](https://2600.retroverse.studio/).
+It is the third of the Fortune Machines, after [NUMERON](https://numeron-2600.retroverse.studio/) and [ASTRON](https://astron-2600.retroverse.studio/). More at [2600.retroverse.studio](https://2600.retroverse.studio/).
 
 ## Who made this, and how
 

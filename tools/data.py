@@ -4,12 +4,13 @@
 """
 import os, sys
 
-import cards, qr, readings as R
+import cards, pack, qr, readings as R, title
 from font import cells
 
 # The table's own lines. Four spreads come first, then these, then a line for each of the ten places.
 TABLE = {"SAY_HOLD": "HOLD FIRE TO SHUFFLE", "SAY_THINK": "THINK OF YOUR QUESTION", "SAY_ASK": "ASK A YES OR NO QUESTION",
-         "SAY_LET": "LET GO WHEN READY", "SAY_TURN": "FIRE: TURN IT OVER"}
+         "SAY_LET": "LET GO WHEN READY", "SAY_TURN": "FIRE: TURN IT OVER",
+         "SAY_PACK": "22 CARDS. UP: ALL 78", "SAY_ALL": "78 CARDS. DOWN: JUST 22"}
 LIST = ["SEND TO MY PHONE", "SHUFFLE AGAIN"]
 
 # The table: 96 dots by 80 rows.
@@ -37,13 +38,18 @@ def small_back():
     return g
 
 
-def table():
+def name():
+    """The name, at the top of the table and the title."""
     g = [[0] * 96 for _ in range(80)]
     for i, ch in enumerate(NAME):                               # 7 letters of 12 and a gap: each loses a dot from its middle
         for y, row in enumerate(LETTERS[ch].split()):
             for x, v in enumerate(row[:6] + row[7:]):
                 g[NAME_ROW + y][3 + i * 13 + x] = int(v == "#")
-    b = small_back()
+    return g
+
+
+def table():
+    g, b = name(), small_back()
     for n in range(PLACES):
         for y in range(HIGH):
             g[TOP + y][n * 16:n * 16 + 16] = b[y]
@@ -79,9 +85,9 @@ def bytes_(vals):
 
 def main(out):
     head = "; made by tools/data.py. Do not edit.\n"
-    deck = [f() for f in cards.DECK]
+    deck = [f() for f in pack.DECK]
     said = R.readings()
-    assert [c.name for c in deck] == list(said) and len(deck) == 22
+    assert [c.name for c in deck] == list(said) and len(deck) == 78
     with open(os.path.join(out, "cards.inc"), "w") as f:
         f.write(head)
         for n, c in enumerate(deck + [cards.back()]):
@@ -90,19 +96,20 @@ def main(out):
             f.write(f"; {c.name}\n" + bytes_(card_block(c)))
     with open(os.path.join(out, "readings.inc"), "w") as f:         # by kind, then card, then way up
         f.write(head)
-        for n in range(4 * 44):
-            kind, card, flip = n // 44, n % 44 // 2, n % 2
-            if n % 42 == 0:
-                f.write(f"        org (SL_READ+{n // 42}) * $800\n        rorg $F000\n")
+        for n in range(4 * 156):                                    # 39 to a slice, so a kind is four slices
+            kind, card, flip = n // 156, n % 156 // 2, n % 2
+            if n % 39 == 0:
+                f.write(f"        org (SL_READ+{n // 39}) * $800\n        rorg $F000\n")
             f.write("".join(say(t) for t in said[deck[card].name][flip][kind]))
-        f.write("Names\n" + "".join(say(c.name) for c in deck))
-        f.write("PlaceNames\n" + "".join(say(t) for p in R.PLACE for t in R.PLACES[p][1:]))
+        f.write("        org SL_NAMES * $800\n        rorg $F000\nNames\n" + "".join(say(c.name) for c in deck))
+    with open(os.path.join(out, "places.inc"), "w") as f:
+        f.write(head + "PlaceNames\n" + "".join(say(t) for p in R.PLACE for t in R.PLACES[p][1:]))
     with open(os.path.join(out, "spreads.inc"), "w") as f:
         f.write(head)
         f.write("SpreadAt\n" + "".join(bytes_([R.PLACE.index(p) for p in (places + places[:1] * 5)[:5]]) for _, places in R.SPREADS))
         f.write("SpreadN\n" + bytes_([len(places) for _, places in R.SPREADS]))
     with open(os.path.join(out, "kinds.inc"), "w") as f:
-        f.write(head + "KindOf\n" + bytes_([44 * R.KIND[p][flip] for p in R.PLACE for flip in (0, 1)]))
+        f.write(head + "KindOf\n" + bytes_([4 * R.KIND[p][flip] for p in R.PLACE for flip in (0, 1)]))
     with open(os.path.join(out, "list_words.inc"), "w") as f:
         f.write(head + "ListSay\n" + "".join(say(t) for v in R.VERDICT for t in v) + "".join(say(t) for t in LIST))
     qr.tables(out)
@@ -113,6 +120,25 @@ def main(out):
             f.write(bytes_(column(g, n)))
         b = [[0] * 16 for _ in range(HOP)] + small_back() + [[0] * 16 for _ in range(HOP)]
         f.write("BackL\n" + bytes_(column(b, 0)) + "BackR\n" + bytes_(column(b, 1)))
+    shown = [title.scene(name(), eyes=e, tail=0) for e in range(len(title.EYES))]
+    tails = [title.scene(name(), tail=t) for t in (0, 1)]
+    cut = lambda g, col, row, rows: column(g, col)[79 - (row + rows - 1):79 - row + 1]
+    for n, g in enumerate(shown + tails):                       # what moves is all inside the rows that are copied
+        for y in range(80):
+            for x in range(96):
+                if g[y][x] != shown[0][y][x]:
+                    assert (n < 4 and title.EYE_ROW <= y < title.EYE_ROW + title.EYE_ROWS and x // 8 - title.EYE_COL in (0, 1)
+                            or n >= 4 and title.TAIL_ROW <= y < title.TAIL_ROW + title.TAIL_ROWS and x // 8 == title.TAIL_COL), (n, x, y)
+    with open(os.path.join(out, "title_pic.inc"), "w") as f:
+        f.write(head)
+        for k, v in dict(EYE_COL=title.EYE_COL, EYE_ROWS=title.EYE_ROWS, EYE_LOW=80 - title.EYE_ROW - title.EYE_ROWS, TAIL_COL=title.TAIL_COL,
+                         TAIL_ROWS=title.TAIL_ROWS, TAIL_LOW=80 - title.TAIL_ROW - title.TAIL_ROWS, SAYS=len(title.SAY), LOOKS=len(title.LOOKS)).items():
+            f.write(f"TI_{k} = {v}\n")
+        f.write("TiHue\n" + bytes_(title.HUE) + "TiLook\n" + bytes_([e for e, _ in title.LOOKS]) + "TiLong\n" + bytes_([n for _, n in title.LOOKS]))
+        f.write("TiPic\n" + "".join(bytes_(column(shown[0], n)) for n in range(12)))
+        f.write("TiEyes\n" + "".join(bytes_(cut(g, title.EYE_COL + c, title.EYE_ROW, title.EYE_ROWS)) for g in shown for c in (0, 1)))
+        f.write("TiTails\n" + "".join(bytes_(cut(g, title.TAIL_COL, title.TAIL_ROW, title.TAIL_ROWS)) for g in tails))
+        f.write("TiWords\n" + "".join(say(t) for t in title.SAY + [title.FIRE]))
     lines = [s for s, _ in R.SPREADS] + list(TABLE.values()) + [R.PLACES[p][0] for p in R.PLACE]
     with open(os.path.join(out, "table_words.inc"), "w") as f:
         f.write(head + "".join(f"{name} = {4 + n}\n" for n, name in enumerate(TABLE)))

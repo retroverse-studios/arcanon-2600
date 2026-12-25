@@ -20,8 +20,8 @@ const wrong = cases.filter((c) => {
 });
 say(!wrong.length, `${cases.length} readings: the cards, which way up, the words and the answer ${wrong.slice(0, 2).map((c) => c.link)}`);
 say(cards.every((_, i) => existsSync(join(root, "site/img", `card-${String(i).padStart(2, "0")}.png`))), "every card has its picture");
-say(["", "104000000000000", "0040000000000000", "5040000000000000", "1044000000000000", "1040001000000000", "2004005006000000", "20040100000000001", "abc", null, 5].every((t) => !parse(t))
-  && parse("1043000000000000"), "readings no cartridge could deal are refused");
+say(["", "104000000000000", "0040000000000000", "5040000000000000", "1156000000000000", "1040001000000000", "2004005006000000", "20040100000000001", "abc", null, 5].every((t) => !parse(t))
+  && parse("1155000000000000"), "readings no cartridge could deal are refused");
 
 const box = { m: {}, getItem(k) { return this.m[k] ?? null; }, setItem(k, v) { this.m[k] = String(v); } }, valid = (t) => !!parse(t);
 const a = put(box, "t", { cards: "1040000000000000", asked: " Cake? " }), b = put(box, "t", { cards: "2004006008000000" });

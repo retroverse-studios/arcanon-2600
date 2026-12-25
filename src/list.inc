@@ -172,6 +172,8 @@ LsSay   lda ldraw
 .out    rts
 .place  lsr                     ; carry: upside down
         php
+        lda #SL_LIST
+        sta dslice
         txa
         jsr PlaceId
         plp
@@ -209,10 +211,11 @@ LsSay   lda ldraw
 
 LRow    .byte 1, 7, 13, 19, 25, 31, 37, 43, 49, 55
         .byte 43, 49, 65, 73
-LNameLo LINES 22, Names, 24, <
-LNameHi LINES 22, Names, 24, >
+LNameLo LINES 78, Names, 24, <
+LNameHi LINES 78, Names, 24, >
 LPlaceLo LINES 20, PlaceNames, 24, <
 LPlaceHi LINES 20, PlaceNames, 24, >
 LOwnLo  LINES 10, ListSay, 24, <
 LOwnHi  LINES 10, ListSay, 24, >
         include "list_words.inc"
+        include "places.inc"

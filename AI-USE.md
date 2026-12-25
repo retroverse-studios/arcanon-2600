@@ -19,6 +19,10 @@ I asked for a tarot cartridge to go with NUMERON and ASTRON, and for a better na
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
+## The song
+
+*Leap, but Look First*, the song on the game's page, is not in the cartridge. Generative AI models wrote its words, from the cartridge's own readings and README, and made its music and singing. Michael Borck picked it by ear from three takes. [How the song was made](https://third-voice.retroverse.studio/making-of.html) is told in the Third Voice project, which keeps a song for each game.
+
 ## What AI did not make
 
 - **The tools:** dasm, Stella and Python. The web page plays the cartridge with [6502.ts](https://github.com/6502ts/6502.ts), an emulator by Christian Speckner and contributors (MIT licence). [pandoc](https://pandoc.org/) turns the documents into pages. The lettering is Marcellus and Alegreya Sans, from Google Fonts.

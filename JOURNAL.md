@@ -46,3 +46,5 @@
 - The backs look the same upside down, and are the same whichever way the sheet is turned over. If they were not, the back would give away an upside-down card.
 - Three sheets hold 24 cards, so there were two to spare. One says how to play. The other has a QR code to the page that takes cards from a real pack.
 - The first box cut off the Fool's bundle and feet. The row of cards moved to the side to make room.
+
+**A song, 2026-12-25.** *Leap, but Look First*, hot-club gypsy swing, is on the page, with a **Listen to the song** button near the top. Generative AI models wrote the words from the cartridge's own readings and made the music and singing, and Michael picked it by ear from three takes. It was going to be called *Take the Dog*, from the Fool's card, but Michael found that confusing. It belongs to [Third Voice](https://third-voice.retroverse.studio/). It is not on the cartridge.

@@ -3,11 +3,12 @@
 ;
 ; The back goes into the RAM first, with the screen dark. Then the face is
 ; copied over it from the top, two rows a frame, so the card turns over
-; before the player's eyes. Then its name and its line. Fire goes back to
-; the table.
+; before the player's eyes. Then its place in the spread and its name. Fire
+; turns to what it says there, and fire again goes back to the table, or to
+; the whole reading when every place has a card.
 
 CROW_TICKS = 9                  ; a row of a card
-BACK_PAGE = $F6                 ; the back is the fourth card of the slice
+BACK_PAGE = $F4                 ; the back comes after the 22: the third card of the sixth slice
 C_SHOW  = 30                    ; frames the back is seen
 
         SUBROUTINE
@@ -27,7 +28,7 @@ CdInit  ldx #ROOM1_END-ROOM0-1
         sta crow
         lda #BACK_PAGE
         sta csrc
-        lda #SL_DECK
+        lda #SL_DECK+5
         sta dslice
         rts
 
@@ -54,7 +55,7 @@ CdWork  cmp #0
         jmp .draw
 .words  cmp #3
         bne .out
-        TIME_LEFT TEXT_TICKS+3
+        TIME_LEFT TEXT_TICKS+6
         bcc .out
         jmp CdSay
 .out    rts
@@ -78,16 +79,42 @@ CdNext  ldx crow
 
 ; ---------------------------------------------------------------- the controls
         SUBROUTINE
-CdInput lda cstep
+CdInput lda btnNew
+        lsr
+        bcs .fresh              ; RESET: start again
+        lda cstep
         cmp #1
         beq .back
         cmp #4
         bne .out
         lda btnNew
         beq .out
-        lda #0
+        lda cpage
+        bne .done
+        inc cpage               ; what it says
+        dec cstep
+        lda #4
+        sta chalf
+        lda #SFX_MOVE
+        jmp Play0
+.done   lda review
+        bne .list
+        inc place
+        ldx spread
+        lda place
+        cmp SpreadN,x
+        bcc .table
+        txa                     ; every place has a card. One card needs no list
+        beq .fresh
+.list   lda #2
         sta nextroom
 .out    rts
+.fresh  lda #0
+        sta place
+        sta gone
+.table  lda #0
+        sta nextroom
+        rts
 .back   inc cwait
         lda cwait
         cmp #C_SHOW
@@ -95,10 +122,17 @@ CdInput lda cstep
         inc cstep               ; turn it over
         lda #CROWS-1
         sta crow
-        lda pick
-        and #$FE                ; two pages a card
+        lda pick                ; four cards to a slice, two pages a card
+        and #6
         ora #$F0
         sta csrc
+        lda pick
+        lsr
+        lsr
+        lsr
+        clc
+        adc #SL_DECK
+        sta dslice
         lda #SFX_TURN
         jmp Play0
 
@@ -107,41 +141,73 @@ CdInput lda cstep
 CdSay   dec chalf
         bne .on
         inc cstep
-.on     lda pick
-        asl
-        ldx chalf
-        cpx #2
-        bcs .one
-        ora #1
-.one    tay
-        lda CSayLo,y
+.on     lda #SL_NAMES
+        sta dslice
+        lda at
+        jsr PlaceId             ; X: the place
+        lda pick
+        lsr
+        tay                     ; Y: the card. Carry: upside down
+        txa
+        rol
+        tax                     ; X: the place, and which way up
+        lda cpage
+        bne .read
+        lda chalf
+        cmp #2
+        bcs .place
+        lda CNameLo,y
         sta tptr
-        lda CSayHi,y
+        lda CNameHi,y
+        jmp .go
+.place  lda CPlaceLo,x
+        sta tptr
+        lda CPlaceHi,x
+        jmp .go
+.read   ldy KindOf,x            ; which of its readings: 0, 44, 88 or 132 on
+        tya
+        clc
+        adc pick
+        ldy #SL_READ
+.s      cmp #42                 ; 42 to a slice
+        bcc .got
+        sbc #42
+        iny
+        bne .s
+.got    sty dslice
+        tay
+        lda CReadLo,y
+        sta tptr
+        lda CReadHi,y
         sta tptr+1
+        lda chalf
+        cmp #2
+        bcs .rts
+        lda tptr                ; the second line
+        adc #24
+        sta tptr
+        lda tptr+1
+        adc #0
+.go     sta tptr+1
+.rts    ldx chalf
         lda CSayRow,x
         sta trow
         lda CSayCol,x
-        sta tcol
-        clc
-        adc tptr
-        sta tptr
-        bcc .n
-        inc tptr+1
-.n      lda #12
-        sta tlen
-        jmp DrawStr
+        jmp FarStr
 CSayRow .byte 74, 74, 67, 67
 CSayCol .byte 12, 0, 12, 0
-CSayLo
+
+        MAC LINES               ; {1} addresses, from {2}, {3} apart: the low bytes, or the high
 .k      SET 0
-        REPEAT 12
-        .byte <(CardSay+.k*24)
+        REPEAT {1}
+        .byte {4}({2}+.k*{3})
 .k      SET .k+1
         REPEND
-CSayHi
-.k      SET 0
-        REPEAT 12
-        .byte >(CardSay+.k*24)
-.k      SET .k+1
-        REPEND
-        include "card_words.inc"
+        ENDM
+CNameLo LINES 22, Names, 24, <
+CNameHi LINES 22, Names, 24, >
+CPlaceLo LINES 20, PlaceNames, 24, <
+CPlaceHi LINES 20, PlaceNames, 24, >
+CReadLo LINES 42, $F000, 48, <
+CReadHi LINES 42, $F000, 48, >
+        include "kinds.inc"

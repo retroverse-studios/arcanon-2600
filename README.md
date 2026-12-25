@@ -1,22 +1,37 @@
 # ARCANON
 
-A tarot toy for the Atari 2600. Shuffle, pick a card, and turn it over.
+A tarot toy for the Atari 2600. Think of a question, shuffle, and turn over a card for each place in a spread.
+
+![Six of the cards](art/cards.png)
 
 The shuffle is fair. The meaning belongs to the tradition, and there is no scientific evidence that tarot works. It is for fun, and nothing here predicts anything.
 
-**Status, 2026-12-25:** a first piece, to judge the look. Three cards are drawn, the Fool, the Moon and Death, and each can come up either way.
+**Status, 2026-12-25:** the 22 famous cards, either way up, and four spreads. A title screen, a QR code, a web page, a manual and a box are still to come.
 
 ## To play
 
-`stella -bs 3E downloads/arcanon.bin`. It is a 32K cartridge of type 3E.
+`stella -bs 3E downloads/arcanon.bin`. It is a 64K cartridge of type 3E.
 
-- **Hold fire** (Space in Stella) to shuffle, and let go to stop.
-- **Left and right** choose a card.
-- **Fire** turns it over, and fire again goes back to the table.
+- **Left and right** (or SELECT) choose a spread.
+- **Hold fire** (Space in Stella) and think of your question. Let go when you are ready.
+- **Left and right** choose a card for the place it asks for, and **fire** turns it over. Fire again reads it.
+- At the end the whole reading is on one page. **Up and down** and **fire** look at a card again, or shuffle again.
+- **RESET** (F2 in Stella) starts again.
+
+## The spreads
+
+| Spread | Its places |
+| --- | --- |
+| One card | Today |
+| Three cards | The situation, the snag, a suggestion |
+| Five cards | The heart of it, what is behind it, what helps, the snag, a suggestion |
+| Yes or no | Three cards. The right way up says yes and upside down says no, and most of the three wins. It is as fair as tossing three coins |
+
+A card says something different in different places. Each has a line for how things are, for a snag, for a help and for something to try, and another four for upside down: 176 readings in all, in [`tools/readings.py`](tools/readings.py).
 
 ## To build
 
-Needs dasm, Python 3.11 or later, and Pillow. `make` builds it and `make test` checks it. `python3 tools/cards.py OUT.png` draws the cards as a television shows them.
+Needs dasm, Python 3.11 or later, and Pillow. `make` builds it and `make test` checks it. `python3 tools/cards.py OUT.png` draws the cards as a television shows them, and `python3 tools/readings.py` checks that every line of words fits.
 
 [`BRIEF.md`](BRIEF.md) says what is planned, and [`JOURNAL.md`](JOURNAL.md) how it came about.
 

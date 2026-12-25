@@ -4,7 +4,7 @@ Written 2026-12-25. The third small cartridge, after NUMERON and ASTRON. Michael
 
 ## What it is
 
-A tarot toy. Shuffle the cards, pick one, and turn it over. A birthday always gives the same answer, and a shuffle does not, so there is a reason to come back.
+A tarot toy. Think of a question, shuffle, and turn over a card for each place in a spread. A birthday always gives the same answer, and a shuffle does not, so there is a reason to come back.
 
 What is real here is the shuffle: every order is as likely as any other. The meaning belongs to the tradition. It is for fun, there is no scientific evidence that tarot works, and nothing here predicts anything.
 
@@ -16,21 +16,24 @@ There will be a web version too. The cartridge comes first, because its limits d
 - Each row has an ink and a paper of its own. Nothing flickers.
 - The six sprites side by side are the ink, the background is the paper, and a black playfield covers what is beside the card.
 - A card is shown from the cartridge's RAM, so it can be turned over a row at a time, and drawn upside down from the same picture.
-- A picture takes 512 bytes, four to a slice. All 22 famous cards would take 11K.
+- A picture takes 512 bytes, four to a slice. The 22 famous cards and the back take 11.5K.
 
 ## Built, 2026-12-25
 
-The table, with six cards face down: hold fire to shuffle, choose, turn over. The Fool, the Moon and Death, each either way up, and a card back. One line of words for each way.
+- The 22 famous cards, either way up, and a card back.
+- Four spreads: one card, three, five, and yes or no. The player thinks of a question while the cards are shuffled, then picks a card for each place from six on the table.
+- Not past, present and future, which sounds like predicting. The three are the situation, the snag and a suggestion.
+- A reading for every card in four kinds of place, either way up: 176, two lines each. A yes comes with a help and a no with a snag.
+- The whole reading on one page, to look back over.
+- The cartridge is 64K, with 16 of its 32 slices empty.
 
 ## Next, *proposed*
 
-1. The other 19 famous cards.
-2. The 56 others, from four suits' designs, and the whole deck of 78 in the shuffle.
-3. The readings, in two voices, kind and plain.
-4. Three cards: the situation, the snag and a suggestion. Not past, present and future, which sounds like predicting.
-5. A title screen, a QR code and a report page, a manual, a box and labels.
-
-It will probably need 64K. That is a guess.
+1. The QR code at the end of a reading, to a report page at `arcanon-2600.retroverse.studio` (Michael, 2026-12-25). It carries the spread and the cards. The web page and its address come with it.
+2. A title screen.
+3. A manual, a box and labels.
+4. The 56 other cards, from four suits' designs. The empty slices would hold 64 pictures, but not four readings for each as well, or the QR code.
+5. An options screen: upside-down cards on or off, and perhaps a second voice.
 
 ## Ideas from the newer programs, *proposed*
 
@@ -38,7 +41,7 @@ The README lists the programs. These are ideas only; the code and words will be 
 
 On the cartridge:
 
-- **The place changes the meaning.** The same card reads differently as the situation, the snag or the suggestion (Arcanite). On the cartridge, a few words for the place could lead into the card's own line. The web app has room for a line for each.
+- **The place changes the meaning** (Arcanite). Built.
 - **Upside-down cards on or off** (Arcana Observatory, tarotAI). A line on the options screen.
 - **Look through the pack**, one card at a time, without a reading (Arcana Observatory, TarotCaster).
 

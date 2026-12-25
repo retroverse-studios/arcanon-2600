@@ -1,17 +1,15 @@
-; table.inc: the table, the kit's room 0. Six cards face down. Hold fire to
-; shuffle, let go to stop, choose one with the stick, and fire turns it over.
+; table.inc: the table, the kit's room 0. Six cards face down. Left and right
+; choose a spread, and fire held shuffles while the player thinks of a
+; question. Then the player picks a card for each place in the spread. A card
+; that has been taken leaves a gap.
 ;
-; Three cards are drawn so far, and each lies there twice, once either way up.
-; Every frame of a shuffle turns the dice. When fire is let go, five swaps
-; put the six in an order where every one is as likely as any other
-; (Fisher and Yates's shuffle), so a short hold is as fair as a long one.
+; The dice turn on every frame of a shuffle. When fire is let go, six cards are
+; drawn from the 22, one at a time and each either way up, so every card is as
+; likely as any other and a short hold is as fair as a long one.
 
 TCOL_TICKS = 42                 ; a column of 80 rows
 THOP_TICKS = 28                 ; half a card, raised or put back
-TDEAL_TICKS = 27                ; a swap: 24 at most
-SAY_HOLD = 0
-SAY_SHUF = 1
-SAY_PICK = 2
+TDEAL_TICKS = 15                ; a card drawn: 12 at most
 HOP_LOW = 20                    ; the kernel's index of a card's bottom row, and the 42 rows it moves in
 HOP_ROWS = 41
 
@@ -39,12 +37,36 @@ TaInit  ldx #ROOM0_END-ROOM0-1
         sta rnd+1
         sta rnd+2
         sta rnd+3
-        ldx #5                  ; and the cards in order
-.d      txa
-        sta deck,x
-        dex
-        bpl .d
-.out    rts
+.out    lda place               ; back from a card, with more to pick?
+        beq TaFresh
+        lda #3
+        sta state
+        lda gone
+        sta up
+        ldx #$FF
+        jmp TaNext
+
+; TaFresh: nothing picked, and a spread to choose.
+TaFresh ldx spread
+        stx say                 ; the first four lines are the spreads
+        lda #SAY_HOLD
+        bne TaSays
+
+; TaPick: ask for the next place's card.
+TaPick  lda place
+        jsr PlaceId
+        clc
+        adc #SAY_PICK
+        sta say
+        lda #SAY_TURN
+TaSays  sta say+1
+        lda #4
+        sta thalf
+        rts
+
+; TaNext: the next card right of X that is still there, and ask for it.
+TaNext  jsr TaRight
+        jmp TaPick
 
         SUBROUTINE
 TaWork  cmp #0
@@ -74,7 +96,7 @@ TaWork  cmp #0
         jmp .h
 .say    lda thalf
         beq .out
-        TIME_LEFT TEXT_TICKS+3
+        TIME_LEFT TEXT_TICKS+4
         bcc .out
         jsr TaSay
         jmp .say
@@ -82,7 +104,15 @@ TaWork  cmp #0
 
 ; ---------------------------------------------------------------- the controls
         SUBROUTINE
-TaInput lda tcols
+TaInput lda btnNew
+        lsr
+        bcc .on
+        lda #0                  ; RESET: start again
+        sta place
+        sta gone
+        sta nextroom
+        rts
+.on     lda tcols
         bne .out
         ldx state
         beq .wait
@@ -100,15 +130,33 @@ TaInput lda tcols
         sta nextroom
 .out    rts
 .wait   lda btnNew
+        bmi .start
+        and #2                  ; SELECT, as right: the next spread
+        bne .more
+        lda joyNew
+        bmi .more
+        asl
         bpl .out
-        lda #SAY_SHUF
-        sta say
-        lda #4
-        sta thalf
+        dec spread
+        jmp .sp
+.more   inc spread
+.sp     lda spread
+        and #3
+        sta spread
+        lda #SFX_MOVE
+        jsr Play0
+        jmp TaFresh
+.start  lda #SAY_THINK
+        ldx spread
+        cpx #3
+        bne .q
+        lda #SAY_ASK            ; yes or no: it has to be that kind of question
+.q      sta say
         lda #0
         sta held
         inc state
-        rts
+        lda #SAY_LET
+        jmp TaSays
 .shuf   inc glow
         lda btn
         bpl .stop
@@ -127,7 +175,6 @@ TaInput lda tcols
         jmp Play0
 .stop   lda #0
         sta want
-        lda #5
         sta deal
         inc state
         rts
@@ -137,69 +184,79 @@ TaInput lda tcols
         bmi .right
         asl
         bpl .out
-        dec sel                 ; left
-        bpl .moved
-        lda #5
-        sta sel
-        bne .moved
+        ldx sel                 ; left, over the gaps
+.l      dex
+        bpl .l1
+        ldx #5
+.l1     lda Bit6,x
+        and gone
+        bne .l
+        jsr TaSel
+        jmp .moved
 .right  ldx sel
-        inx
-        cpx #6
-        bcc .r
-        ldx #0
-.r      stx sel
-.moved  ldx sel
-        lda Bit6,x
-        sta want
-        lda #SFX_MOVE
+        jsr TaRight
+.moved  lda #SFX_MOVE
         jmp Play0
 .fire   ldx sel
+        lda gone
+        ora Bit6,x
+        sta gone
         lda deck,x
         sta pick
+        ldx place
+        stx at
+        sta took,x
         lda #0
+        sta review
         sta held
         inc state
         lda #SFX_PICK
         jmp Play0
 
+; TaRight: choose the next card right of X. There is always one: six cards, five places at most.
+TaRight inx
+        cpx #6
+        bcc .r
+        ldx #0
+.r      lda Bit6,x
+        and gone
+        bne TaRight
+TaSel   stx sel
+        lda Bit6,x
+        ora gone                ; the gaps are cards raised out of sight
+        sta want
+        rts
+
 Bit6    .byte 1, 2, 4, 8, 16, 32
 
-; TaDeal: swap card `deal` with one of those from 0 to itself, each as likely.
-; A roll too high to share out evenly is thrown again next frame.
+; TaDeal: draw the next of the six. The low six bits of a roll are a card and
+; which way up it is. 44 and over is no card, and a card that is there already
+; will not do: both are rolled again, so nothing is favoured.
         SUBROUTINE
 TaDeal  jsr Rand
-        ldx deal
-        ldy RollMax,x
-        beq .ok                 ; 0: all 256 will do
-        cmp RollMax,x
+        and #$3F
+        cmp #44
         bcs .out
-.ok     ldy deal
-        iny
-        sty bi
-.m      cmp bi                  ; the remainder: twice as fast for small shares, by taking eights first
-        bcc .got
-        sbc bi
-        jmp .m
-.got    tay
-        lda deck,y
-        sta bj
+        sta bi
+        ldx deal
+.c      dex
+        bmi .new
         lda deck,x
-        sta deck,y
-        lda bj
+        eor bi
+        cmp #2                  ; the same but for the way up
+        bcs .c
+        rts
+.new    ldx deal
+        lda bi
         sta deck,x
-        dec deal
+        inx
+        stx deal
+        cpx #6
         bne .out
         inc state
-        lda #0
-        sta sel
-        lda #1
-        sta want
-        lda #SAY_PICK
-        sta say
-        lda #4
-        sta thalf
+        ldx #$FF
+        jmp TaNext
 .out    rts
-RollMax .byte 0, 0, 255, 0, 255, 252    ; the most of 256 that 1 to 6 divide
 
 ; ---------------------------------------------------------------- drawing
         SUBROUTINE
@@ -213,9 +270,24 @@ TaCol   dec tcols
         sta dslice
         lda #79
         sta rows
-        lda #0
+        ldy #0
+        sty low
+        txa
+        lsr
+        tay
+        lda Bit6,y
+        and gone
+        beq .go
+        lda #17                 ; its card was taken: only the name above it
+        sta rows
+        lda #62
         sta low
-        jmp AsCol
+        clc
+        adc sptr
+        sta sptr
+        bcc .go
+        inc sptr+1
+.go     jmp AsCol
 ColLo
 .k      SET 0
         REPEAT 12
@@ -277,40 +349,32 @@ BackHi  .byte >BackL, >BackR
 ; TaSay: a half of a line of words. thalf 4, 3: the first line; 2, 1: the second.
         SUBROUTINE
 TaSay   dec thalf
-        lda say
-        asl
         ldx thalf
+        ldy say
         cpx #2
         bcs .one
-        ora #1
-.one    tay                     ; the line
-        lda SayLo,y
+        ldy say+1
+.one    lda SayLo,y
         sta tptr
         lda SayHi,y
         sta tptr+1
         lda SayRow,x
         sta trow
+        lda #SL_MENU
+        sta dslice
         lda SayCol,x
-        sta tcol
-        clc
-        adc tptr
-        sta tptr
-        bcc .n
-        inc tptr+1
-.n      lda #12
-        sta tlen
-        jmp DrawStr
+        jmp FarStr
 SayRow  .byte 73, 73, 65, 65
 SayCol  .byte 12, 0, 12, 0
 SayLo
 .k      SET 0
-        REPEAT 6
+        REPEAT SAYS
         .byte <(TabSay+.k*24)
 .k      SET .k+1
         REPEND
 SayHi
 .k      SET 0
-        REPEAT 6
+        REPEAT SAYS
         .byte >(TabSay+.k*24)
 .k      SET .k+1
         REPEND

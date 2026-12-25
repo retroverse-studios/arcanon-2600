@@ -8,10 +8,16 @@ bj      = pDL+1
 bk      = pDH
 low     = pDH+1                 ; the kernel's index of a column copy's bottom row
 
-; What both rooms keep.
+; What the rooms keep.
 rnd     ds 4                    ; the dice: 32 bits, never 0
 deck    ds 6                    ; the cards on the table, in order: the card times 2, and 1 if it is upside down
 pick    ds 1                    ; the one that was picked
+spread  ds 1                    ; which spread: 0 to 3
+place   ds 1                    ; how many of its places have a card
+gone    ds 1                    ; a bit for each card taken from the table
+took    ds 5                    ; the card in each place
+at      ds 1                    ; the place being looked at
+review  ds 1                    ; 1: a card looked at again, from the whole reading
 ; Two sounds at once: a step in SfxTab each, and frames left of it.
 sfx     ds 2
 sfxt    ds 2
@@ -23,7 +29,7 @@ Z_CARDS = 6
 Z_SAY   = 21
 state   ds 1                    ; 0 waiting, 1 shuffling, 2 the last shuffle, 3 choosing, 4 going
 tcols   ds 1                    ; columns of the picture still to draw
-say     ds 1                    ; the words
+say     ds 2                    ; the two lines of words
 thalf   ds 1                    ; halves of them to draw
 up      ds 1                    ; a bit for each card that is raised
 want    ds 1                    ; and for each that should be
@@ -43,8 +49,16 @@ cflip   ds 1                    ; 8: upside down. The players' reflect bit
 cdark   ds 1                    ; 2 while there is nothing to see: goes to VBLANK
 csrc    ds 1                    ; the picture's page in its slice
 chalf   ds 1                    ; halves of the words to draw
+cpage   ds 1                    ; 0 the place and the name, 1 the reading
 krow    ds 1                    ; the kernel's row
 kt      ds 1                    ; and its sixth column
 cb      ds 8                    ; a row on its way: six columns, the ink and the paper
 ROOM1_END
+
+; Room 2's, the whole reading. The colours first, where the kernel looks for them.
+        org ROOM0+23
+lsel    ds 1                    ; the line chosen: a place, or, after the last, SHUFFLE AGAIN
+ldraw   ds 1                    ; halves of lines drawn
+lyes    ds 1                    ; how many cards are the right way up
+ROOM2_END
         org ROOM0_END

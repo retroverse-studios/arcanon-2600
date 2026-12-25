@@ -14,3 +14,14 @@
 - The shuffle was not fair. The dice were a 16-bit register, and the test, which shuffles 12,000 times, found some orders coming up more than others. A 32-bit one passed, and three million shuffles in a faster model agreed.
 
 **Newer programs, 2026-12-25.** Michael sent a list of five open-source tarot programs, to be credited and looked over for ideas. All five exist, and a search for them turned up a sixth, Arcanite. Their licences would allow some reuse, but ARCANON needs lines short enough for a television and pictures 48 dots wide, so it takes ideas and no code. The ones worth having are in the brief: a card's place changes its meaning, upside-down cards can be turned off, the pack can be looked through, and the web app can take cards dealt from a real pack.
+
+**The look agreed, and spreads, 2026-12-25.** Michael was happy with the first three cards. He asked for a reading: "they think of the question", then "draw 3-5 card to answer", and he recalled that there are different layouts. They are called spreads.
+
+- **Nineteen more cards.** In the first try the Lovers looked like two vases, the Hanged Man could not be made out, Temperance was a tangle of arms, and Judgement was a muddle of angel and cloud. Those four were drawn again, each with fewer things in it. A row has one ink, so the High Priestess's pillars were cut short: at full height they turned the colour of her face half way up.
+- **The question.** The words "think of your question" come up while fire is held, so the shuffle lasts as long as the thinking does.
+- **The place changes the meaning.** This came from Arcanite. Each card has eight readings: how things are, a snag, a help and something to try, for each way up.
+- **Yes or no.** Three cards, so there is always an answer. The right way up is yes. It is three coin tosses, and the README says so.
+- **A simpler shuffle.** Six cards are drawn from 22, and a card that is already there is drawn again. It passed the same test for fairness.
+- **64K.** The readings took it past 32K.
+
+**The end of a reading.** Michael wants a QR code there, as NUMERON and ASTRON have, to a site at arcanon-2600, with the 2600 in its name. That is next.

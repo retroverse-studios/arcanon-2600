@@ -7,6 +7,8 @@
 ;   AsCol     a column of a picture, from a data slice to the RAM
 ;   CdRow     a row of a card, from its slice to the RAM, either way up
 ;   Rand      a byte from the dice
+;   FarStr    half a line of words from another slice
+;   PlaceId   which place of the spread this is
 ;   Sound, Play0   the sounds
 
 ; The zone of each row, by the kernel's index: 79 - row.
@@ -29,6 +31,56 @@ ZoneOf  ds 9, Z_SAY+1
             ECHO "ZoneOf crosses a page: the kernel's ldx would take a cycle more"
             ERR
         ENDIF
+
+; These are here, and not further on, to fill the gap before the kernel's page.
+; ---------------------------------------------------------------- copies
+; AsCol: rows+1 bytes from sptr, in slice dslice, to column X (0-11) of the
+; picture, bottom row first, from the kernel's index `low` up.
+        SUBROUTINE
+AsCol   lda ColWLo,x
+        clc
+        adc low
+        sta wp
+        lda ColWHi,x
+        sta wp+1
+        ldy rows
+.c      ldx dslice
+        stx $3F
+        lda (sptr),y
+        ldx #RAM_PIC
+        stx $3E
+        sta (wp),y
+        dey
+        bpl .c
+AsBack  lda curslice
+        sta $3F
+        rts
+
+; ---------------------------------------------------------------- the dice
+; Rand: A = a byte. Eight turns of a 32-bit shift register that goes through
+; every number but 0. Sixteen bits were not enough: one order of six cards came
+; up more often than another. The table turns it every frame, so what it says
+; when fire is let go is up to the player's thumb.
+        SUBROUTINE
+Rand    ldy #8
+.t      lsr rnd+3
+        ror rnd+2
+        ror rnd+1
+        ror rnd
+        bcc .n
+        lda rnd+3
+        eor #$80
+        sta rnd+3
+        lda rnd+2
+        eor #$20
+        sta rnd+2
+        lda rnd
+        eor #$03
+        sta rnd
+.n      dey
+        bne .t
+        lda rnd
+        rts
 
 ; ---------------------------------------------------------------- the kernel
 ; The kit's scanline picture (kit/KIT.md, "Scanlines, not flicker") with a
@@ -92,6 +144,41 @@ AsS     ldx ZoneOf,y            ; 4
             ERR
         ENDIF
         jmp HiOff
+
+; ---------------------------------------------------------------- sound
+; Two voices. A sound is a list of steps: tone, pitch, volume, frames. 0 frames ends it.
+        SUBROUTINE
+Play0   sta sfx
+        lda #0
+        sta sfxt
+        rts
+
+Sound   ldx #1
+.v      lda sfxt,x
+        beq .next
+        dec sfxt,x
+        jmp .n
+.next   ldy sfx,x
+        beq .n
+        lda SfxTab+3,y
+        beq .stop
+        sta sfxt,x
+        lda SfxTab,y
+        sta AUDC0,x
+        lda SfxTab+1,y
+        sta AUDF0,x
+        lda SfxTab+2,y
+        sta AUDV0,x
+        tya
+        clc
+        adc #4
+        sta sfx,x
+        bne .n
+.stop   sta AUDV0,x
+        sta sfx,x
+.n      dex
+        bpl .v
+        rts
 
 ; ---------------------------------------------------------------- a card
 ; Four columns of 62 rows to a page, so no index crosses one. Index 0 is the
@@ -319,90 +406,7 @@ CdRow   stx bi
         sta CINK+WOFF,y
         lda cb+7
         sta CPAPER+WOFF,y
-AsBack  lda curslice
-        sta $3F
-        rts
-; ---------------------------------------------------------------- copies
-; AsCol: rows+1 bytes from sptr, in slice dslice, to column X (0-11) of the
-; picture, bottom row first, from the kernel's index `low` up.
-        SUBROUTINE
-AsCol   lda ColWLo,x
-        clc
-        adc low
-        sta wp
-        lda ColWHi,x
-        sta wp+1
-        ldy rows
-.c      ldx dslice
-        stx $3F
-        lda (sptr),y
-        ldx #RAM_PIC
-        stx $3E
-        sta (wp),y
-        dey
-        bpl .c
         jmp AsBack
-
-; ---------------------------------------------------------------- the dice
-; Rand: A = a byte. Eight turns of a 32-bit shift register that goes through
-; every number but 0. Sixteen bits were not enough: one order of six cards came
-; up more often than another. The table turns it every frame, so what it says
-; when fire is let go is up to the player's thumb.
-        SUBROUTINE
-Rand    ldy #8
-.t      lsr rnd+3
-        ror rnd+2
-        ror rnd+1
-        ror rnd
-        bcc .n
-        lda rnd+3
-        eor #$80
-        sta rnd+3
-        lda rnd+2
-        eor #$20
-        sta rnd+2
-        lda rnd
-        eor #$03
-        sta rnd
-.n      dey
-        bne .t
-        lda rnd
-        rts
-
-; ---------------------------------------------------------------- sound
-; Two voices. A sound is a list of steps: tone, pitch, volume, frames. 0 frames ends it.
-        SUBROUTINE
-Play0   sta sfx
-        lda #0
-        sta sfxt
-        rts
-
-Sound   ldx #1
-.v      lda sfxt,x
-        beq .next
-        dec sfxt,x
-        jmp .n
-.next   ldy sfx,x
-        beq .n
-        lda SfxTab+3,y
-        beq .stop
-        sta sfxt,x
-        lda SfxTab,y
-        sta AUDC0,x
-        lda SfxTab+1,y
-        sta AUDF0,x
-        lda SfxTab+2,y
-        sta AUDV0,x
-        tya
-        clc
-        adc #4
-        sta sfx,x
-        bne .n
-.stop   sta AUDV0,x
-        sta sfx,x
-.n      dex
-        bpl .v
-        rts
 
 SfxTab  .byte 0
 SFX_RIFF  = * - SfxTab          ; a card slips past another
@@ -414,3 +418,39 @@ SFX_PICK  = * - SfxTab
 SFX_TURN  = * - SfxTab          ; the card, turning
         .byte 12, 31, 4, 5,  12, 26, 5, 5,  12, 23, 5, 5,  12, 19, 6, 5,  12, 15, 6, 5,  12, 12, 7, 5
         .byte 4, 19, 8, 7,   4, 14, 8, 24,  4, 14, 3, 12,  0, 0, 0, 0
+
+; ---------------------------------------------------------------- the spreads
+; PlaceId: A = a place in the spread, from 0. Comes back in A and X as one of
+; the ten places tools/readings.py names. Each spread has five in the list.
+        SUBROUTINE
+PlaceId clc
+        ldx spread
+        adc Fives,x
+        tax
+        lda SpreadAt,x
+        tax
+        rts
+Fives   .byte 0, 5, 10, 15
+        include "spreads.inc"
+
+; FarStr: 12 characters of the line at tptr, in slice dslice, to row trow.
+; A = 0 the left half, 12 the right. A tick more than the kit's DrawStr.
+        SUBROUTINE
+FarStr  sta tcol
+        clc
+        adc tptr
+        sta tptr
+        bcc .n
+        inc tptr+1
+.n      lda #12
+        sta tlen
+        lda curslice
+        pha
+        lda dslice
+        sta curslice
+        sta $3F
+        jsr DrawStr
+        pla
+        sta curslice
+        sta $3F
+        rts

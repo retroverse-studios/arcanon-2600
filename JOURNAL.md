@@ -39,3 +39,10 @@
 - The report page asks "What did you ask?", because the console never knows. The question stays in the browser.
 - It also takes cards laid out from a real pack.
 - The first few yes or no games in a browser nearly all said no. The fairness test started the dice from anywhere, and a console always starts them from the same place, so the first half hour and more after switching on was tested too: 10,000 hands, as even as they should be. It had been luck.
+
+**Things to print, 2026-12-25.** Michael asked for a box, a label, a poster of all the cards "(Atari version)", and "a deck that we could print on card, cut out", and whether the cards should be A6 or A7.
+
+- A7, less a few millimetres. Eight cards of 70 by 100 mm go on an A4 sheet and leave the edge that home printers need. Real A7 would leave none.
+- The backs look the same upside down, and are the same whichever way the sheet is turned over. If they were not, the back would give away an upside-down card.
+- Three sheets hold 24 cards, so there were two to spare. One says how to play. The other has a QR code to the page that takes cards from a real pack.
+- The first box cut off the Fool's bundle and feet. The row of cards moved to the side to make room.

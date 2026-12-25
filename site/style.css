@@ -62,6 +62,8 @@ table.controls td:first-child { white-space:nowrap; font-weight:700; }
 .phone img { width:100%; border:1px solid var(--line); }
 .print { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.4rem; align-items:start; }
 .print img { border:1px solid var(--line); margin-bottom:.6rem; }
+.print { align-items:start; }
+@media (min-width:1000px) { #print .print { grid-template-columns:repeat(4,minmax(0,1fr)); } }
 /* the wall of cards: press one to turn it round */
 .wall { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:1.6rem 1.1rem; align-items:start; }
 .tarot { display:block; padding:0; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }

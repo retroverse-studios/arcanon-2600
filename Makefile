@@ -34,13 +34,15 @@ test-report:
 	cmp build/data.js site/report/data.js
 	node tests/test_report.mjs
 
-# The web page's copies of the ROM and the cards, and its document pages. Needs
-# Pillow, pandoc, Chrome and the studio's landing-kit beside this folder.
+# The web page's copies of the ROM and the cards, the things to print, and its
+# document pages. Needs Pillow, pandoc, Chrome, pdftoppm and the studio's landing-kit beside this folder.
 site: $(ROM)
 	cp $(ROM) site/$(NAME).bin
 	cp $(ROM) downloads/$(NAME).bin
 	$(PY) tools/site_art.py
 	$(PY) tools/web_data.py site/report/data.js
+	$(PY) tools/compose_print.py site/print
+	$(PY) tools/deck.py site/print
 	node ../landing-kit/pages.mjs
 	node ../landing-kit/pages.mjs check
 

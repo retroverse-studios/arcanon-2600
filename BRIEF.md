@@ -27,12 +27,13 @@ There will be a web version too. The cartridge comes first, because its limits d
 - The whole reading on one page, to look back over.
 - SEND TO MY PHONE, at the end of a reading: a QR code to `arcanon-2600.retroverse.studio`, and a page there that shows the reading, takes the question, and saves, prints and archives it. The link is 16 digits: the spread, and three for each of five cards. It has room for all 78 cards, so it will not change when the other 56 come.
 - The same page takes cards from a real pack.
+- A box, labels, a poster of the 22 cards, and the pack itself to print and cut out, eight to a sheet.
 - The cartridge is 64K, with 14 of its 32 slices empty.
 
 ## Next, *proposed*
 
 1. A title screen.
-2. A manual, a box and labels.
+2. A manual.
 3. The 56 minor cards, as a choice before the shuffle: the 22, or all 78. Pictures and readings like the 22's would take about 50K, so the cartridge would be 128K. A Harmony Encore holds 512K. Whether the other flash cartridges run a 3E game of 128K is still to be tested.
 4. An options screen: upside-down cards on or off, and perhaps a second voice.
 

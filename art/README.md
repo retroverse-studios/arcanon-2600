@@ -4,4 +4,10 @@
 
 **Words:** A cheerful young traveller in a feathered cap and a red tunic, carrying a small cloth bundle tied to a stick over the shoulder, strides with one foot over the very edge of a high cliff, looking up at the sky, one small white dog jumping at their heels, an enormous golden sun low behind, blue and violet dawn sky with stars fading, sea of cloud far below. Painted 1980s video game box art, gouache on board, dramatic cinematic light, rich colour, wide view, no text, no letters, no logos.
 
+`box.png` is the painting on the box and the labels: the same model, at 896 by 1152, seed 21, picked from twelve. [`tools/compose_print.py`](../tools/compose_print.py) sets all the lettering, because image models cannot spell.
+
+**Words:** A cheerful young traveller in a feathered cap and a red tunic, carrying a small cloth bundle tied to a stick over the shoulder, strides with one foot over the very edge of a high cliff, looking up at the sky, one small white dog jumping at their heels, an enormous golden sun low behind, blue and violet dawn sky with stars fading, sea of cloud far below. Painted 1980s video game box art, gouache on board, dramatic cinematic light, rich colour, tall view, no text, no letters, no logos.
+
+[`tools/deck.py`](../tools/deck.py) makes the pack to cut out and the poster, from the cartridge's own drawings and lettering. No image model had a part in those.
+
 `cards.png` and `all-cards.png` are the cartridge's own cards, drawn by [`tools/cards.py`](../tools/cards.py) in the colours of a television.

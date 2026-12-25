@@ -6,7 +6,7 @@ A tarot toy for the Atari 2600. Think of a question, shuffle, and turn over a ca
 
 The shuffle is fair. The meaning belongs to the tradition, and there is no scientific evidence that tarot works. It is for fun, and nothing here predicts anything.
 
-**Status, 2026-12-25:** the 22 famous cards, either way up, four spreads, and a QR code that sends a reading to a phone. A title screen, a manual, a box and the 56 minor cards are still to come.
+**Status, 2026-12-25:** the 22 famous cards, either way up, four spreads, and a QR code that sends a reading to a phone. There is a box, labels, a poster and [a pack to print and cut out](https://arcanon-2600.retroverse.studio/#print). A title screen, a manual and the 56 minor cards are still to come.
 
 ## To play
 

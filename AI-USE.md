@@ -8,13 +8,14 @@ ARCANON is made with the help of generative AI models. This page says what they 
 - **The code.** Wrote the program and the display that draws a card.
 - **The spreads.** Chose the places in each, and the way yes or no is answered.
 - **The code for a phone.** Fitted ASTRON's routine that makes a QR code on the console to this cartridge, and wrote the web page that shows, saves and prints a reading.
-- **The pictures.** Drew the cards and the name, as shapes and dots in a Python program. An image model painted the Fool at the top of the web page: [`art/README.md`](art/README.md) has the words it was given.
+- **The pictures.** Drew the cards and the name, as shapes and dots in a Python program. An image model painted the Fool at the top of the web page and the one on the box: [`art/README.md`](art/README.md) has the words it was given.
+- **The things to print.** Laid out the box, the labels, the poster and the pack of cards, with two programs.
 - **The words.** Wrote the 176 readings, the web page, with its short history of tarot, and the documents here.
 - **The tests.** Wrote them, and ran them.
 
 ## What I did
 
-I asked for a tarot cartridge to go with NUMERON and ASTRON, and for a better name than "tarot". I agreed to ARCANON, asked for the disclaimer, and asked for earlier programs to be credited. I approved the look of the first three cards. I asked for the player to think of a question and draw three to five cards to answer it, and for different layouts. I asked for a QR code at the end of a reading, as NUMERON and ASTRON have. I asked for the web page to tell some of the history and to explain the major and minor arcana.
+I asked for a tarot cartridge to go with NUMERON and ASTRON, and for a better name than "tarot". I agreed to ARCANON, asked for the disclaimer, and asked for earlier programs to be credited. I approved the look of the first three cards. I asked for the player to think of a question and draw three to five cards to answer it, and for different layouts. I asked for a QR code at the end of a reading, as NUMERON and ASTRON have. I asked for a box, a label, a poster of the cards, and a pack to print and cut out. I asked for the web page to tell some of the history and to explain the major and minor arcana.
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 

@@ -164,5 +164,5 @@ footer { margin-top:4rem; border-top:1px solid var(--line); padding:1.6rem 0 2.6
   .doc pre { background:#f3f4fa; }
   a { color:var(--ink); }
   .doc h2, .doc h3 { break-after:avoid; }
-  .doc img, .doc .pair, .doc tr, .doc pre { break-inside:avoid; }
+  .doc img, .doc .pair, .doc table, .doc tr, .doc pre { break-inside:avoid; }
 }

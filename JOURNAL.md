@@ -63,3 +63,9 @@
 - 78 cards and the two spare ones come to 80, which is exactly ten sheets of eight.
 
 **A painted deck, 2026-12-25.** Michael asked whether an image model could make a second deck, for the cartridge or for the bigger web version. It is in the brief for the web version. A painting has too much in it for 48 dots by 62 rows.
+
+**The manual, 2026-12-25.** Michael said yes to one. It has the controls, the spreads, what each card means, how the shuffle works, and a longer history than the web page.
+
+- The cards' words in it were copied from the cartridge's own list by a script, so they match.
+- The history was checked against its sources first. A date for Etteilla's book was wrong in the notes, and a well-known line about what Pamela Colman Smith was paid was left out, because neither page about her had it.
+- Susan Blackmore tested tarot readings in 1983. Her paper is a scan with no text that a program could search, so its pages were read as pictures. Her first group did better than chance and the second did not, and the manual says both.

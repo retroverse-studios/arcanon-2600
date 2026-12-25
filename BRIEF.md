@@ -33,8 +33,7 @@ There will be a web version too. The cartridge comes first, because its limits d
 
 ## Next, *proposed*
 
-1. A manual.
-2. An options screen: upside-down cards on or off, and perhaps a second voice.
+1. An options screen: upside-down cards on or off, and perhaps a second voice.
 
 ## Ideas from the newer programs, *proposed*
 

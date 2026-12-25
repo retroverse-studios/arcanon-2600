@@ -1,6 +1,8 @@
 {
   "repo": "https://github.com/retroverse-studios/arcanon-2600",
   "pages": [
+    { "from": "MANUAL.md", "to": "manual.html", "toc": 2, "pdf": true,
+      "description": "The manual for ARCANON, a tarot toy for the Atari 2600: the controls, the four spreads, what the cards mean, how the shuffle works, and a short history of tarot." },
     { "from": "AI-USE.md", "to": "ai-use.html" },
     { "from": "JOURNAL.md", "to": "journal.html" },
     { "from": "BRIEF.md", "to": "brief.html" },

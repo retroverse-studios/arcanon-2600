@@ -8,7 +8,7 @@ A tarot toy for the Atari 2600. Think of a question, shuffle, and turn over a ca
 
 The shuffle is fair. The meaning belongs to the tradition, and there is no scientific evidence that tarot works. It is for fun, and nothing here predicts anything.
 
-**Status, 2026-12-25:** all 78 cards, or just the 22 famous ones, either way up, with four spreads and a QR code that sends a reading to a phone. There is a title screen, a box, labels, two posters and [a pack to print and cut out](https://arcanon-2600.retroverse.studio/#print). A manual is still to come.
+**Status, 2026-12-25:** all 78 cards, or just the 22 famous ones, either way up, with four spreads and a QR code that sends a reading to a phone. There is a title screen, a box, labels, two posters and [a pack to print and cut out](https://arcanon-2600.retroverse.studio/#print). [`MANUAL.md`](MANUAL.md) is the manual, [to read or print](https://arcanon-2600.retroverse.studio/manual.html) on the site too.
 
 ## To play
 

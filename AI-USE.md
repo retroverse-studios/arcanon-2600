@@ -1,6 +1,6 @@
 # How AI was used
 
-ARCANON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-25: the cards, the title screen, the spreads, the readings, the QR code and the web page.
+ARCANON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-25: the cards, the title screen, the spreads, the readings, the QR code, the web page and the manual.
 
 ## What generative AI models did
 
@@ -11,6 +11,7 @@ ARCANON is made with the help of generative AI models. This page says what they 
 - **The pictures.** Drew the 78 cards, the title screen and the name, as shapes and dots in a Python program. An image model painted the Fool at the top of the web page and the one on the box: [`art/README.md`](art/README.md) has the words it was given.
 - **The things to print.** Laid out the box, the labels, the posters and the pack of cards, with two programs.
 - **The words.** Wrote the 624 readings, the web page, with its short history of tarot, and the documents here.
+- **The manual.** Wrote it, and looked up its history in the sources it lists. Its pictures are the cartridge's own screens.
 - **The trailer.** Wrote the script and planned how the cartridge is played in it, painted the Tower and Death with an image model, and made the music and the voice. The play is recorded from the cartridge. It was made with [Trailerwright](https://github.com/retroverse-studios/trailerwright).
 - **The tests.** Wrote them, and ran them.
 

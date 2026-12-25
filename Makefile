@@ -26,5 +26,14 @@ test: $(ROM)
 	$(PY) $(KIT)/tools/vendor.py --check .
 	$(PY) tests/test_game.py
 
-.PHONY: all test
+# The web page's copies of the ROM and the cards, and its document pages. Needs
+# Pillow, pandoc, Chrome and the studio's landing-kit beside this folder.
+site: $(ROM)
+	cp $(ROM) site/$(NAME).bin
+	cp $(ROM) downloads/$(NAME).bin
+	$(PY) tools/site_art.py
+	node ../landing-kit/pages.mjs
+	node ../landing-kit/pages.mjs check
+
+.PHONY: all test site
 .DELETE_ON_ERROR:

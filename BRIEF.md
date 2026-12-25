@@ -29,10 +29,10 @@ There will be a web version too. The cartridge comes first, because its limits d
 
 ## Next, *proposed*
 
-1. The QR code at the end of a reading, to a report page at `arcanon-2600.retroverse.studio` (Michael, 2026-12-25). It carries the spread and the cards. The web page and its address come with it.
+1. The QR code at the end of a reading, to a report page at `arcanon-2600.retroverse.studio` (Michael, 2026-12-25). It carries the spread and the cards. The web page is up.
 2. A title screen.
 3. A manual, a box and labels.
-4. The 56 other cards, from four suits' designs. The empty slices would hold 64 pictures, but not four readings for each as well, or the QR code.
+4. The 56 minor cards, as a choice before the shuffle: the 22, or all 78. Pictures and readings like the 22's would take about 50K, so the cartridge would be 128K. A Harmony Encore holds 512K. Whether the other flash cartridges run a 3E game of 128K is still to be tested.
 5. An options screen: upside-down cards on or off, and perhaps a second voice.
 
 ## Ideas from the newer programs, *proposed*

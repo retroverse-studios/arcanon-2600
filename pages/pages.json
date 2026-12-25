@@ -1,0 +1,9 @@
+{
+  "repo": "https://github.com/retroverse-studios/arcanon-2600",
+  "pages": [
+    { "from": "AI-USE.md", "to": "ai-use.html" },
+    { "from": "JOURNAL.md", "to": "journal.html" },
+    { "from": "BRIEF.md", "to": "brief.html" },
+    { "from": "art/README.md", "to": "art.html" }
+  ]
+}

@@ -25,3 +25,8 @@
 - **64K.** The readings took it past 32K.
 
 **The end of a reading.** Michael wants a QR code there, as NUMERON and ASTRON have, to a site at arcanon-2600, with the 2600 in its name. That is next.
+
+**The web page, 2026-12-25.** Michael asked for a landing page that can be played in the browser, with "a little history and background to tarot cards", and the major and minor arcana explained. He also asked whether the cartridge should have both, "perhaps as an option". The plan is yes: the 22, or all 78.
+
+- The first paintings were of a card table by candlelight, and they looked like poker. The Fool on the cliff, the first card of the pack, was the better cover. It took 22 paintings, because the dog kept multiplying.
+- Every card is on the page, and turns upside down when it is pressed.

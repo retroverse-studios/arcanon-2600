@@ -1,25 +1,25 @@
 # How AI was used
 
-ARCANON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-25: the cards, the spreads and the readings.
+ARCANON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-25: the cards, the spreads, the readings and the web page.
 
 ## What generative AI models did
 
 - **The brief.** Suggested the shuffle, the fan of cards, the upside-down cards and the name, and wrote [`BRIEF.md`](BRIEF.md).
 - **The code.** Wrote the program and the display that draws a card.
 - **The spreads.** Chose the places in each, and the way yes or no is answered.
-- **The pictures.** Drew the cards and the name, as shapes and dots in a Python program.
-- **The words.** Wrote the 176 readings, and the documents here.
+- **The pictures.** Drew the cards and the name, as shapes and dots in a Python program. An image model painted the Fool at the top of the web page: [`art/README.md`](art/README.md) has the words it was given.
+- **The words.** Wrote the 176 readings, the web page, with its short history of tarot, and the documents here.
 - **The tests.** Wrote them, and ran them.
 
 ## What I did
 
-I asked for a tarot cartridge to go with NUMERON and ASTRON, and for a better name than "tarot". I agreed to ARCANON, asked for the disclaimer, and asked for earlier programs to be credited. I approved the look of the first three cards. I asked for the player to think of a question and draw three to five cards to answer it, and for different layouts.
+I asked for a tarot cartridge to go with NUMERON and ASTRON, and for a better name than "tarot". I agreed to ARCANON, asked for the disclaimer, and asked for earlier programs to be credited. I approved the look of the first three cards. I asked for the player to think of a question and draw three to five cards to answer it, and for different layouts. I asked for the web page to tell some of the history and to explain the major and minor arcana.
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
 ## What AI did not make
 
-- **The tools:** dasm, Stella and Python.
+- **The tools:** dasm, Stella and Python. The web page plays the cartridge with [6502.ts](https://github.com/6502ts/6502.ts), an emulator by Christian Speckner and contributors (MIT licence). [pandoc](https://pandoc.org/) turns the documents into pages. The lettering is Marcellus and Alegreya Sans, from Google Fonts.
 - **The knowledge.** Six sprites side by side, 48 dots across, is a method 2600 programmers have used since the early 1980s.
 - **The tarot.** The cards are centuries old, and the best-known pictures are Pamela Colman Smith's of 1909. The README lists earlier tarot programs.
 

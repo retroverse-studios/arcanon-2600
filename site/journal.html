@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARCANON: the journal · ARCANON for the Atari 2600</title>
+<meta name="description" content="The question, 2026-12-25. With NUMERON and ASTRON made, Michael asked: &quot;Do you think we could write a tarot app?&quot;, with a disclaimer that it is for fun and has no scientific support. He wanted &quot;a…">
+<meta property="og:title" content="ARCANON: the journal">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#170a2b">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&family=Marcellus&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-journal">
+
+<header class="bar"><div class="wrap">
+  <a class="brand" href="./">ARCANON</a>
+  <nav>
+    <a href="./#play">Play</a>
+    <a href="./#spreads">Spreads</a>
+    <a href="./#cards">The cards</a>
+    <a href="./#history">History</a>
+    <a href="ai-use.html">How made</a>
+  </nav>
+</div></header>
+
+<header class="doc-head"><div class="wrap">
+  <p class="over">ARCANON, for the Atari 2600</p>
+  <h1>ARCANON: the journal</h1>
+  
+</div></header>
+
+<main class="wrap doc-wrap">
+  
+  <article class="doc">
+<p><strong>The question, 2026-12-25.</strong> With NUMERON and ASTRON made, Michael asked: "Do you think we could write a tarot app?", with a disclaimer that it is for fun and has no scientific support. He wanted "a better name than 'tarot'". The model suggested ARCANON, from arcana, the old word for the cards. A quick search found no app or game with that name. TAROTRON and ARCATRON were the others.</p>
+<p><strong>Starting fresh.</strong> Michael was happy to build on an old program if its licence allowed, or to start again, and asked for the old ones to be credited. A search found three: for the Atari 400 and 800, for the Timex Sinclair 1000, and for the TI-99/4A, ColecoVision and MS-DOS. No licence was found that would let the code be used, so none was, and they are in the README.</p>
+<p><strong>Which first?</strong> Michael asked if the web version should be. The model chose the cartridge: its limits decide how big a picture is and how long a line is, and a web page can take anything.</p>
+<p><strong>The first piece.</strong></p>
+<ul>
+<li>The cards were drawn as shapes in Python at the console's own size before any of the program was written. In the first try the Fool was muddy, Death's hood ran into its skull, and the Moon's dog and wolf looked like giraffes. In the second they looked like elephants. In the end they were given the shape of the Fool's dog.</li>
+<li>Death's rose is not drawn. It is cut out of the black robe, and the sunset behind shows through.</li>
+<li>The program ran the first time it was built without errors.</li>
+<li>The shuffle was not fair. The dice were a 16-bit register, and the test, which shuffles 12,000 times, found some orders coming up more than others. A 32-bit one passed, and three million shuffles in a faster model agreed.</li>
+</ul>
+<p><strong>Newer programs, 2026-12-25.</strong> Michael sent a list of five open-source tarot programs, to be credited and looked over for ideas. All five exist, and a search for them turned up a sixth, Arcanite. Their licences would allow some reuse, but ARCANON needs lines short enough for a television and pictures 48 dots wide, so it takes ideas and no code. The ones worth having are in the brief: a card's place changes its meaning, upside-down cards can be turned off, the pack can be looked through, and the web app can take cards dealt from a real pack.</p>
+<p><strong>The look agreed, and spreads, 2026-12-25.</strong> Michael was happy with the first three cards. He asked for a reading: "they think of the question", then "draw 3-5 card to answer", and he recalled that there are different layouts. They are called spreads.</p>
+<ul>
+<li><strong>Nineteen more cards.</strong> In the first try the Lovers looked like two vases, the Hanged Man could not be made out, Temperance was a tangle of arms, and Judgement was a muddle of angel and cloud. Those four were drawn again, each with fewer things in it. A row has one ink, so the High Priestess's pillars were cut short: at full height they turned the colour of her face half way up.</li>
+<li><strong>The question.</strong> The words "think of your question" come up while fire is held, so the shuffle lasts as long as the thinking does.</li>
+<li><strong>The place changes the meaning.</strong> This came from Arcanite. Each card has eight readings: how things are, a snag, a help and something to try, for each way up.</li>
+<li><strong>Yes or no.</strong> Three cards, so there is always an answer. The right way up is yes. It is three coin tosses, and the README says so.</li>
+<li><strong>A simpler shuffle.</strong> Six cards are drawn from 22, and a card that is already there is drawn again. It passed the same test for fairness.</li>
+<li><strong>64K.</strong> The readings took it past 32K.</li>
+</ul>
+<p><strong>The end of a reading.</strong> Michael wants a QR code there, as NUMERON and ASTRON have, to a site at arcanon-2600, with the 2600 in its name. That is next.</p>
+<p><strong>The web page, 2026-12-25.</strong> Michael asked for a landing page that can be played in the browser, with "a little history and background to tarot cards", and the major and minor arcana explained. He also asked whether the cartridge should have both, "perhaps as an option". The plan is yes: the 22, or all 78.</p>
+<ul>
+<li>The first paintings were of a card table by candlelight, and they looked like poker. The Fool on the cliff, the first card of the pack, was the better cover. It took 22 paintings, because the dog kept multiplying.</li>
+<li>Every card is on the page, and turns upside down when it is pressed.</li>
+</ul>
+
+  </article>
+</main>
+
+<footer><div class="wrap">
+  ARCANON is a <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> cartridge for the Atari 2600, made with the help of generative AI models: <a href="ai-use.html">how</a>.
+  This page is made from <code>JOURNAL.md</code> in the <a href="https://github.com/retroverse-studios/arcanon-2600">repository</a>.
+  Atari and Atari 2600 are trademarks of their owner, which has no part in this.
+</div></footer>
+</body>
+</html>

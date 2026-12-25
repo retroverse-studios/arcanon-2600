@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARCANON: a tarot toy for the Atari 2600</title>
+<meta name="description" content="Think of a question, shuffle, and turn over a card for each place in the spread. A tarot toy for the Atari 2600 that plays in your browser.">
+<meta property="og:title" content="ARCANON for the Atari 2600">
+<meta property="og:description" content="Think of a question, shuffle, and turn over a card for each place in the spread. A tarot toy for the Atari 2600 that plays in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arcanon-2600.retroverse.studio/">
+<meta property="og:image" content="https://arcanon-2600.retroverse.studio/assets/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arcanon-2600.retroverse.studio/">
+<meta name="theme-color" content="#170a2b">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&family=Marcellus&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar"><div class="wrap">
+  <a class="brand" href="./">ARCANON</a>
+  <nav>
+    <a href="#play">Play</a>
+    <a href="#spreads">Spreads</a>
+    <a href="#cards">The cards</a>
+    <a href="#history">History</a>
+    <a href="ai-use.html">How made</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="hero">
+  <img class="sky" src="assets/fool.jpg" width="1328" height="748" alt="Painting: the Fool of the tarot, a young traveller in a red cloak, steps along the edge of a high cliff at sunrise, with a small white dog behind">
+  <div class="wrap"><div class="words">
+  <p class="over">A tarot toy for the Atari 2600</p>
+  <h1>ARCANON</h1>
+  <p class="lede">Think of a question. Hold the button and the cards shuffle. Let go when you are ready, and turn them over one at a time.</p>
+  <div class="buttons">
+    <a class="btn go" href="#play">Play in your browser</a>
+    <a class="btn" href="arcanon.bin" download>Download the ROM</a>
+  </div>
+  </div></div>
+</div>
+
+<div class="wrap">
+<section id="play">
+  <h2>Ask the cards</h2>
+  <p class="sub">An early build, running in a 2600 emulator in your browser. It is still being made. Your question stays in your head: there is nowhere to type it.</p>
+  <div class="player">
+    <div>
+      <div class="screen" id="screen" tabindex="0" aria-label="The cartridge's screen. Click it, then use the arrow keys and Space.">
+        <canvas id="tv"></canvas>
+        <div class="cover" id="cover">
+          <button class="btn go" id="power" type="button">Switch on</button>
+          <span class="small" id="status" role="status"></span>
+        </div>
+      </div>
+      <div class="pad" id="pad" aria-hidden="true">
+        <div class="pad-stick"><i></i><i></i><i></i><i></i></div>
+        <div class="pad-fire">FIRE</div>
+      </div>
+      <p class="keys small touch">The pad is the joystick: slide your thumb to a side.</p>
+      <p class="keys small mouse">Click the screen, then use the arrow keys for the joystick and Space for fire. A gamepad works too.</p>
+    </div>
+    <div>
+      <h3>Controls</h3>
+      <table class="controls">
+        <tr><td>Left, right</td><td>Choose a spread, then a card</td></tr>
+        <tr><td>Hold fire</td><td>Shuffle, while you think of your question</td></tr>
+        <tr><td>Fire</td><td>Turn a card over, then read it</td></tr>
+        <tr><td>Up, down</td><td>At the end, choose a card to look at again</td></tr>
+        <tr><td>RESET</td><td>Start again</td></tr>
+      </table>
+      <div class="switches" role="group" aria-label="Console switches">
+        <button class="btn" id="reset" type="button" disabled>RESET</button>
+        <button class="btn" id="sound" type="button">Sound on</button>
+      </div>
+      <p class="small">The ROM is a 64K cartridge of type 3E. It plays in Stella, where F2 is RESET. The emulator on this page is <a href="https://github.com/6502ts/6502.ts">6502.ts</a>, by Christian Speckner.</p>
+    </div>
+  </div>
+</section>
+
+<section id="spreads">
+  <h2>Four spreads</h2>
+  <p class="sub">A spread is a set of places on the table, and each place asks something different. The same card says one thing as the snag and another as the suggestion.</p>
+  <div class="three">
+    <figure><img src="img/think.png" width="640" height="424" loading="lazy" alt="THINK OF YOUR QUESTION. LET GO WHEN READY, under six cards in rainbow colours"><figcaption><b>Think of your question</b>The cards shuffle for as long as you hold the button. However long that is, every card is as likely as any other.</figcaption></figure>
+    <figure><img src="img/star.png" width="640" height="424" loading="lazy" alt="The Star, drawn in bright blocks. POUR SOME OUT. THERE IS MORE"><figcaption><b>Turn them over</b>Pick a card for each place. It turns over slowly, and it may be upside down, which changes what it says.</figcaption></figure>
+    <figure><img src="img/yes.png" width="640" height="424" loading="lazy" alt="Three cards and their answers. TWO OF THREE SAY YES. IT LEANS TO YES"><figcaption><b>See the whole reading</b>It ends on one page. This one was a yes or no question, and it is as fair as tossing three coins.</figcaption></figure>
+  </div>
+  <table class="controls" style="margin-top:2rem;max-width:46rem">
+    <tr><td>One card</td><td>For today</td></tr>
+    <tr><td>Three cards</td><td>The situation, the snag, a suggestion</td></tr>
+    <tr><td>Five cards</td><td>The heart of it, what is behind it, what helps, the snag, a suggestion</td></tr>
+    <tr><td>Yes or no</td><td>Three cards. The right way up says yes, and upside down says no</td></tr>
+  </table>
+</section>
+
+<section id="cards">
+  <h2>The 22 cards</h2>
+  <p class="sub">Each is drawn as the console draws it, 48 dots by 62 rows, with two colours to a row. Press one to turn it upside down and hear its other side.</p>
+  <div class="wall">
+<!-- wall -->
+    <button class="tarot" type="button" data-up="Leap, but look first. Take the dog" data-down="Ask the dog. The dog has seen this before"><img src="img/card-00.png" width="336" height="496" alt=""><b>0. The Fool</b><span>Leap, but look first. Take the dog</span></button>
+    <button class="tarot" type="button" data-up="Pick up one tool and begin" data-down="Put down the wand and read the manual"><img src="img/card-01.png" width="336" height="496" alt=""><b>1. The Magician</b><span>Pick up one tool and begin</span></button>
+    <button class="tarot" type="button" data-up="Say less and notice more" data-down="Write it down, then read it back"><img src="img/card-02.png" width="336" height="496" alt=""><b>2. The High Priestess</b><span>Say less and notice more</span></button>
+    <button class="tarot" type="button" data-up="Water it, feed it, and give it time" data-down="Have lunch first. A proper one"><img src="img/card-03.png" width="336" height="496" alt=""><b>3. The Empress</b><span>Water it, feed it, and give it time</span></button>
+    <button class="tarot" type="button" data-up="Decide, say so, and stick to it" data-down="Bend the rule before it breaks something"><img src="img/card-04.png" width="336" height="496" alt=""><b>4. The Emperor</b><span>Decide, say so, and stick to it</span></button>
+    <button class="tarot" type="button" data-up="Learn the usual way. Then choose" data-down="Try it your way once and see"><img src="img/card-05.png" width="336" height="496" alt=""><b>5. The Hierophant</b><span>Learn the usual way. Then choose</span></button>
+    <button class="tarot" type="button" data-up="Choose the one you would miss" data-down="Say what you mean, then listen"><img src="img/card-06.png" width="336" height="496" alt=""><b>6. The Lovers</b><span>Choose the one you would miss</span></button>
+    <button class="tarot" type="button" data-up="Point it somewhere, then go" data-down="Stop and ask for directions"><img src="img/card-07.png" width="336" height="496" alt=""><b>7. The Chariot</b><span>Point it somewhere, then go</span></button>
+    <button class="tarot" type="button" data-up="Be gentle with it. It is only a lion" data-down="Lie in the sun a while. The lion does"><img src="img/card-08.png" width="336" height="496" alt=""><b>8. Strength</b><span>Be gentle with it. It is only a lion</span></button>
+    <button class="tarot" type="button" data-up="Go for a walk on your own" data-down="Come down and tell us what you saw"><img src="img/card-09.png" width="336" height="496" alt=""><b>9. The Hermit</b><span>Go for a walk on your own</span></button>
+    <button class="tarot" type="button" data-up="Hold on, and enjoy the ride" data-down="Get off, stretch, and get back on"><img src="img/card-10.png" width="336" height="496" alt=""><b>10. Wheel of Fortune</b><span>Hold on, and enjoy the ride</span></button>
+    <button class="tarot" type="button" data-up="Look at both sides. Both, mind" data-down="Put it right, even if nobody saw"><img src="img/card-11.png" width="336" height="496" alt=""><b>11. Justice</b><span>Look at both sides. Both, mind</span></button>
+    <button class="tarot" type="button" data-up="Look at it upside down" data-down="Stop waiting. Put a foot down"><img src="img/card-12.png" width="336" height="496" alt=""><b>12. The Hanged Man</b><span>Look at it upside down</span></button>
+    <button class="tarot" type="button" data-up="Clear a shelf for the new thing" data-down="Let go of the old thing"><img src="img/card-13.png" width="336" height="496" alt=""><b>13. Death</b><span>Clear a shelf for the new thing</span></button>
+    <button class="tarot" type="button" data-up="Mix the two ideas and taste it" data-down="Do half as much, twice as well"><img src="img/card-14.png" width="336" height="496" alt=""><b>14. Temperance</b><span>Mix the two ideas and taste it</span></button>
+    <button class="tarot" type="button" data-up="Have the treat. Skip the guilt" data-down="Put it in a drawer for a week"><img src="img/card-15.png" width="336" height="496" alt=""><b>15. The Devil</b><span>Have the treat. Skip the guilt</span></button>
+    <button class="tarot" type="button" data-up="Stand clear, then keep the good bricks" data-down="Fix the crack while it is only a crack"><img src="img/card-16.png" width="336" height="496" alt=""><b>16. The Tower</b><span>Stand clear, then keep the good bricks</span></button>
+    <button class="tarot" type="button" data-up="Pour some out. There is more" data-down="Do one small thing you used to love"><img src="img/card-17.png" width="336" height="496" alt=""><b>17. The Star</b><span>Pour some out. There is more</span></button>
+    <button class="tarot" type="button" data-up="Wait for daylight, then decide" data-down="Turn on the light and look"><img src="img/card-18.png" width="336" height="496" alt=""><b>18. The Moon</b><span>Wait for daylight, then decide</span></button>
+    <button class="tarot" type="button" data-up="Go outside. Take a friend" data-down="Look for the good bit. It is small"><img src="img/card-19.png" width="336" height="496" alt=""><b>19. The Sun</b><span>Go outside. Take a friend</span></button>
+    <button class="tarot" type="button" data-up="Get up and answer it. You are ready" data-down="Forgive yourself and have another go"><img src="img/card-20.png" width="336" height="496" alt=""><b>20. Judgement</b><span>Get up and answer it. You are ready</span></button>
+    <button class="tarot" type="button" data-up="Finish it. Then dance about" data-down="Do the last dull bit and call it done"><img src="img/card-21.png" width="336" height="496" alt=""><b>21. The World</b><span>Finish it. Then dance about</span></button>
+    <!-- /wall -->
+  </div>
+</section>
+
+<section id="history">
+  <h2>Where tarot comes from</h2>
+  <p class="sub">It was a card game for more than three hundred years before anybody wrote a book on telling fortunes with it.</p>
+  <dl class="years">
+    <div><dt>About 1440</dt><dd>In northern Italy, somebody adds a fifth set of picture cards to an ordinary pack. They beat all the others, so they are called <i>trionfi</i>, triumphs. That is where the word trump comes from. The rich have theirs painted by hand, with gold.</dd></div>
+    <div><dt>1500s</dt><dd>The game gets a new name, <i>tarocchi</i>, and spreads across much of Europe. In French it becomes <i>tarot</i>. It never catches on in Britain. People still play it, most of all in France and Austria.</dd></div>
+    <div><dt>1780s</dt><dd>In Paris, Antoine Court de Gébelin announces that the cards are a secret book from ancient Egypt. There was no evidence for it, and none has turned up. Soon a man who calls himself Etteilla, his surname Alliette backwards, writes a guide to telling fortunes with them, and brings out a pack made for it.</dd></div>
+    <div><dt>1909</dt><dd>In London, Pamela Colman Smith draws all 78 cards for a pack planned by A. E. Waite. Most earlier packs showed only a count of cups or swords on the small cards. Hers show people, and something happening. It became the best-known tarot in the English-speaking world.</dd></div>
+    <div><dt>1983</dt><dd>Tarot reaches home computers, with programs for the Atari 400 and 800 and the Timex Sinclair 1000. <a href="https://github.com/retroverse-studios/arcanon-2600#earlier-work">The programs that came before this one</a></dd></div>
+  </dl>
+  <h3>Major and minor</h3>
+  <p class="prose">A tarot pack has 78 cards in two parts. <i>Arcana</i> is Latin for secrets, and the names major and minor arcana came in the 1800s, from fortune-telling and not from the game.</p>
+  <div class="two">
+    <div>
+      <h3>The major arcana: 22 cards</h3>
+      <p>The old trumps: the Fool, the Lovers, Death, the Sun and the rest. Each is a picture with a name. Read in order they make a story, in which the Fool sets out knowing nothing, meets everyone else, and arrives at the World. In a reading they are taken to be the big things.</p>
+      <p>Death is the one people worry about. By tradition it means an ending that makes room for something else.</p>
+    </div>
+    <div>
+      <h3>The minor arcana: 56 cards</h3>
+      <p>Four suits of fourteen: ace to ten, then a page, a knight, a queen and a king. They are cousins of the cards in a kitchen drawer: wands are clubs, cups are hearts, swords are spades and pentacles, once coins, are diamonds.</p>
+      <p>In a reading they are taken to be everyday things: wands for doing, cups for feelings, swords for thinking and pentacles for work and money.</p>
+    </div>
+  </div>
+  <p class="prose">ARCANON deals the 22 major cards, which many readers use on their own. The other 56 are planned.</p>
+  <h3>Does it work?</h3>
+  <p class="prose">There is no scientific evidence that it does. A picture and a few open words can still give you a new way to look at a question, and that is most of the fun. The shuffle here is fair, and the meanings belong to the tradition, with some jokes added.</p>
+</section>
+
+<section id="made">
+  <h2>Who made this, and how</h2>
+  <div class="prose">
+    <p>ARCANON was made with the help of generative AI models, under the direction of Michael Borck. The models wrote the program, the readings and this page, drew the cards, and painted the picture at the top. <a href="ai-use.html">How AI was used</a> says which parts, and how the work is checked. <a href="journal.html">The journal</a> tells how it came about.</p>
+    <p>It is the third of a set: <a href="https://numeron-2600.retroverse.studio/">NUMERON</a> adds up your name and birthday, and <a href="https://astron-2600.retroverse.studio/">ASTRON</a> looks up your sky. The code is on <a href="https://github.com/retroverse-studios/arcanon-2600">GitHub</a>, and there is more 2600 work at <a href="https://2600.retroverse.studio/">2600.retroverse.studio</a>.</p>
+  </div>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  ARCANON is a <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> cartridge for the Atari 2600, made with the help of generative AI models: <a href="ai-use.html">how</a>.
+  For fun. There is no scientific evidence that tarot works, and nothing here predicts anything.
+  Atari and Atari 2600 are trademarks of their owner, which has no part in this.
+</div></footer>
+
+<script src="player/player.js"></script>
+<script src="pad.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var screen = $('screen'), cover = $('cover'), power = $('power'), note = $('status'), reset = $('reset'), sound = $('sound');
+  if (!window.AstronPlayer) {
+    power.disabled = true;
+    note.textContent = 'The player did not load. Reload the page to try again.';
+    return;
+  }
+  var player = window.AstronPlayer.mount({ canvas: $('tv'), rom: 'arcanon.bin', worker: 'player/worker.js', keys: screen });
+  window.ArcanonPad.mount(screen, $('pad'));
+  power.addEventListener('click', function () {
+    power.disabled = true;
+    note.textContent = 'Loading...';
+    player.start().then(function () {
+      cover.hidden = true;
+      reset.disabled = false;
+      screen.focus({ preventScroll: true });
+    }).catch(function (e) {
+      power.disabled = false;
+      note.textContent = 'The emulator could not start: ' + e.message;
+    });
+  });
+  // RESET is held while the button is down, and for a tenth of a second at least.
+  var since = 0, isDown = false;
+  function down(e) { e.preventDefault(); if (!isDown) { isDown = true; since = Date.now(); player.reset(true); } }
+  function up() {
+    if (!isDown) return;
+    isDown = false;
+    setTimeout(function () { player.reset(false); }, Math.max(0, 100 - (Date.now() - since)));
+    screen.focus({ preventScroll: true });
+  }
+  reset.addEventListener('pointerdown', down);
+  reset.addEventListener('pointerup', up);
+  reset.addEventListener('pointerleave', up);
+  reset.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') down(e); });
+  reset.addEventListener('keyup', up);
+  var soundOn = true;
+  sound.addEventListener('click', function () {
+    soundOn = !soundOn;
+    player.sound(soundOn);
+    sound.textContent = soundOn ? 'Sound on' : 'Sound off';
+    screen.focus({ preventScroll: true });
+  });
+  screen.addEventListener('keydown', function (e) {
+    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].indexOf(e.key) !== -1 && e.target === screen) e.preventDefault();
+  });
+  // the wall: a card turns round, and says something else
+  document.querySelectorAll('.tarot').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var down = b.classList.toggle('down');
+      b.querySelector('span').textContent = down ? b.dataset.down : b.dataset.up;
+    });
+  });
+  window.addEventListener('resize', function () { player.resize(); });
+})();
+</script>
+</body>
+</html>

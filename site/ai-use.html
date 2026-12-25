@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AI was used · ARCANON for the Atari 2600</title>
+<meta name="description" content="ARCANON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-25: the cards, the spreads, the…">
+<meta property="og:title" content="How AI was used">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#170a2b">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&family=Marcellus&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-ai-use">
+
+<header class="bar"><div class="wrap">
+  <a class="brand" href="./">ARCANON</a>
+  <nav>
+    <a href="./#play">Play</a>
+    <a href="./#spreads">Spreads</a>
+    <a href="./#cards">The cards</a>
+    <a href="./#history">History</a>
+    <a href="ai-use.html">How made</a>
+  </nav>
+</div></header>
+
+<header class="doc-head"><div class="wrap">
+  <p class="over">ARCANON, for the Atari 2600</p>
+  <h1>How AI was used</h1>
+  
+</div></header>
+
+<main class="wrap doc-wrap">
+  
+  <article class="doc">
+<p>ARCANON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-25: the cards, the spreads, the readings and the web page.</p>
+<h2 id="what-generative-ai-models-did">What generative AI models did</h2>
+<ul>
+<li><strong>The brief.</strong> Suggested the shuffle, the fan of cards, the upside-down cards and the name, and wrote <a href="brief.html"><code>BRIEF.md</code></a>.</li>
+<li><strong>The code.</strong> Wrote the program and the display that draws a card.</li>
+<li><strong>The spreads.</strong> Chose the places in each, and the way yes or no is answered.</li>
+<li><strong>The pictures.</strong> Drew the cards and the name, as shapes and dots in a Python program. An image model painted the Fool at the top of the web page: <a href="art.html"><code>art/README.md</code></a> has the words it was given.</li>
+<li><strong>The words.</strong> Wrote the 176 readings, the web page, with its short history of tarot, and the documents here.</li>
+<li><strong>The tests.</strong> Wrote them, and ran them.</li>
+</ul>
+<h2 id="what-i-did">What I did</h2>
+<p>I asked for a tarot cartridge to go with NUMERON and ASTRON, and for a better name than "tarot". I agreed to ARCANON, asked for the disclaimer, and asked for earlier programs to be credited. I approved the look of the first three cards. I asked for the player to think of a question and draw three to five cards to answer it, and for different layouts. I asked for the web page to tell some of the history and to explain the major and minor arcana.</p>
+<p>I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.</p>
+<h2 id="what-ai-did-not-make">What AI did not make</h2>
+<ul>
+<li><strong>The tools:</strong> dasm, Stella and Python. The web page plays the cartridge with <a href="https://github.com/6502ts/6502.ts">6502.ts</a>, an emulator by Christian Speckner and contributors (MIT licence). <a href="https://pandoc.org/">pandoc</a> turns the documents into pages. The lettering is Marcellus and Alegreya Sans, from Google Fonts.</li>
+<li><strong>The knowledge.</strong> Six sprites side by side, 48 dots across, is a method 2600 programmers have used since the early 1980s.</li>
+<li><strong>The tarot.</strong> The cards are centuries old, and the best-known pictures are Pamela Colman Smith's of 1909. The README lists earlier tarot programs.</li>
+</ul>
+<h2 id="how-the-work-is-checked">How the work is checked</h2>
+<ul>
+<li>I check the work by playing it. I do not review the code line by line; the automated checks below do that job.</li>
+<li><code>make test</code> runs the cartridge in a model of the console's processor and plays it with the joystick. It turns over all 22 cards, both ways up, in every place of the five-card spread, and compares every dot, colour and word with the drawings and the readings. It plays the other spreads through too. It shuffles 12,000 times and checks that every card is as likely in every place. It presses buttons at random, and checks that every frame is 262 lines.</li>
+</ul>
+<p>Mistakes may remain. If you find one, please <a href="https://github.com/retroverse-studios/arcanon-2600/issues">open an issue</a> or send a pull request.</p>
+<h2 id="the-project-history">The project history</h2>
+<p>Commits that a model helped with carry a <code>Co-Authored-By</code> line. So far that is all of them.</p>
+
+  </article>
+</main>
+
+<footer><div class="wrap">
+  ARCANON is a <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> cartridge for the Atari 2600, made with the help of generative AI models: <a href="ai-use.html">how</a>.
+  This page is made from <code>AI-USE.md</code> in the <a href="https://github.com/retroverse-studios/arcanon-2600">repository</a>.
+  Atari and Atari 2600 are trademarks of their owner, which has no part in this.
+</div></footer>
+</body>
+</html>

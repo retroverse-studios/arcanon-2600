@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARCANON for the Atari 2600: brief · ARCANON for the Atari 2600</title>
+<meta name="description" content="Written 2026-12-25. The third small cartridge, after NUMERON and ASTRON. Michael agreed to the name. Everything marked proposed is open.">
+<meta property="og:title" content="ARCANON for the Atari 2600: brief">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#170a2b">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,700;1,400&family=Marcellus&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-brief">
+
+<header class="bar"><div class="wrap">
+  <a class="brand" href="./">ARCANON</a>
+  <nav>
+    <a href="./#play">Play</a>
+    <a href="./#spreads">Spreads</a>
+    <a href="./#cards">The cards</a>
+    <a href="./#history">History</a>
+    <a href="ai-use.html">How made</a>
+  </nav>
+</div></header>
+
+<header class="doc-head"><div class="wrap">
+  <p class="over">ARCANON, for the Atari 2600</p>
+  <h1>ARCANON for the Atari 2600: brief</h1>
+  
+</div></header>
+
+<main class="wrap doc-wrap">
+  
+  <article class="doc">
+<p>Written 2026-12-25. The third small cartridge, after NUMERON and ASTRON. Michael agreed to the name. Everything marked <em>proposed</em> is open.</p>
+<h2 id="what-it-is">What it is</h2>
+<p>A tarot toy. Think of a question, shuffle, and turn over a card for each place in a spread. A birthday always gives the same answer, and a shuffle does not, so there is a reason to come back.</p>
+<p>What is real here is the shuffle: every order is as likely as any other. The meaning belongs to the tradition. It is for fun, there is no scientific evidence that tarot works, and nothing here predicts anything.</p>
+<p>There will be a web version too. The cartridge comes first, because its limits decide the pictures and the length of the words. <em>Proposed:</em> the web app grows out of its report page.</p>
+<h2 id="a-card">A card</h2>
+<ul>
+<li>48 dots by 62 rows, two lines to a row, close to a real card's shape. Two lines of words go under it.</li>
+<li>Each row has an ink and a paper of its own. Nothing flickers.</li>
+<li>The six sprites side by side are the ink, the background is the paper, and a black playfield covers what is beside the card.</li>
+<li>A card is shown from the cartridge's RAM, so it can be turned over a row at a time, and drawn upside down from the same picture.</li>
+<li>A picture takes 512 bytes, four to a slice. The 22 famous cards and the back take 11.5K.</li>
+</ul>
+<h2 id="built-2026-12-25">Built, 2026-12-25</h2>
+<ul>
+<li>The 22 famous cards, either way up, and a card back.</li>
+<li>Four spreads: one card, three, five, and yes or no. The player thinks of a question while the cards are shuffled, then picks a card for each place from six on the table.</li>
+<li>Not past, present and future, which sounds like predicting. The three are the situation, the snag and a suggestion.</li>
+<li>A reading for every card in four kinds of place, either way up: 176, two lines each. A yes comes with a help and a no with a snag.</li>
+<li>The whole reading on one page, to look back over.</li>
+<li>The cartridge is 64K, with 16 of its 32 slices empty.</li>
+</ul>
+<h2 id="next-proposed">Next, <em>proposed</em></h2>
+<ol type="1">
+<li>The QR code at the end of a reading, to a report page at <code>arcanon-2600.retroverse.studio</code> (Michael, 2026-12-25). It carries the spread and the cards. The web page is up.</li>
+<li>A title screen.</li>
+<li>A manual, a box and labels.</li>
+<li>The 56 minor cards, as a choice before the shuffle: the 22, or all 78. Pictures and readings like the 22's would take about 50K, so the cartridge would be 128K. A Harmony Encore holds 512K. Whether the other flash cartridges run a 3E game of 128K is still to be tested.</li>
+<li>An options screen: upside-down cards on or off, and perhaps a second voice.</li>
+</ol>
+<h2 id="ideas-from-the-newer-programs-proposed">Ideas from the newer programs, <em>proposed</em></h2>
+<p>The README lists the programs. These are ideas only; the code and words will be ours.</p>
+<p>On the cartridge:</p>
+<ul>
+<li><strong>The place changes the meaning</strong> (Arcanite). Built.</li>
+<li><strong>Upside-down cards on or off</strong> (Arcana Observatory, tarotAI). A line on the options screen.</li>
+<li><strong>Look through the pack</strong>, one card at a time, without a reading (Arcana Observatory, TarotCaster).</li>
+</ul>
+<p>On the report page and in the web app:</p>
+<ul>
+<li><strong>The link holds the whole reading</strong> (thetarot.online). NUMERON's and ASTRON's QR codes already work this way, so ARCANON's would carry the three cards and which way up they are.</li>
+<li><strong>A note with each saved reading</strong> (Psykeon, TarotCaster). The older report pages save readings and archive them to a file, but have no notes.</li>
+<li><strong>Enter the cards from a real pack</strong> (TarotCaster, Psykeon), and get ARCANON's words for them.</li>
+<li><strong>Pick from a fan of all 78</strong> (thetarot.online, Arcana Observatory).</li>
+</ul>
+<p>For the full web app, a big ARCANON beside the big NUMERON and ASTRON (Michael, 2026-12-25), also <em>proposed</em>:</p>
+<ul>
+<li><strong>Three kinds of reading, as ASTRON has.</strong> Put together from fixed pieces; ready-made paragraphs that work offline; and, only for a player who brings their own key, one written live by a language model, with a plain note that the question and cards leave the computer.</li>
+<li><strong>Light, truth and shadow</strong> for each card, as in NUMERON and ASTRON.</li>
+<li><strong>More layouts</strong>, up to the ten-card Celtic Cross, and a choice of old decks beside our own (Arcana Observatory, TarotCaster). Check the source of every scan first.</li>
+<li><strong>A page on each card</strong>: its history, what is in the picture, and where the traditions disagree.</li>
+<li><strong>A printed report</strong>, as both have.</li>
+</ul>
+<p>Left out of the cartridge and its report page: readings written by a language model, which five of the six have. The words there are fixed, so the same cards always read the same.</p>
+
+  </article>
+</main>
+
+<footer><div class="wrap">
+  ARCANON is a <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> cartridge for the Atari 2600, made with the help of generative AI models: <a href="ai-use.html">how</a>.
+  This page is made from <code>BRIEF.md</code> in the <a href="https://github.com/retroverse-studios/arcanon-2600">repository</a>.
+  Atari and Atari 2600 are trademarks of their owner, which has no part in this.
+</div></footer>
+</body>
+</html>

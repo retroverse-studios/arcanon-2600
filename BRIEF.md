@@ -49,4 +49,12 @@ On the report page and in the web app:
 - **Enter the cards from a real pack** (TarotCaster, Psykeon), and get ARCANON's words for them.
 - **Pick from a fan of all 78** (thetarot.online, Arcana Observatory).
 
-Left out: readings written by a language model as you play, which five of the six have. They need a paid service, send your question to someone else, and come out different each time. ARCANON's words are fixed, so the same cards always read the same.
+For the full web app, a big ARCANON beside the big NUMERON and ASTRON (Michael, 2026-12-25), also *proposed*:
+
+- **Three kinds of reading, as ASTRON has.** Put together from fixed pieces; ready-made paragraphs that work offline; and, only for a player who brings their own key, one written live by a language model, with a plain note that the question and cards leave the computer.
+- **Light, truth and shadow** for each card, as in NUMERON and ASTRON.
+- **More layouts**, up to the ten-card Celtic Cross, and a choice of old decks beside our own (Arcana Observatory, TarotCaster). Check the source of every scan first.
+- **A page on each card**: its history, what is in the picture, and where the traditions disagree.
+- **A printed report**, as both have.
+
+Left out of the cartridge and its report page: readings written by a language model, which five of the six have. The words there are fixed, so the same cards always read the same.

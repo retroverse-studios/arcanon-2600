@@ -1,0 +1,14 @@
+# ARCANON: the journal
+
+**The question, 2026-12-25.** With NUMERON and ASTRON made, Michael asked: "Do you think we could write a tarot app?", with a disclaimer that it is for fun and has no scientific support. He wanted "a better name than 'tarot'". The model suggested ARCANON, from arcana, the old word for the cards. A quick search found no app or game with that name. TAROTRON and ARCATRON were the others.
+
+**Starting fresh.** Michael was happy to build on an old program if its licence allowed, or to start again, and asked for the old ones to be credited. A search found three: for the Atari 400 and 800, for the Timex Sinclair 1000, and for the TI-99/4A, ColecoVision and MS-DOS. No licence was found that would let the code be used, so none was, and they are in the README.
+
+**Which first?** Michael asked if the web version should be. The model chose the cartridge: its limits decide how big a picture is and how long a line is, and a web page can take anything.
+
+**The first piece.**
+
+- The cards were drawn as shapes in Python at the console's own size before any of the program was written. In the first try the Fool was muddy, Death's hood ran into its skull, and the Moon's dog and wolf looked like giraffes. In the second they looked like elephants. In the end they were given the shape of the Fool's dog.
+- Death's rose is not drawn. It is cut out of the black robe, and the sunset behind shows through.
+- The program ran the first time it was built without errors.
+- The shuffle was not fair. The dice were a 16-bit register, and the test, which shuffles 12,000 times, found some orders coming up more than others. A 32-bit one passed, and three million shuffles in a faster model agreed.

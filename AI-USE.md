@@ -1,0 +1,34 @@
+# How AI was used
+
+ARCANON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the first piece, made on 2026-12-25.
+
+## What generative AI models did
+
+- **The brief.** Suggested the shuffle, the fan of cards, the upside-down cards and the name, and wrote [`BRIEF.md`](BRIEF.md).
+- **The code.** Wrote the program and the display that draws a card.
+- **The pictures.** Drew the cards and the name, as shapes and dots in a Python program.
+- **The words.** Wrote each card's line, and the documents here.
+- **The tests.** Wrote them, and ran them.
+
+## What I did
+
+I asked for a tarot cartridge to go with NUMERON and ASTRON, and for a better name than "tarot". I agreed to ARCANON, asked for the disclaimer, and asked for earlier programs to be credited.
+
+I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
+
+## What AI did not make
+
+- **The tools:** dasm, Stella and Python.
+- **The knowledge.** Six sprites side by side, 48 dots across, is a method 2600 programmers have used since the early 1980s.
+- **The tarot.** The cards are centuries old, and the best-known pictures are Pamela Colman Smith's of 1909. The README lists earlier tarot programs.
+
+## How the work is checked
+
+- I check the work by playing it. I do not review the code line by line; the automated checks below do that job.
+- `make test` runs the cartridge in a model of the console's processor. It turns over every card both ways up and compares every dot and colour with the drawing. It shuffles 12,000 times and checks that every card is as likely in every place. It presses buttons at random, and checks that every frame is 262 lines.
+
+Mistakes may remain. If you find one, please open an issue or send a pull request.
+
+## The project history
+
+Commits that a model helped with carry a `Co-Authored-By` line. So far that is all of them.

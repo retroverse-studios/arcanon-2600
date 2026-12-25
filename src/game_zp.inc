@@ -1,0 +1,50 @@
+; The program's variables, from the kit's ROOMZP. Eight more sit in the kit's
+; multiply pointers, which nothing uses in a cartridge with KIT_NO_MULTIPLY.
+sptr    = pSL                   ; two bytes: what the fixed slice's copies read
+dslice  = pSH                   ; and the slice they read it from
+rows    = pSH+1                 ; how many rows a column copy has, less 1
+bi      = pDL                   ; scratch
+bj      = pDL+1
+bk      = pDH
+low     = pDH+1                 ; the kernel's index of a column copy's bottom row
+
+; What both rooms keep.
+rnd     ds 4                    ; the dice: 32 bits, never 0
+deck    ds 6                    ; the cards on the table, in order: the card times 2, and 1 if it is upside down
+pick    ds 1                    ; the one that was picked
+; Two sounds at once: a step in SfxTab each, and frames left of it.
+sfx     ds 2
+sfxt    ds 2
+
+; Room 0's own: the table.
+ROOM0
+zc      ds 23                   ; the colour of every row, by zone: the name 6, the cards 15, the words 2
+Z_CARDS = 6
+Z_SAY   = 21
+state   ds 1                    ; 0 waiting, 1 shuffling, 2 the last shuffle, 3 choosing, 4 going
+tcols   ds 1                    ; columns of the picture still to draw
+say     ds 1                    ; the words
+thalf   ds 1                    ; halves of them to draw
+up      ds 1                    ; a bit for each card that is raised
+want    ds 1                    ; and for each that should be
+half    ds 1                    ; the card being moved is half done
+sel     ds 1                    ; the card chosen
+held    ds 1                    ; frames, up to 255
+deal    ds 1                    ; the last shuffle's step
+glow    ds 1                    ; the cards' colours move with it
+ROOM0_END
+
+; Room 1's, a card, over them.
+        org ROOM0
+crow    ds 1                    ; the card's row to copy next. $FF: done
+cstep   ds 1                    ; 0 the back in the dark, 1 the back, 2 turning, 3 the words, 4 waiting
+cwait   ds 1                    ; frames
+cflip   ds 1                    ; 8: upside down. The players' reflect bit
+cdark   ds 1                    ; 2 while there is nothing to see: goes to VBLANK
+csrc    ds 1                    ; the picture's page in its slice
+chalf   ds 1                    ; halves of the words to draw
+krow    ds 1                    ; the kernel's row
+kt      ds 1                    ; and its sixth column
+cb      ds 8                    ; a row on its way: six columns, the ink and the paper
+ROOM1_END
+        org ROOM0_END

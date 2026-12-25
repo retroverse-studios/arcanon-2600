@@ -12,7 +12,7 @@ low     = pDH+1                 ; the kernel's index of a column copy's bottom r
 rnd     ds 4                    ; the dice: 32 bits, never 0
 deck    ds 6                    ; the cards on the table, in order: the card times 2, and 1 if it is upside down
 pick    ds 1                    ; the one that was picked
-spread  ds 1                    ; which spread: 0 to 3
+spread  ds 1                    ; which spread: 0 to 4
 pack    ds 1                    ; 0: the 22 cards. 1: all 78
 place   ds 1                    ; how many of its places have a card
 gone    ds 1                    ; a bit for each card taken from the table
@@ -90,4 +90,20 @@ ilook   ds 1                    ; frames left of it
 ieye    ds 1                    ; the eyes: ahead, left, right, shut
 itail   ds 1
 ROOM4_END
-        org ROOM3_END
+
+; Room 5's, the reader. The colours first, as in room 2.
+        org ROOM0+23
+rsuit   ds 5                    ; how many cards are big ones, wands, cups, swords, pentacles
+rpart   ds 3                    ; and how many of the big ones are from each part of the pack
+rdown   ds 1                    ; how many are upside down
+rface   ds 1                    ; how many are people
+rsum    ds 1                    ; the cards' numbers, added
+rtwice  ds 1                    ; a number that came twice, from 0. $FF: none
+rseen   ds 2                    ; a bit for each number that came
+rall    ds 1                    ; took, added: which way to say it
+rcard   ds 1                    ; cards looked at, and 1 more when the words are chosen
+rsay    ds 1                    ; halves of lines drawn
+rbeat   ds 1                    ; how far the reader has got
+rwait   ds 1                    ; frames to the next beat
+rline   ds 6                    ; a line in its slice: hello, the first remark, the second, the card, what it says, and the fixed ones
+ROOM5_END

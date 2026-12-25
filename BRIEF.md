@@ -22,14 +22,15 @@ There will be a web version too. The cartridge comes first, because its limits d
 
 - All 78 cards, either way up, and a card back. Up and down on the table choose the whole pack or just the 22 famous cards. The minor cards show a scene, as Pamela Colman Smith's do, and each suit has a sky of its own.
 - A title screen: the Fool looks over a fan of cards, and the dog wags its tail.
-- Four spreads: one card, three, five, and yes or no. The player thinks of a question while the cards are shuffled, then picks a card for each place from six on the table.
-- Not past, present and future, which sounds like predicting. The three are the situation, the snag and a suggestion.
-- A reading for every card in four kinds of place, either way up: 624, two lines each. A yes comes with a help and a no with a snag.
+- Five spreads: one card, three, past, present and future, five, and yes or no. The player thinks of a question while the cards are shuffled, then picks a card for each place from six on the table.
+- Past, present and future was left out at first, because it sounds like predicting. Michael asked for it, and its third card suggests something to do.
+- A reading for every card in five kinds of place, either way up: 780, two lines each. The future is something to try, because no card says what will happen.
+- The reader, after three cards or five: what most of them are, one remark, and the card they add up to. A yes comes with a help and a no with a snag.
 - The whole reading on one page, to look back over.
 - SEND TO MY PHONE, at the end of a reading: a QR code to `arcanon-2600.retroverse.studio`, and a page there that shows the reading, takes the question, and saves, prints and archives it. The link is 16 digits: the spread, and three for each of five cards. It has room for all 78 cards.
 - The same page takes cards from a real pack.
 - A box, labels, a poster of the 22 cards and one of all 78, and the pack itself to print and cut out, eight to a sheet.
-- The cartridge is 128K, with 19 of its 64 slices empty. A Harmony Encore holds 512K. Whether the other flash cartridges run a 3E game of 128K is still to be tested, so the last 64K build, with the 22 cards, is kept in `downloads/`.
+- The cartridge is 128K, with 12 of its 64 slices empty. A Harmony Encore holds 512K. Whether the other flash cartridges run a 3E game of 128K is still to be tested, so the last 64K build, with the 22 cards, is kept in `downloads/`.
 
 ## Next, *proposed*
 
@@ -57,7 +58,7 @@ For the full web app, a big ARCANON beside the big NUMERON and ASTRON (Michael, 
 - **A painted deck** (Michael), made with an image model, beside the cartridge's own cards. The player picks which to use. It stays off the cartridge: 48 dots by 62 rows is too coarse for a painting. All 78 need one style and one palette, so a few cards come first as a trial.
 - **Three kinds of reading, as ASTRON has.** Put together from fixed pieces; ready-made paragraphs that work offline; and, only for a player who brings their own key, one written live by a language model, with a plain note that the question and cards leave the computer.
 - **Light, truth and shadow** for each card, as in NUMERON and ASTRON.
-- **More layouts**, up to the ten-card Celtic Cross, and a choice of old decks beside our own (Arcana Observatory, TarotCaster). Check the source of every scan first.
+- **More layouts**, up to the ten-card Celtic Cross, which Michael wants saved for here, and a choice of old decks beside our own (Arcana Observatory, TarotCaster). Check the source of every scan first.
 - **A page on each card**: its history, what is in the picture, and where the traditions disagree.
 - **A printed report**, as both have.
 

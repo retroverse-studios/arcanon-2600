@@ -145,12 +145,12 @@ TaInput lda btnNew
         asl
         bmi .left
         jmp TaPack
-.left   dec spread
+.left   ldx spread
+        lda SpPrev,x
         jmp .sp
-.more   inc spread
-.sp     lda spread
-        and #3
-        sta spread
+.more   ldx spread
+        lda SpNext,x
+.sp     sta spread
         lda #SFX_MOVE
         jsr Play0
         jmp TaFresh
@@ -275,6 +275,7 @@ TaSel   stx sel
         rts
 
 Bit6    .byte 1, 2, 4, 8, 16, 32
+        include "order.inc"
 
 ; TaDeal: draw the next of the six. A roll is a card and which way up it is: its
 ; low six bits for the 22, all eight for the 78. 44 and over, or 156, is no card, and a card that is there already

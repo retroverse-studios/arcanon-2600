@@ -6,7 +6,8 @@ Drives the ROM with the joystick in the kit's cycle-exact 6507. All 78 cards
 are turned over, both ways up, in all five places of the five-card spread, and
 every dot, ink and paper is compared with the drawing, and every word with the
 readings. The other spreads, the answers to yes or no, and the page with the
-whole reading are played through too. The shuffle is copied in C, in fair.c. The
+whole reading are played through too, and the reader's last words are compared
+with tools/reader.py.  The shuffle is copied in C, in fair.c. The
 cartridge's own is compared with it over 6,000 hands, and the copy is run 120
 million times, to see that every card is as likely in every place and beside
 every other. The title is compared with its drawing, dot for dot, as the eyes and the
@@ -22,7 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kit", "tools"))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from labtest import Lab, report     # noqa: E402
-import cards, data, pack, qr, title # noqa: E402, E401
+import cards, data, pack, qr, reader, title # noqa: E402, E401
 import readings as R                # noqa: E402
 from font import G, uncells         # noqa: E402
 
@@ -145,9 +146,28 @@ def one_reading(g, spread, rng, out, deck=None, again=True, all_=None):
         g.press(fire=True)
         if at + 1 < len(places):
             g.ready()
+    if spread in R.READER:
+        reader_page(g, took, say, slow=rng.random() < .3)
+        g.press(fire=True)
     list_page(g, spread, took, rng, say, again)
     out.append((not bad, f"{name} {[cards_name(c) for c in took]}" + (f": WRONG {bad[:4]}" if bad else "")))
     return took
+
+
+def reader_page(g, took, say, slow=False):
+    """What the reader makes of them all: said a piece at a time, or all at once when fire is pressed."""
+    g.until(lambda: g.z("room") == 5 and not g.z("clearing") and g.z("nextroom") == 0xFF)
+    rows, want, n = (1, 10, 16, 25, 31, 40, 46, 52, 58, 73), reader.page(took), g.n
+    if slow:
+        g.until(lambda: g.z("rsay") == 2)
+        say("hello comes first", [g.words(r) for r in rows] == want[:1] + [""] * 9)
+        g.until(lambda: g.z("rsay") == 20, 800)
+        say(f"in its own time: {g.n - n} frames", 500 < g.n - n < 650)
+    else:
+        g.press(fire=True)
+        g.until(lambda: g.z("rsay") == 20, 60)
+    got = [g.words(r) for r in rows]
+    say(f"the reader says {got}, not {want}", got == want)
 
 
 def cards_name(c):
@@ -233,21 +253,20 @@ def codes(seed):
             took[now[0]] = max(took.get(now[0], 0), m.clk - now[1])
             now.clear()
     g.m.step = timing
-    poke = lambda name, *v: [g.m.ram.__setitem__((g.sym[name] & 0x7F) + i, b) for i, b in enumerate(v)]
     for i in range(24):
         g.n = 100
-        spread = rng.randrange(4)
+        spread = rng.randrange(5)
         hand = [2 * c + rng.randrange(2) for c in rng.sample(range(22 if i % 6 == 5 else 78), 5)] if i else [155, 154, 0, 1, 100]
-        poke("spread", spread)
-        poke("took", *hand)
-        poke("nextroom", 3)
+        poke(g, "spread", spread)
+        poke(g, "took", *hand)
+        poke(g, "nextroom", 3)
         g.until(lambda: g.z("nextroom") == 0xFF)        # the last code has gone
         if i % 6 == 5:                                  # out before it is finished, and in again
             g.until(lambda: g.z("room") == 3 and not g.z("clearing"))
             g.frames(rng.randrange(30))
             g.press(fire=True)
             g.until(lambda: g.z("room") == 2 and not g.z("clearing"))
-            poke("nextroom", 3)
+            poke(g, "nextroom", 3)
             g.until(lambda: g.z("nextroom") == 0xFF)
         coded(g, spread, hand[:len(R.SPREADS[spread][1])], say)
         if i % 3 == 0:
@@ -262,6 +281,74 @@ def codes(seed):
     return out
 
 
+def poke(g, name, *v):
+    for i, b in enumerate(v):
+        g.m.ram[(g.sym[name] & 0x7F) + i] = b
+
+
+def any_hand(rng):
+    """Three or five cards: from the whole pack, or part of it, turned or not."""
+    first, last = rng.choice(((0, 22), (0, 78), (22, 78), (0, 78), (22, 36), (50, 64)))
+    turned = rng.choice((0, .5, .5, .5, 1))
+    return [2 * c + (rng.random() < turned) for c in rng.sample(range(first, last), rng.choice((3, 5)))]
+
+
+def telling():
+    """Hands that between them bring out everything the reader can say, and every card they can add up to.
+    That is all of the 22 but the Magician: three cards come to 2 at least, and no two digits here add up to 1."""
+    rng, left = random.Random(9), {(k, v) for k, n in enumerate((4, 40, 30, 22)) for v in range(n)} - {(3, 1)}
+    hands = [[0, 44, 72], [0, 2, 44]]                   # the Fool and two aces, and the Fool, the Magician and an ace: 2
+    for h in hands:
+        left -= set(enumerate(reader.sums_up(h)))
+    for _ in range(200_000):
+        if not left:
+            return hands
+        h = any_hand(rng)
+        new = left & set(enumerate(reader.sums_up(h)))
+        if new:
+            hands.append(h)
+            left -= new
+    raise AssertionError(f"the reader never says {sorted(left)}")
+
+
+def readers(part):
+    """The reader, for those hands and any others, put in the cartridge's hands."""
+    g, bad, rng = Game(ROM, SYM), [], random.Random(part)
+    say = lambda what, ok: ok or bad.append(what)
+    g.ready()
+    must = telling()[part::8]
+    for hand in must + [any_hand(rng) for _ in range(70 - len(must))]:
+        g.n = 100
+        poke(g, "spread", 2 if len(hand) == 5 else rng.choice((1, 4)))
+        poke(g, "took", *hand)
+        poke(g, "nextroom", 5)
+        g.until(lambda: g.z("nextroom") == 0xFF)
+        reader_page(g, hand, say)
+    g.press(**{("select", "reset")[part % 2]: True})
+    g.ready()
+    say("RESET and SELECT shuffle again", g.z("state") == 0 and not g.z("gone") and not g.z("place"))
+    out = [(not bad, f"the reader is tools/reader.py's, for 70 hands, {len(must)} of them picked to bring out every line {bad[:2]}")]
+    g.finish(out)
+    return out
+
+
+def pasts(part):
+    """Every card's line about the past, both ways up."""
+    g, bad, place = Game(ROM, SYM), [], "PAST"
+    say = lambda what, ok: ok or bad.append(what)
+    g.ready()
+    for c in range(part, 156, 4):
+        g.n = 100
+        for name, v in (("spread", 4), ("took", c), ("pick", c), ("at", 0), ("place", 1), ("review", 1), ("nextroom", 1)):
+            poke(g, name, v)
+        g.until(lambda: g.z("nextroom") == 0xFF)
+        g.until(lambda: g.z("room") == 1 and not g.z("clearing") and g.z("cstep") == 4)
+        card_page(g, place, c, say)
+    out = [(not bad, f"39 cards in the past {bad[:2]}")]
+    g.finish(out)
+    return out
+
+
 def standard():
     """tools/qr.py against another maker of QR codes, if this computer has it."""
     try:
@@ -271,7 +358,7 @@ def standard():
         return [(True, "the codes were not compared with the qrcode library's: it is not here")]
     ok, rng = True, random.Random(1)
     for _ in range(60):
-        text = qr.number_of(rng.randrange(4), [rng.randrange(156) for _ in range(rng.choice((1, 3, 5)))])
+        text = qr.number_of(rng.randrange(5), [rng.randrange(156) for _ in range(rng.choice((1, 3, 5)))])
         q = qrcode.QRCode(qr.VERSION, qrcode.constants.ERROR_CORRECT_M, border=0, mask_pattern=qr.MASK)
         for part, mode in ((qr.SITE, MODE_ALPHA_NUM), ("#", MODE_8BIT_BYTE), (text, MODE_NUMBER)):
             q.add_data(QRData(part.encode(), mode))
@@ -297,7 +384,7 @@ def others(part):
             ways = r * 2 + part - 1
             one_reading(g, 3, rng, out, deck=[2 * (3 * r + p) + (ways >> p & 1) for p in range(6)])
     else:
-        for n, spread in enumerate((0, 1, 3, 1, 0, 2, 2, 3)):
+        for n, spread in enumerate((0, 1, 4, 3, 4, 2)):
             one_reading(g, spread, rng, out, all_=n % 2)
         for room in (0, 1, 2):                          # RESET starts again from anywhere
             g.shuffle(9)
@@ -312,6 +399,15 @@ def others(part):
             g.press(reset=True)
             g.ready()
             out.append((g.z("state") == 0 and not g.z("gone") and not g.z("place"), f"RESET in room {room} starts again"))
+    g.finish(out)
+    return out
+
+
+def dealt(part):
+    """More as the cartridge deals them, for the spreads the reader sums up."""
+    g, out, rng = Game(ROM, SYM), [], random.Random(200 + part)
+    for n, spread in enumerate((4, 1, 2, 4)):
+        one_reading(g, spread, rng, out, all_=(n + part) % 2)
     g.finish(out)
     return out
 
@@ -423,10 +519,11 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(max(2, (os.cpu_count() or 4) - 2)) as pool:
         fairs = [pool.submit(even, (n, d, 0x5A17C3E9 + 97 * d + n)) for n in (22, 78) for d in (1, 2)] + [pool.submit(fair, s) for s in range(8)]
         plays = [pool.submit(fives, p) for p in range(26)] + [pool.submit(others, p) for p in range(3)]
-        plays += [pool.submit(opening, p) for p in range(3)]
+        plays += [pool.submit(opening, p) for p in range(3)] + [pool.submit(pasts, p) for p in range(4)] + [pool.submit(dealt, p) for p in range(2)]
+        tells = [pool.submit(readers, s) for s in range(8)]
         wild = [pool.submit(anyhow, s) for s in range(4)]
         made = [pool.submit(standard)] + [pool.submit(codes, s) for s in range(3)]
-        for t in plays + made + wild + fairs:
+        for t in plays + made + wild + tells + fairs:
             try:
                 results += t.result()
             except Exception as e:                      # one part that breaks does not lose the others

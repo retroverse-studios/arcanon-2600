@@ -131,13 +131,13 @@ BLURB = ("Hold the button and think of a question while the cards shuffle. Let g
          "Hermit, the Star, the Fool and a small dog. Each says one thing as the snag and another as the suggestion, and "
          "something else again upside down.")
 POINTS = ["All 78 cards, or just the 22 famous ones",
-          "Four spreads: one card, three, five, and yes or no",
-          "624 readings, short and mostly kind",
+          "Five spreads, with past, present, future",
+          "780 readings, and a reader who sums them up",
           "Send a reading to your phone with a QR code",
           "A shuffle as fair as a real pack's",
           "Predicts nothing. Guaranteed"]
 VIEWS = [("think.png", "Shuffle while you think"), ("star.png", "Every card fills the screen"),
-         ("yes.png", "The whole reading, on one page"), ("code.png", "Take it with you")]
+         ("m-reader.png", "The reader sums them up"), ("code.png", "Take it with you")]
 
 
 def box_back():

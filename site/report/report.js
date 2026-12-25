@@ -1,5 +1,5 @@
 // report.html: the digits after the # become the cartridge's reading, and readings are kept on a shelf in the browser.
-import { parse, tell, link, spreads, cards } from "./reading.js";
+import { parse, tell, link, spreads, order, cards } from "./reading.js";
 import * as shelf from "./shelf.js";
 
 const KEY = "arcanon-2600-readings", $ = (id) => document.getElementById(id);
@@ -39,6 +39,13 @@ function draw() {
     s.append(i, d);
     return s;
   }));
+  const w = t.reader, end = (s) => s + (/[.?!]$/.test(s) ? "" : ".");
+  $("reader").hidden = !w;
+  if (w) {
+    const i = el("img", "", { src: `img/card-${String(w.number).padStart(2, "0")}.png`, width: 336, height: 496, alt: "" }), d = el("div");
+    d.append(el("h2", "The reader looks at them all"), el("p", `${w.hello}. ${end(w.first)}`), el("p", end(w.second)), el("p", `${w.adds} ${w.card}. ${end(w.words)}`));
+    $("reader").replaceChildren(d, i);
+  }
   $("answer").textContent = t.answer;
   $("answer").hidden = !t.answer;
 }
@@ -96,7 +103,7 @@ $("keep").onsubmit = (e) => {
 $("print").onclick = () => print();
 
 // ---------------------------------------------------------------- cards from a real pack
-spreads.forEach((s, i) => $("spread").append(el("option", s.name, { value: i })));
+order.forEach((i) => $("spread").append(el("option", spreads[i].name, { value: i })));
 $("spread").value = 1;
 function rows() {
   const s = spreads[+$("spread").value], was = [...$("rows").children].map((r) => [r.querySelector("select").value, r.querySelector("input").checked]);

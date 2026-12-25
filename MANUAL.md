@@ -22,7 +22,7 @@ Plug a joystick into the left port and turn the console on. Press fire to sit do
 
 The table starts with the 22. The bottom line takes turns to say how to shuffle and which cards you have.
 
-## The four spreads
+## The five spreads
 
 A spread is a set of places on the table. Each place asks something different.
 
@@ -30,10 +30,17 @@ A spread is a set of places on the table. Each place asks something different.
 | --- | --- |
 | One card | Today |
 | Three cards | The situation, the snag, a suggestion |
+| Past, present, future | What was, how things are, and something to try next |
 | Five cards | The heart of it, what is behind it, what helps, the snag, a suggestion |
 | Yes or no | The first card, the second and the third |
 
 One card is a good way to start a day, or to pass the joystick round a room. Five cards suit a question with a story behind it.
+
+Past, present, future is the spread most people have heard of. The third card does not tell your future here. It gives you something to do about it.
+
+<div class="pair">
+<img src="site/img/m-spread.png" alt="The table, with PAST, PRESENT, FUTURE chosen">
+</div>
 
 ## Ask your question
 
@@ -61,16 +68,33 @@ The card turns over by itself. Under it are its place and its name. Press fire t
 
 About half the cards come up upside down, and then they say something else.
 
-**The place matters too.** Each card has eight things to say: four the right way up, and four upside down. The place chooses between them. This is the Star:
+**The place matters too.** Each card has ten things to say: five the right way up, and five upside down. The place chooses between them. This is the Star:
 
 | In a place that asks for | The right way up | Upside down |
 | --- | --- | --- |
 | How things are | It is quiet after the storm, and clear | Clouds tonight. The star is still on |
 | A snag | Wishing is lovely. It is not a plan | You stopped looking up a while ago |
 | A help | There is hope here, and it is free | It takes only one good evening |
+| The past | There was a calm night, and you slept | You lost sight of it. It did not go out |
 | Something to try | Pour some out. There is more | Do one small thing you used to love |
 
-That makes 624 readings for the 78 cards.
+That makes 780 readings for the 78 cards.
+
+## The reader sums up
+
+<div class="pair">
+<img src="site/img/m-reader.png" alt="The reader's page: LET ME SEE... CUPS AND MORE CUPS. WHO IS IT ABOUT? NOT MUCH IS TURNED. START WITH WHAT IS. IT ALL ADDS UP TO THE EMPRESS">
+</div>
+
+People who read cards for others do not stop at the last one. They sit back and look at the whole table. So does the cartridge, after three cards or five.
+
+It speaks a piece at a time. Fire brings the rest at once, and fire again goes on.
+
+1. **What most of them are.** If more than half are cups, it says so, and the same for the other suits and for the major cards. If they are all major cards, it looks at which part of the pack they come from: the early ones, up to the Chariot, the middle ones, or the late ones, from the Devil on.
+2. **One thing more.** All of them the right way up, or none. Two or more people. The same number twice. If there is nothing like that, how many are upside down.
+3. **The card it all adds up to.** Readers have an old trick for this, and you can check it on paper. Add up the numbers on the cards: a major card has its own, an ace is 1, a page is 11, a knight 12, a queen 13 and a king 14. If the answer is over 22, add its digits together. The answer is the number of a major card, and 22 is the Fool. [NUMERON](https://numeron-2600.retroverse.studio/) works in much the same way.
+
+It has four ways to say most of these, so the same kind of table does not always get the same words. It still knows nothing about you. It has only looked at the cards.
 
 ## The whole reading
 
@@ -79,7 +103,7 @@ That makes 624 readings for the 78 cards.
 <img src="site/img/yes.png" alt="A yes or no reading: TWO OF THREE SAY NO. IT LEANS TO NO">
 </div>
 
-After the last card, the whole reading is on one page. Try reading it from top to bottom as one story.
+Last, the whole reading is on one page. Try reading it from top to bottom as one story.
 
 | Control | On the whole reading |
 | --- | --- |
@@ -100,7 +124,7 @@ It is exactly as wise as tossing three coins. If you find yourself hoping for on
 <img src="site/img/code.png" alt="A QR code in dark blue blocks, filling the television screen">
 </div>
 
-Choose SEND TO MY PHONE. The console works out a QR code and draws it. Point a phone's camera at the screen and open the link. The reading is there as a page, with its cards and everything they said.
+Choose SEND TO MY PHONE. The console works out a QR code and draws it. Point a phone's camera at the screen and open the link. The reading is there as a page, with its cards, everything they said, and what the reader made of them.
 
 On the page you can write down what you asked, then save the reading or print it. Saved readings are listed there, to open again or delete. Save an archive makes one file of them all, to keep or to load into another browser.
 
@@ -217,7 +241,7 @@ Start with the 22. They are easier to get to know.
 
 We checked. A copy of the shuffle dealt 120 million hands, and every card came up as often as it should in every place and beside every other card. All 78 cards, five at a time, can come up in 81,066,585,600 different ways, counting which way up they are and the order they come in.
 
-**Eight sayings a card.** The words take more room than you might think. The cartridge holds 128K, and the console can see only 4K of it at once.
+**Ten sayings a card.** The words take more room than you might think. The cartridge holds 128K, and the console can see only 4K of it at once.
 
 ## A short history of the cards
 
@@ -259,9 +283,9 @@ You can test it. Ask a question, turn over three cards, and make them fit. Then 
 
 ## About this cartridge
 
-ARCANON is made by RetroVerse Studios with the help of generative AI models, under the direction of Michael Borck. The models wrote the program, its tests, the readings and this manual, drew the cards, and painted the picture on the box. Michael had the idea, asked for the question, the spreads, the code for a phone and the choice of 22 cards or 78, agreed to the look of the cards, and decides what comes next. [How AI was used](AI-USE.md) has the full account.
+ARCANON is made by RetroVerse Studios with the help of generative AI models, under the direction of Michael Borck. The models wrote the program, its tests, the readings and this manual, drew the cards, and painted the picture on the box. Michael had the idea, asked for the question, the spreads, a reading that feels like a visit to a reader, the code for a phone and the choice of 22 cards or 78, agreed to the look of the cards, and decides what comes next. [How AI was used](AI-USE.md) has the full account.
 
-Michael checks the work by playing it, and does not review the code line by line. Automated checks do that job: they turn over every card in every place, and compare every dot and every word.
+Michael checks the work by playing it, and does not review the code line by line. Automated checks do that job: they turn over every card in every place, and compare every dot and every word. They check the reader's sums too.
 
 Tarot belongs to the many people who have drawn it, played it and written about it, above all Pamela Colman Smith. The methods behind the picture were worked out by the programmers of the Atari 2600 scene over many years.
 

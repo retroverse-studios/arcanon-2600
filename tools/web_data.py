@@ -8,10 +8,11 @@ capitals; the page has small letters too.
 """
 import json, random, re, sys
 
-import qr
+import qr, reader
 import readings as R
 
-SPREADS = ["One card for today", "Three cards", "Five cards", "Yes or no"]
+SPREADS = ["One card for today", "Three cards", "Five cards", "Yes or no", "Past, present, future"]
+assert len(SPREADS) == len(R.SPREADS)
 CARDS = R.readings()
 
 
@@ -30,9 +31,12 @@ def data():
     return {
         "spreads": [{"name": n, "places": [R.PLACE.index(p) for p in places]} for n, (_, places) in zip(SPREADS, R.SPREADS)],
         # a place's name, with its card the right way up and upside down, and which of a card's readings it takes
-        "places": [[[small(t.replace(R.U, "")).replace("Suggest", "Suggestion").replace("Suggestionion", "Suggestion"), k] for t, k in zip(R.PLACES[p][1:], R.KIND[p])] for p in R.PLACE],
+        "places": [[[small(R.PLACES[p][1] if R.U in t else t), k] for t, k in zip(R.PLACES[p][1:], R.KIND[p])] for p in R.PLACE],
         "cards": [titled(n) for n in CARDS],
         "words": [[[small(" ".join(pair)) for pair in way] for way in ways] for ways in CARDS.values()],
+        "order": R.ORDER,
+        "reader": {"for": R.READER, "hello": [small(t).rstrip(".") for t in reader.HELLO], "adds": small(reader.ADDS),
+                   "first": [small(" ".join(p)) for p in reader.FIRST], "second": [small(" ".join(p)) for p in reader.SECOND]},
         "verdicts": [". ".join(small(t) for t in v if t) + "." for v in R.VERDICT],
     }
 
@@ -41,12 +45,13 @@ def cases(n):
     rng, out = random.Random(5), []
     names = list(CARDS)
     for i in range(n):
-        s = i % 4
+        s = i % len(R.SPREADS)
         places = R.SPREADS[s][1]
-        took = [2 * c + rng.randrange(2) for c in rng.sample(range(len(names)), len(places))]
+        took = [2 * c + rng.randrange(2) for c in rng.sample(range(*((0, 22), (0, 78), (22, 78), (0, 78))[i // 5 % 4]), len(places))]
         out.append({"link": qr.number_of(s, took), "names": [titled(names[c >> 1]) for c in took], "down": [c & 1 for c in took],
                     "words": [" ".join(R.reading(names[c >> 1], c & 1, p)) for p, c in zip(places, took)],
-                    "answer": " ".join(t for t in R.VERDICT[sum(not c & 1 for c in took)] if t) if s == 3 else ""})
+                    "answer": " ".join(t for t in R.VERDICT[sum(not c & 1 for c in took)] if t) if s == 3 else "",
+                    "reader": " ".join(reader.page(took)[:-1]) if s in R.READER else ""})
     return out
 
 

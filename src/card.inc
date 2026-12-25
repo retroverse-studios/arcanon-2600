@@ -104,9 +104,11 @@ CdInput lda btnNew
         ldx spread
         lda place
         cmp SpreadN,x
-        bcc .table              ; every place has a card: the list
+        bcc .table              ; every place has a card:
+        lda .last,x             ; the reader, or the list
+        bne .to
 .list   lda #2
-        sta nextroom
+.to     sta nextroom
 .out    rts
 .fresh  lda #0
         sta place
@@ -114,6 +116,7 @@ CdInput lda btnNew
 .table  lda #0
         sta nextroom
         rts
+.last   .byte 2, 5, 5, 2, 5
 .back   inc cwait
         lda cwait
         cmp #C_SHOW
@@ -207,8 +210,8 @@ CSayCol .byte 12, 0, 12, 0
         ENDM
 CNameLo LINES 78, Names, 24, <
 CNameHi LINES 78, Names, 24, >
-CPlaceLo LINES 20, PlaceNames, 24, <
-CPlaceHi LINES 20, PlaceNames, 24, >
+CPlaceLo LINES 26, PlaceNames, 24, <
+CPlaceHi LINES 26, PlaceNames, 24, >
 CReadLo LINES 39, $F000, 48, <
 CReadHi LINES 39, $F000, 48, >
         include "kinds.inc"

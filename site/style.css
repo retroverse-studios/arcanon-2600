@@ -117,6 +117,13 @@ footer { margin-top:4rem; border-top:1px solid var(--line); padding:1.6rem 0 2.6
   .player, .three, .two, .print, .phone { grid-template-columns:minmax(0,1fr); }
 }
 
+#reader { display:grid; grid-template-columns:minmax(0,1fr) 9rem; gap:1.6rem; align-items:center; margin:2rem 0; padding:1.4rem 1.6rem; background:var(--card); border:1px solid var(--line); break-inside:avoid; }
+#reader[hidden] { display:none; }
+#reader h2 { margin:0 0 .6rem; }
+#reader p { margin:0 0 .6rem; }
+#reader img { width:100%; height:auto; }
+@media (max-width:560px) { #reader { grid-template-columns:minmax(0,1fr) 5.5rem; gap:1rem; padding:1.1rem; } }
+
 /* pages made from the repo's documents (pages.mjs in landing-kit) */
 .doc-head { border-bottom:1px solid var(--line); background:var(--card); }
 .doc-head .wrap { padding-top:2.2rem; padding-bottom:1.8rem; }

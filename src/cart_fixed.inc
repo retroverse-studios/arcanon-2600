@@ -422,16 +422,15 @@ SFX_TURN  = * - SfxTab          ; the card, turning
 
 ; ---------------------------------------------------------------- the spreads
 ; PlaceId: A = a place in the spread, from 0. Comes back in A and X as one of
-; the ten places tools/readings.py names. Each spread has five in the list.
+; the places tools/readings.py names. SpreadGo is where a spread starts in the list.
         SUBROUTINE
 PlaceId clc
         ldx spread
-        adc Fives,x
+        adc SpreadGo,x
         tax
         lda SpreadAt,x
         tax
         rts
-Fives   .byte 0, 5, 10, 15
         include "spreads.inc"
 
 ; ---------------------------------------------------------------- the QR code

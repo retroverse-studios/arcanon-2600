@@ -213,8 +213,8 @@ LRow    .byte 1, 7, 13, 19, 25, 31, 37, 43, 49, 55
         .byte 43, 49, 65, 73
 LNameLo LINES 78, Names, 24, <
 LNameHi LINES 78, Names, 24, >
-LPlaceLo LINES 20, PlaceNames, 24, <
-LPlaceHi LINES 20, PlaceNames, 24, >
+LPlaceLo LINES 26, PlaceNames, 24, <
+LPlaceHi LINES 26, PlaceNames, 24, >
 LOwnLo  LINES 10, ListSay, 24, <
 LOwnHi  LINES 10, ListSay, 24, >
         include "list_words.inc"

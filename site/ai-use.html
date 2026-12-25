@@ -43,17 +43,17 @@
 <ul>
 <li><strong>The brief.</strong> Suggested the shuffle, the fan of cards, the upside-down cards and the name, and wrote <a href="brief.html"><code>BRIEF.md</code></a>.</li>
 <li><strong>The code.</strong> Wrote the program and the display that draws a card.</li>
-<li><strong>The spreads.</strong> Chose the places in each, and the way yes or no is answered.</li>
+<li><strong>The spreads.</strong> Chose the places in each, the way yes or no is answered, and how the reader sums up a table.</li>
 <li><strong>The code for a phone.</strong> Fitted ASTRON's routine that makes a QR code on the console to this cartridge, and wrote the web page that shows, saves and prints a reading.</li>
 <li><strong>The pictures.</strong> Drew the 78 cards, the title screen and the name, as shapes and dots in a Python program. An image model painted the Fool at the top of the web page and the one on the box: <a href="art.html"><code>art/README.md</code></a> has the words it was given.</li>
 <li><strong>The things to print.</strong> Laid out the box, the labels, the posters and the pack of cards, with two programs.</li>
-<li><strong>The words.</strong> Wrote the 624 readings, the web page, with its short history of tarot, and the documents here.</li>
+<li><strong>The words.</strong> Wrote the 780 readings, what the reader says at the end, the web page, with its short history of tarot, and the documents here.</li>
 <li><strong>The manual.</strong> Wrote it, and looked up its history in the sources it lists. Its pictures are the cartridge's own screens.</li>
 <li><strong>The trailer.</strong> Wrote the script and planned how the cartridge is played in it, painted the Tower and Death with an image model, and made the music and the voice. The play is recorded from the cartridge. It was made with <a href="https://github.com/retroverse-studios/trailerwright">Trailerwright</a>.</li>
 <li><strong>The tests.</strong> Wrote them, and ran them.</li>
 </ul>
 <h2 id="what-i-did">What I did</h2>
-<p>I asked for a tarot cartridge to go with NUMERON and ASTRON, and for a better name than "tarot". I agreed to ARCANON, asked for the disclaimer, and asked for earlier programs to be credited. I approved the look of the first three cards. I asked for the player to think of a question and draw three to five cards to answer it, and for different layouts. I asked for a title screen, and for a choice of the 22 famous cards or all 78. I asked for a QR code at the end of a reading, as NUMERON and ASTRON have. I asked for a box, a label, a poster of the cards, and a pack to print and cut out. I asked for the web page to tell some of the history and to explain the major and minor arcana.</p>
+<p>I asked for a tarot cartridge to go with NUMERON and ASTRON, and for a better name than "tarot". I agreed to ARCANON, asked for the disclaimer, and asked for earlier programs to be credited. I approved the look of the first three cards. I asked for the player to think of a question and draw three to five cards to answer it, and for different layouts. I asked for a spread of past, present and future, and for the whole thing to feel like a visit to a reader. I asked for a title screen, and for a choice of the 22 famous cards or all 78. I asked for a QR code at the end of a reading, as NUMERON and ASTRON have. I asked for a box, a label, a poster of the cards, and a pack to print and cut out. I asked for the web page to tell some of the history and to explain the major and minor arcana.</p>
 <p>I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.</p>
 <h2 id="the-song">The song</h2>
 <p><em>Leap, but Look First</em>, the song on the game's page, is not in the cartridge. Generative AI models wrote its words, from the cartridge's own readings and README, and made its music and singing. Michael Borck picked it by ear from three takes. <a href="https://third-voice.retroverse.studio/making-of.html">How the song was made</a> is told in the Third Voice project, which keeps a song for each game.</p>
@@ -66,9 +66,9 @@
 <h2 id="how-the-work-is-checked">How the work is checked</h2>
 <ul>
 <li>I check the work by playing it. I do not review the code line by line; the automated checks below do that job.</li>
-<li><code>make test</code> runs the cartridge in a model of the console's processor and plays it with the joystick. It turns over all 78 cards, both ways up, in every place of the five-card spread, and compares every dot, colour and word with the drawings and the readings. It plays the other spreads through too. A copy of the shuffle in C deals 120 million hands, to check that every card is as likely in every place and beside every other, and 6,000 of the cartridge's own hands are compared with it. It compares the title screen with its drawing as it moves. It makes the QR code for readings of any cards and compares every square with a Python version, which is compared with a well-known QR library. It presses buttons at random, and checks that every frame is 262 lines.</li>
+<li><code>make test</code> runs the cartridge in a model of the console's processor and plays it with the joystick. It turns over all 78 cards, both ways up, in every place of the five-card spread, and compares every dot, colour and word with the drawings and the readings. It plays the other spreads through too, and compares the reader's last words with a Python version for 560 sets of cards. A copy of the shuffle in C deals 120 million hands, to check that every card is as likely in every place and beside every other, and 6,000 of the cartridge's own hands are compared with it. It compares the title screen with its drawing as it moves. It makes the QR code for readings of any cards and compares every square with a Python version, which is compared with a well-known QR library. It presses buttons at random, and checks that every frame is 262 lines.</li>
 <li>It also compares the web page's words with the cartridge's on 2,000 readings, and tries the shelf that saves them.</li>
-<li>The Mac's own QR reader read the code from an emulator's screen for all four spreads.</li>
+<li>The Mac's own QR reader read the code from an emulator's screen for four of the five spreads.</li>
 </ul>
 <p>Mistakes may remain. If you find one, please <a href="https://github.com/retroverse-studios/arcanon-2600/issues">open an issue</a> or send a pull request.</p>
 <h2 id="the-project-history">The project history</h2>

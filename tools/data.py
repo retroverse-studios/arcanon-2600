@@ -4,10 +4,10 @@
 """
 import os, sys
 
-import cards, pack, qr, readings as R, title
+import cards, pack, qr, reader, readings as R, title
 from font import cells
 
-# The table's own lines. Four spreads come first, then these, then a line for each of the ten places.
+# The table's own lines. The spreads come first, then these, then a line for each place.
 TABLE = {"SAY_HOLD": "HOLD FIRE TO SHUFFLE", "SAY_THINK": "THINK OF YOUR QUESTION", "SAY_ASK": "ASK A YES OR NO QUESTION",
          "SAY_LET": "LET GO WHEN READY", "SAY_TURN": "FIRE: TURN IT OVER",
          "SAY_PACK": "22 CARDS. UP: ALL 78", "SAY_ALL": "78 CARDS. DOWN: JUST 22"}
@@ -94,22 +94,34 @@ def main(out):
             if n % 4 == 0:
                 f.write(f"        org (SL_DECK+{n // 4}) * $800\n        rorg $F000\n")
             f.write(f"; {c.name}\n" + bytes_(card_block(c)))
-    with open(os.path.join(out, "readings.inc"), "w") as f:         # by kind, then card, then way up
+    def sayings(f, slice_, kinds):                              # by kind, then card, then way up: 39 to a slice, so a kind is four slices
         f.write(head)
-        for n in range(4 * 156):                                    # 39 to a slice, so a kind is four slices
-            kind, card, flip = n // 156, n % 156 // 2, n % 2
+        for n in range(len(kinds) * 156):
             if n % 39 == 0:
-                f.write(f"        org (SL_READ+{n // 39}) * $800\n        rorg $F000\n")
-            f.write("".join(say(t) for t in said[deck[card].name][flip][kind]))
+                f.write(f"        org ({slice_}+{n // 39}) * $800\n        rorg $F000\n")
+            f.write("".join(say(t) for t in said[deck[n % 156 // 2].name][n % 2][kinds[n // 156]]))
+    with open(os.path.join(out, "readings.inc"), "w") as f:
+        sayings(f, "SL_READ", (R.IS, R.SNAG, R.HELP, R.TRY))
         f.write("        org SL_NAMES * $800\n        rorg $F000\nNames\n" + "".join(say(c.name) for c in deck))
+    with open(os.path.join(out, "past.inc"), "w") as f:
+        sayings(f, "SL_PAST", (R.WAS,))
     with open(os.path.join(out, "places.inc"), "w") as f:
         f.write(head + "PlaceNames\n" + "".join(say(t) for p in R.PLACE for t in R.PLACES[p][1:]))
     with open(os.path.join(out, "spreads.inc"), "w") as f:
         f.write(head)
-        f.write("SpreadAt\n" + "".join(bytes_([R.PLACE.index(p) for p in (places + places[:1] * 5)[:5]]) for _, places in R.SPREADS))
-        f.write("SpreadN\n" + bytes_([len(places) for _, places in R.SPREADS]))
+        n = [len(places) for _, places in R.SPREADS]
+        f.write("SpreadGo\n" + bytes_([sum(n[:i]) for i in range(len(n))]))
+        f.write("SpreadAt\n" + "".join(bytes_([R.PLACE.index(p) for p in places]) for _, places in R.SPREADS))
+        f.write("SpreadN\n" + bytes_(n))
+    turn = lambda way: bytes_([R.ORDER[(R.ORDER.index(s) + way) % len(R.ORDER)] for s in range(len(R.ORDER))])
+    with open(os.path.join(out, "order.inc"), "w") as f:
+        f.write(head + "SpNext\n" + turn(1) + "SpPrev\n" + turn(-1))
+    with open(os.path.join(out, "reader_words.inc"), "w") as f:     # two slices of lines
+        flat = lambda ps: "".join(say(t) for p in ps for t in p)
+        f.write(head + "        org SL_TELL * $800\n        rorg $F000\n" + flat(reader.FIRST))
+        f.write("        org (SL_TELL+1) * $800\n        rorg $F000\n" + flat(reader.SECOND) + "".join(say(t) for t in reader.HELLO + [reader.ADDS, reader.AGAIN]))
     with open(os.path.join(out, "kinds.inc"), "w") as f:
-        f.write(head + "KindOf\n" + bytes_([4 * R.KIND[p][flip] for p in R.PLACE for flip in (0, 1)]))
+        f.write(head + "KindOf\n" + "".join(f"        .byte {'SL_PAST-SL_READ' if R.KIND[p][flip] == R.WAS else 4 * R.KIND[p][flip]}\n" for p in R.PLACE for flip in (0, 1)))
     with open(os.path.join(out, "list_words.inc"), "w") as f:
         f.write(head + "ListSay\n" + "".join(say(t) for v in R.VERDICT for t in v) + "".join(say(t) for t in LIST))
     qr.tables(out)
@@ -141,8 +153,8 @@ def main(out):
         f.write("TiWords\n" + "".join(say(t) for t in title.SAY + [title.FIRE]))
     lines = [s for s, _ in R.SPREADS] + list(TABLE.values()) + [R.PLACES[p][0] for p in R.PLACE]
     with open(os.path.join(out, "table_words.inc"), "w") as f:
-        f.write(head + "".join(f"{name} = {4 + n}\n" for n, name in enumerate(TABLE)))
-        f.write(f"SAY_PICK = {4 + len(TABLE)}\nSAYS = {len(lines)}\nTabSay\n" + "".join(say(t) for t in lines))
+        f.write(head + "".join(f"{name} = {len(R.SPREADS) + n}\n" for n, name in enumerate(TABLE)))
+        f.write(f"SAY_PICK = {len(R.SPREADS) + len(TABLE)}\nSAYS = {len(lines)}\nTabSay\n" + "".join(say(t) for t in lines))
 
 
 if __name__ == "__main__":

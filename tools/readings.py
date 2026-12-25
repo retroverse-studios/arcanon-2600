@@ -10,6 +10,7 @@ from functools import lru_cache
 
 from font import cells
 from minor_words import MINOR, RANKS, SUITS
+from past_words import PAST
 
 # Each spread: its line on the table, and its places in the order they are picked.
 SPREADS = [
@@ -17,6 +18,7 @@ SPREADS = [
     ("< THREE CARDS >", ["SITUATION", "THE SNAG", "SUGGESTION"]),
     ("< FIVE CARDS >", ["THE HEART", "BEHIND IT", "A HELP", "THE SNAG", "SUGGESTION"]),
     ("< YES OR NO >", ["FIRST", "SECOND", "THIRD"]),
+    ("<PAST, PRESENT, FUTURE>", ["PAST", "PRESENT", "FUTURE"]),
 ]
 
 # Each place: what the table asks for, and its name over a card, right way up and upside down.
@@ -32,13 +34,19 @@ PLACES = {
     "FIRST": ("PICK THE FIRST CARD", "THE FIRST SAYS YES", "THE FIRST SAYS NO"),
     "SECOND": ("PICK THE SECOND CARD", "THE SECOND SAYS YES", "THE SECOND SAYS NO"),
     "THIRD": ("PICK THE THIRD CARD", "THE THIRD SAYS YES", "THE THIRD SAYS NO"),
+    "PAST": ("PICK: THE PAST", "THE PAST", "THE PAST" + U),
+    "PRESENT": ("PICK: THE PRESENT", "THE PRESENT", "PRESENT" + U),
+    "FUTURE": ("PICK: THE FUTURE", "THE FUTURE", "FUTURE" + U),
 }
 PLACE = list(PLACES)
+ORDER = [0, 1, 4, 2, 3]                 # the order the table offers the spreads in. A new one goes last above: old links hold their numbers
+READER = (1, 2, 4)                      # the ones the reader sums up at the end: tools/reader.py
 
-# Which of a card's four readings a place wants, right way up and upside down.
-IS, SNAG, HELP, TRY = range(4)
+# Which of a card's five readings a place wants, right way up and upside down.
+IS, SNAG, HELP, TRY, WAS = range(5)
 KIND = {"TODAY": (TRY, TRY), "SITUATION": (IS, IS), "THE SNAG": (SNAG, SNAG), "SUGGESTION": (TRY, TRY),
         "THE HEART": (IS, IS), "BEHIND IT": (IS, IS), "A HELP": (HELP, HELP),
+        "PAST": (WAS, WAS), "PRESENT": (IS, IS), "FUTURE": (TRY, TRY),       # the future is something to try: no card says what will happen
         "FIRST": (HELP, SNAG), "SECOND": (HELP, SNAG), "THIRD": (HELP, SNAG)}      # a yes comes with a help, a no with a snag
 
 # How a yes or no comes out, by how many of the three say yes.
@@ -288,7 +296,7 @@ def split(text):
 
 @lru_cache(None)
 def readings():
-    """{card: ((four pairs of lines), (four more, upside down))}: the 22, then the 56."""
+    """{card: ((five pairs of lines), (five more, upside down))}: the 22, then the 56."""
     out, name = {}, None
     for ln in (READ.strip("\n") + MINOR.rstrip("\n")).split("\n"):
         if ln == "-":
@@ -301,6 +309,11 @@ def readings():
             out[name][-1].append((a.strip(), b.strip()))
     for name, ways in out.items():
         assert [len(w) for w in ways] == [4, 4], name
+    past = PAST.strip().split("\n")
+    assert len(past) == len(out)
+    for ways, ln in zip(out.values(), past):
+        for way, t in zip(ways, ln.split(" | ")):
+            way.append(split(t.strip()))
     assert list(out)[22:] == [f"{r} OF {s}" for s in SUITS for r in RANKS]
     return out
 

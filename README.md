@@ -8,7 +8,7 @@ A tarot toy for the Atari 2600. Think of a question, shuffle, and turn over a ca
 
 The shuffle is fair. The meaning belongs to the tradition, and there is no scientific evidence that tarot works. It is for fun, and nothing here predicts anything.
 
-**Status, 2026-12-25:** all 78 cards, or just the 22 famous ones, either way up, with four spreads and a QR code that sends a reading to a phone. There is a title screen, a box, labels, two posters and [a pack to print and cut out](https://arcanon-2600.retroverse.studio/#print). [`MANUAL.md`](MANUAL.md) is the manual, [to read or print](https://arcanon-2600.retroverse.studio/manual.html) on the site too.
+**Status, 2026-12-25:** all 78 cards, or just the 22 famous ones, either way up, with five spreads, a reader who sums up the cards, and a QR code that sends a reading to a phone. There is a title screen, a box, labels, two posters and [a pack to print and cut out](https://arcanon-2600.retroverse.studio/#print). [`MANUAL.md`](MANUAL.md) is the manual, [to read or print](https://arcanon-2600.retroverse.studio/manual.html) on the site too.
 
 ## To play
 
@@ -20,7 +20,7 @@ The shuffle is fair. The meaning belongs to the tradition, and there is no scien
 - **Left and right** (or SELECT) choose a spread. **Up** plays with all 78 cards, and **down** with just the 22.
 - **Hold fire** (Space in Stella) and think of your question. Let go when you are ready.
 - **Left and right** choose a card for the place it asks for, and **fire** turns it over. Fire again reads it.
-- At the end the whole reading is on one page. **Up and down** and **fire** look at a card again, send the reading to a phone, or shuffle again.
+- After three cards or five, the reader sums up. Then the whole reading is on one page. **Up and down** and **fire** look at a card again, send the reading to a phone, or shuffle again.
 - **SEND TO MY PHONE** draws a QR code. Point a phone's camera at the screen and the reading opens as [a page](https://arcanon-2600.retroverse.studio/report.html), where you can write down the question, save it and print it. Fire goes back.
 - **RESET** (F2 in Stella) starts again.
 
@@ -30,10 +30,13 @@ The shuffle is fair. The meaning belongs to the tradition, and there is no scien
 | --- | --- |
 | One card | Today |
 | Three cards | The situation, the snag, a suggestion |
+| Past, present, future | What was, how things are, and something to try next |
 | Five cards | The heart of it, what is behind it, what helps, the snag, a suggestion |
 | Yes or no | Three cards. The right way up says yes and upside down says no, and most of the three wins. It is as fair as tossing three coins |
 
-A card says something different in different places. Each has a line for how things are, for a snag, for a help and for something to try, and another four for upside down: 624 readings in all, in [`tools/readings.py`](tools/readings.py) and [`tools/minor_words.py`](tools/minor_words.py).
+A card says something different in different places. Each has a line for how things are, for a snag, for a help, for something to try and for the past, and another five for upside down: 780 readings in all, in [`tools/readings.py`](tools/readings.py), [`tools/minor_words.py`](tools/minor_words.py) and [`tools/past_words.py`](tools/past_words.py).
+
+After three cards or five, the reader looks at them all together: what most of them are, one thing more, and the card they add up to. The rules and the words are in [`tools/reader.py`](tools/reader.py).
 
 ## To build
 

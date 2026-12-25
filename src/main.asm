@@ -5,8 +5,9 @@
 ; banks of RAM. The table, where cards are shuffled and picked, is the kit's
 ; room 0. A card, large, is room 1, with a kernel of its own in the fixed
 ; slice. The whole reading, on one page, is room 2, and the QR code that takes it
-; to a phone is room 3. The title screen is room 4. tools/data.py makes the
-; pictures and the words.
+; to a phone is room 3. The title screen is room 4. Before the whole reading
+; of three or five cards comes the reader, room 5, who sums them up. tools/data.py
+; makes the pictures and the words.
 
         processor 6502
 
@@ -21,6 +22,9 @@ SL_LIST         = 40            ; room 2: the whole reading, and the names of th
 SL_QR           = 41            ; room 3: the QR code,
 SL_QRPATH       = 42            ; and where its squares are
 SL_TITLE        = 43            ; room 4: the title, with its picture
+SL_PAST         = 44            ; to 47: a fifth kind of reading, the past
+SL_READER       = 48            ; room 5: the reader,
+SL_TELL         = 49            ; and 50: what the reader says
 RAM_CARD        = 1             ; the RAM bank a card is shown from,
 RAM_QR          = 2             ; and the QR code's
 
@@ -79,6 +83,14 @@ ZPEND
         rorg $F000
         include "title.inc"
         ECHO "slice 43, the title:", [$F800 - *]d, "bytes free"
+
+        include "past.inc"
+        org SL_READER * $800
+        rorg $F000
+        include "reader.inc"
+        ECHO "slice 48, the reader:", [$F800 - *]d, "bytes free"
+        include "reader_words.inc"
+        ECHO "slice 50, the reader's words:", [$F800 - *]d, "bytes free"
 
         SUBROUTINE              ; the kit's local labels start afresh
         include "kit_fixed.inc"

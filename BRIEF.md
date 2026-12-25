@@ -31,3 +31,22 @@ The table, with six cards face down: hold fire to shuffle, choose, turn over. Th
 5. A title screen, a QR code and a report page, a manual, a box and labels.
 
 It will probably need 64K. That is a guess.
+
+## Ideas from the newer programs, *proposed*
+
+The README lists the programs. These are ideas only; the code and words will be ours.
+
+On the cartridge:
+
+- **The place changes the meaning.** The same card reads differently as the situation, the snag or the suggestion (Arcanite). On the cartridge, a few words for the place could lead into the card's own line. The web app has room for a line for each.
+- **Upside-down cards on or off** (Arcana Observatory, tarotAI). A line on the options screen.
+- **Look through the pack**, one card at a time, without a reading (Arcana Observatory, TarotCaster).
+
+On the report page and in the web app:
+
+- **The link holds the whole reading** (thetarot.online). NUMERON's and ASTRON's QR codes already work this way, so ARCANON's would carry the three cards and which way up they are.
+- **A note with each saved reading** (Psykeon, TarotCaster). The older report pages save readings and archive them to a file, but have no notes.
+- **Enter the cards from a real pack** (TarotCaster, Psykeon), and get ARCANON's words for them.
+- **Pick from a fan of all 78** (thetarot.online, Arcana Observatory).
+
+Left out: readings written by a language model as you play, which five of the six have. They need a paid service, send your question to someone else, and come out different each time. ARCANON's words are fixed, so the same cards always read the same.

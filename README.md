@@ -29,6 +29,15 @@ ARCANON has none of these programs' code, words or pictures. They came first.
 - **tarot**, by Tursi, once a bulletin board game, for the [TI-99/4A, ColecoVision and MS-DOS](https://harmlesslion.com/software/tarot).
 - **The cards themselves.** The scenes follow the old ones, above all Pamela Colman Smith's, drawn for A. E. Waite's deck of 1909. The drawings here are new.
 
+Newer ones, all open source. `BRIEF.md` says which of their ideas ARCANON may borrow.
+
+- [**Arcana Observatory**](https://github.com/lubacareer/tarot) (MIT), for Android and Windows: three illustrated decks with lessons that work offline, in English, Hebrew and Russian.
+- [**TarotCaster**](https://github.com/alamahant/TarotCaster) (GPL 3), for Linux, Windows and Mac: many layouts, a journal, and a way to enter the cards you dealt from a real pack.
+- [**thetarot.online**](https://thetarot.online/), Tom Larkworthy ([MIT](https://github.com/tomlarkworthy/lopebooks)): three cards, in a single web page whose share link holds the whole reading.
+- [**tarotAI**](https://github.com/Ivapol2005/tarotAI) (Apache 2.0), in Python: several layouts, with reversed cards on or off.
+- [**The Psykeon Tarot Journal**](https://github.com/PsykeonOfficial/psykeon-tarot-journal), Nikodemus of Psykeon (GPL 3): a web page that keeps a diary of readings on your own computer.
+- [**Arcanite**](https://github.com/katelouie/arcanite) (MIT), in Python: a card's meaning depends on its place in the layout.
+
 It is the third of a set, after [NUMERON](https://numeron-2600.retroverse.studio/) and [ASTRON](https://astron-2600.retroverse.studio/). More at [2600.retroverse.studio](https://2600.retroverse.studio/).
 
 ## Who made this, and how

@@ -12,3 +12,5 @@
 - Death's rose is not drawn. It is cut out of the black robe, and the sunset behind shows through.
 - The program ran the first time it was built without errors.
 - The shuffle was not fair. The dice were a 16-bit register, and the test, which shuffles 12,000 times, found some orders coming up more than others. A 32-bit one passed, and three million shuffles in a faster model agreed.
+
+**Newer programs, 2026-12-25.** Michael sent a list of five open-source tarot programs, to be credited and looked over for ideas. All five exist, and a search for them turned up a sixth, Arcanite. Their licences would allow some reuse, but ARCANON needs lines short enough for a television and pictures 48 dots wide, so it takes ideas and no code. The ones worth having are in the brief: a card's place changes its meaning, upside-down cards can be turned off, the pack can be looked through, and the web app can take cards dealt from a real pack.

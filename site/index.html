@@ -20,6 +20,8 @@
 <link rel="stylesheet" href="style.css">
 <script>if (/^#\d{16}$/.test(location.hash)) location.replace("report.html" + location.hash);
 if (location.hash === "#pack") location.replace("report.html#make");</script>
+<link rel="stylesheet" href="trailer/player.css">
+<script src="trailer/player.js" defer></script>
 </head>
 <body>
 
@@ -37,7 +39,7 @@ if (location.hash === "#pack") location.replace("report.html#make");</script>
 </div></header>
 
 <main>
-<div class="hero">
+<div class="hero" data-trailer-stage>
   <img class="sky" src="assets/fool.jpg" width="1328" height="748" alt="Painting: the Fool of the tarot, a young traveller in a red cloak, steps along the edge of a high cliff at sunrise, with a small white dog behind">
   <div class="wrap"><div class="words">
   <p class="over">A tarot toy for the Atari 2600</p>
@@ -46,6 +48,7 @@ if (location.hash === "#pack") location.replace("report.html#make");</script>
   <div class="buttons">
     <a class="btn go" href="#play">Play in your browser</a>
     <a class="btn" href="arcanon.bin" download>Download the ROM</a>
+<!-- trailer --><a class="btn" data-poster="trailer/arcanon.jpg" data-trailer data-captions="trailer/arcanon.vtt" href="trailer/arcanon.mp4" aria-label="Watch the ARCANON trailer, 52 seconds">Watch the trailer <span class="rv-time">0:52</span></a><!-- /trailer -->
     <!-- third-voice:cta --><a class="btn" href="#song">Listen to the song</a><!-- /third-voice:cta -->
   </div>
   </div></div>

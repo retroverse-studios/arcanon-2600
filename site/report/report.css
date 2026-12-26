@@ -42,8 +42,9 @@ input:focus-visible, select:focus-visible, .btn:focus-visible, a:focus-visible {
   .keep { grid-template-columns:1fr 1fr; }
   .keep input { grid-column:1/-1; }
 }
+.full { margin:1.6rem 0 .5rem; }
 @media print {
-  .notice, .keep, #reader label, #shelf, #make { display:none; }
+  .notice, .full, .full + .small, .keep, #reader label, #shelf, #make { display:none; }
   .part img { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
   #parts, #parts[data-n="5"] { gap:5mm; }
 }

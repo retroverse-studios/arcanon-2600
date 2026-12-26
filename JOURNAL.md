@@ -86,3 +86,5 @@
 - The model had said the choice would sit "next to 22 or 78 cards" on the title screen. That choice is at the table. The reader is chosen on the title, with left and right.
 - Left and right also work when a reader has finished: another one takes the same cards. That was not asked for. It cost a few bytes and makes the three easy to compare.
 - The QR code had no digits to spare. A card's number stops at 155 and has three digits, so the first card has 200 more for the warm reader and 400 for the mysterious one. Links made before still work.
+
+**On to the big one (2026-12-26).** Michael wanted people to be able to stay with the Atari reading or take the same one to the full version. The reading page has a button for it now, See the full reading, and nothing has to be typed twice. The bigger ARCANON lays out the same cards, from its painted pack.

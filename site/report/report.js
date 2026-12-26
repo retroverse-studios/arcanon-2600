@@ -58,6 +58,7 @@ function draw() {
     d.append(a);
     $("reader").replaceChildren(d, i);
   }
+  $("big").href = "https://arcanon.retroverse.studio/app/#" + r.cards;
   $("answer").textContent = t.answer;
   $("answer").hidden = !t.answer;
 }

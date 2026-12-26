@@ -44,7 +44,7 @@ input:focus-visible, select:focus-visible, .btn:focus-visible, a:focus-visible {
 }
 .full { margin:1.6rem 0 .5rem; }
 @media print {
-  .notice, .full, .full + .small, .keep, #reader label, #shelf, #make { display:none; }
+  .notice, .full, .full + .small, #private, .keep, #reader label, #shelf, #make { display:none; }
   .part img { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
   #parts, #parts[data-n="5"] { gap:5mm; }
 }

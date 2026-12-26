@@ -58,6 +58,8 @@ function draw() {
     d.append(a);
     $("reader").replaceChildren(d, i);
   }
+  $("sharing").hidden = $("copying").hidden = false;
+  $("copied").textContent = "";
   $("big").href = "https://arcanon.retroverse.studio/app/#" + r.cards;
   $("answer").textContent = t.answer;
   $("answer").hidden = !t.answer;
@@ -162,3 +164,10 @@ addEventListener("hashchange", fromLink);
 addEventListener("popstate", fromLink);
 fromLink();
 stock();
+
+$("copy").addEventListener("click", () => {
+  const link = location.origin + location.pathname + new URL($("big").href).hash;
+  const say = (t) => { $("copied").textContent = t; };
+  if (!navigator.clipboard) return say("Copy the address at the top of the browser.");
+  navigator.clipboard.writeText(link).then(() => say("Copied."), () => say("Copy the address at the top of the browser."));
+});

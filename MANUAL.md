@@ -144,7 +144,9 @@ Choose SEND TO MY PHONE. The console works out a QR code and draws it. Point a p
 
 On the page you can write down what you asked, then save the reading or print it. Saved readings are listed there, to open again or delete. Save an archive makes one file of them all, to keep or to load into another browser.
 
-The code holds nothing but the web address, the spread, the cards and which reader you had. The cards come after a # in the link, and a browser does not send that part to the web site. Your question and your saved readings stay in the browser on that phone.
+The code holds nothing but the web address, the spread, the cards and which reader you had. The cards come after a # in the link, and a browser does not send that part to the web site. Your question and your saved readings stay in the browser on that phone. If you want to share it, send somebody the link. Whoever has it can see the cards in it.
+
+The page has a button, See the full reading, that opens the same reading in the bigger ARCANON. It goes there in the same private way.
 
 If the camera will not take it, stand back a little, and turn the brightness of the television down. Fire goes back to the reading.
 

@@ -8,7 +8,7 @@ A tarot toy for the Atari 2600. Think of a question, shuffle, and turn over a ca
 
 The shuffle is fair. The meaning belongs to the tradition, and there is no scientific evidence that tarot works. It is for fun, and nothing here predicts anything.
 
-**Status, 2026-12-25:** all 78 cards, or just the 22 famous ones, either way up, with five spreads, a choice of three readers to sum up the cards, and a QR code that sends a reading to a phone. There is a title screen, a box, labels, two posters and [a pack to print and cut out](https://arcanon-2600.retroverse.studio/#print). [`MANUAL.md`](MANUAL.md) is the manual, [to read or print](https://arcanon-2600.retroverse.studio/manual.html) on the site too.
+**Status, 2026-12-28:** all 78 cards, or just the 22 famous ones, either way up, with five spreads, a choice of three readers to sum up the cards, and a QR code that sends a reading to a phone. There is a title screen, a box, labels, two posters and [a pack to print and cut out](https://arcanon-2600.retroverse.studio/#print). [`MANUAL.md`](MANUAL.md) is the manual, [to read or print](https://arcanon-2600.retroverse.studio/manual.html) on the site too.
 
 ## To play
 
@@ -16,7 +16,7 @@ The shuffle is fair. The meaning belongs to the tradition, and there is no scien
 
 `stella -bs 3E downloads/arcanon.bin`. It is a 128K cartridge of type 3E. Some flash cartridges may stop at 64K. `downloads/arcanon-22-cards-64k.bin` is an earlier build for those, with the 22 famous cards and no title screen.
 
-- **Left and right** on the title screen choose the reader: cheeky, warm or mysterious. **Fire** leaves it.
+- **Left and right** on the title screen choose the reader: cheeky, warm or mysterious. **Down** shows how it works, on one page, and down again draws a QR code that opens the manual on a phone. **Fire** leaves it.
 - **Left and right** (or SELECT) choose a spread. **Up** plays with all 78 cards, and **down** with just the 22.
 - **Hold fire** (Space in Stella) and think of your question. Let go when you are ready.
 - **Left and right** choose a card for the place it asks for, and **fire** turns it over. Fire again reads it.

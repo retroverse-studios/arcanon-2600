@@ -18,7 +18,11 @@ $(GEN)/cards.inc: tools/data.py tools/font.py tools/cards.py tools/minors.py too
 	@mkdir -p $(GEN)
 	$(PY) tools/data.py $(GEN)
 
-$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/cards.inc
+$(GEN)/how_pic.inc: tools/how.py tools/font.py words/how.txt
+	@mkdir -p $(GEN)
+	$(PY) tools/how.py $@
+
+$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/cards.inc $(GEN)/how_pic.inc
 	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/$(NAME).lst -sbuild/$(NAME).sym
 	@size=$$(wc -c < $@); if [ $$size -ne 131072 ]; then echo "FAIL: ROM is $$size bytes, not 131072"; exit 1; fi
 
@@ -26,6 +30,7 @@ test: $(ROM)
 	$(PY) $(KIT)/tools/vendor.py --check .
 	$(CC) -O2 -o build/fair tests/fair.c
 	$(PY) tests/test_game.py
+	$(PY) tests/test_how.py
 	$(MAKE) test-report
 
 # The web page's readings, in site/report/, against the same Python. Needs Node.

@@ -80,7 +80,13 @@ TiInput lda icols               ; not while it is dark
 .gone   sta nextroom            ; 0: the table
 .out    rts
 
-.wait   lda joyNew
+.wait   lda joyNew              ; down: how it works
+        and #$20
+        beq .stay
+        lda #ROOM_HOW
+        sta nextroom
+        rts
+.stay   lda joyNew
         and #$C0
         beq .time
         ldx voice

@@ -27,6 +27,10 @@ SL_READER       = 48            ; room 5: the reader,
 SL_TELL         = 49            ; to 54: what the reader says, two slices for each of three readers
 RAM_CARD        = 1             ; the RAM bank a card is shown from,
 RAM_QR          = 2             ; and the QR code's
+SL_HOW          = 55            ; room 6: how it works, on one page
+ROOMTAB_SLICE   = SL_HOW        ; the kit's table of rooms is there too, because the fixed slice is full
+ROOM_HOW        = 6
+HOW_BACK        = 4             ; the title's room, where it goes back to
 
 KIT_SCANLINES   = 1             ; a picture that does not flicker
 KIT_NO_MULTIPLY = 1
@@ -91,6 +95,13 @@ ZPEND
         ECHO "slice 48, the reader:", [$F800 - *]d, "bytes free"
         include "reader_words.inc"
         ECHO "slice 54, the reader's words:", [$F800 - *]d, "bytes free"
+
+        org SL_HOW * $800
+        rorg $F000
+        include "how.inc"
+        ALIGN 256               ; the table in one page: a read across two takes a cycle more
+        include "cart_rooms.inc"
+        ECHO "slice 55, how it works:", [$F800 - *]d, "bytes free"
 
         SUBROUTINE              ; the kit's local labels start afresh
         include "kit_fixed.inc"

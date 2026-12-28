@@ -30,7 +30,8 @@ There will be a web version too. The cartridge comes first, because its limits d
 - SEND TO MY PHONE, at the end of a reading: a QR code to `arcanon-2600.retroverse.studio`, and a page there that shows the reading, takes the question, and saves, prints and archives it. The link is 16 digits: the spread, and three for each of five cards. It has room for all 78 cards, and the reader is in the first card's digits.
 - The same page takes cards from a real pack.
 - A box, labels, a poster of the 22 cards and one of all 78, and the pack itself to print and cut out, eight to a sheet.
-- The cartridge is 128K, with 8 of its 64 slices empty. A Harmony Encore holds 512K. Whether the other flash cartridges run a 3E game of 128K is still to be tested, so the last 64K build, with the 22 cards, is kept in `downloads/`.
+- A page about how it works, behind down on the title, the same in every Fortune Machine, with a QR code behind it for the manual (2026-12-28).
+- The cartridge is 128K, with 7 of its 64 slices empty. A Harmony Encore holds 512K. Whether the other flash cartridges run a 3E game of 128K is still to be tested, so the last 64K build, with the 22 cards, is kept in `downloads/`.
 
 ## Next, *proposed*
 

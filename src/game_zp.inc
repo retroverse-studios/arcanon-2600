@@ -69,7 +69,7 @@ ROOM2_END
 qec     ds 26                   ; the correction bytes; before that, the reading's digits
 qstep   ds 1                    ; what to do next
 qi      ds 1                    ; how far it has got
-qready  ds 1                    ; 1: there is a code to show
+qready  ds 1                    ; $80: there is a code to show
 qk      ds 1                    ; the byte of the message
 qb      ds 1                    ; and its bits, as they go
 qv      ds 9                    ; the nine bytes that change

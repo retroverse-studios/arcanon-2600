@@ -56,7 +56,7 @@ QrWork  tax
         lda qstep               ; the code is there from half way through a frame, never sooner
         cmp #QS_CODE
         bcc .m
-        lda #1
+        lda #$80
         sta qready
         bne .m
 .first  jsr Sound
@@ -396,10 +396,9 @@ QrByte  dec qhalf
         SUBROUTINE
 QrKernel
         lda nextroom            ; on the way out, the variables are another room's
-        bpl .none
-        lda qready
-        bne .q
-.none   jmp AsKernel            ; nothing yet: the kit's picture, which is empty
+        and qready              ; $80 when there is a code. This has to be quick: the picture is a few cycles away
+        bmi .q
+        jmp AsKernel            ; nothing yet: the kit's picture, which is empty
 .q      jmp QrShow
 
 ; Copied to $F100 of the RAM and run there: nothing in it names a place of its own.

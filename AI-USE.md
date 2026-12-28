@@ -1,6 +1,6 @@
 # How AI was used
 
-ARCANON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-25: the cards, the title screen, the spreads, the readings, the QR code, the web page and the manual.
+ARCANON is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2026-12-28: the cards, the title screen, a page about how it works, the spreads, the readings, the QR code, the web page and the manual.
 
 ## What generative AI models did
 
@@ -17,7 +17,7 @@ ARCANON is made with the help of generative AI models. This page says what they 
 
 ## What I did
 
-I asked for a tarot cartridge to go with NUMERON and ASTRON, and for a better name than "tarot". I agreed to ARCANON, asked for the disclaimer, and asked for earlier programs to be credited. I approved the look of the first three cards. I asked for the player to think of a question and draw three to five cards to answer it, and for different layouts. I asked for a spread of past, present and future, and for the whole thing to feel like a visit to a reader. I asked whether the reader could be warmer or more mysterious, as a setting. I asked for a title screen, and for a choice of the 22 famous cards or all 78. I asked for a QR code at the end of a reading, as NUMERON and ASTRON have. I asked for a box, a label, a poster of the cards, and a pack to print and cut out. I asked for the web page to tell some of the history and to explain the major and minor arcana.
+I asked for a tarot cartridge to go with NUMERON and ASTRON, and for a better name than "tarot". I agreed to ARCANON, asked for the disclaimer, and asked for earlier programs to be credited. I approved the look of the first three cards. I asked for the player to think of a question and draw three to five cards to answer it, and for different layouts. I asked for a spread of past, present and future, and for the whole thing to feel like a visit to a reader. I asked whether the reader could be warmer or more mysterious, as a setting. I asked for a title screen, and for a choice of the 22 famous cards or all 78. I asked for a QR code at the end of a reading, as NUMERON and ASTRON have. I asked for a box, a label, a poster of the cards, and a pack to print and cut out. I asked for the web page to tell some of the history and to explain the major and minor arcana. I asked for a page about how it works in every Fortune Machine, the same in each, with a colour for each part, and for a code there that opens the manual on a phone.
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
@@ -37,6 +37,7 @@ I have followed the Atari 2600 scene for years and I am not an expert on this ma
 - `make test` runs the cartridge in a model of the console's processor and plays it with the joystick. It turns over all 78 cards, both ways up, in every place of the five-card spread, and compares every dot, colour and word with the drawings and the readings. It plays the other spreads through too, and compares the reader's last words with a Python version for 560 sets of cards, with every line of all three readers among them. A copy of the shuffle in C deals 120 million hands, to check that every card is as likely in every place and beside every other, and 6,000 of the cartridge's own hands are compared with it. It compares the title screen with its drawing as it moves. It makes the QR code for readings of any cards and compares every square with a Python version, which is compared with a well-known QR library. It presses buttons at random, and checks that every frame is 262 lines.
 - It also compares the web page's words with the cartridge's on 2,000 readings, and tries the shelf that saves them.
 - The Mac's own QR reader read the code from an emulator's screen for four of the five spreads.
+- `tests/test_how.py` goes to the page about how it works and back 18 times, and compares it with its words, dot by dot and colour by colour. It compares the code for the manual square by square, and a program that reads QR codes reads it.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/arcanon-2600/issues) or send a pull request.
 

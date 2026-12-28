@@ -22,6 +22,13 @@ Plug a joystick into the left port and turn the console on. Left and right choos
 
 The table starts with the 22. The bottom line takes turns to say how to shuffle and which cards you have.
 
+**In a hurry?** Push down on the title screen. One page says what you do, what the cartridge does with it, and what the answer is for. Push down again and it draws a QR code. Point a phone at it, and this manual opens there. Fire goes back.
+
+<div class="pair">
+<img src="site/img/m-how.png" alt="WHAT YOU DO in yellow, WHAT IT DOES in blue and WHAT IT IS FOR in green, with two lines under each">
+<img src="site/img/m-manual.png" alt="A QR code in dark blue on white, filling the screen">
+</div>
+
 ## The five spreads
 
 A spread is a set of places on the table. Each place asks something different.
@@ -156,6 +163,7 @@ If the camera will not take it, stand back a little, and turn the brightness of 
 | --- | --- |
 | Left, right | Chooses the reader on the title screen, then a spread, then a card. When the reader has finished, asks another |
 | Up, down | Chooses the pack, and later a line of the reading |
+| Down, on the title | Shows how it works, on one page. Down again: a code that opens this manual on a phone |
 | Fire | Goes on |
 | Fire held, at the table | Shuffles |
 | RESET | Back to the table, ready to shuffle |

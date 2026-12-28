@@ -90,15 +90,14 @@ Rand    ldy #8
 ; so nothing flickers. An HMOVE at the start of the bottom line moves the
 ; players 8 dots right, and one at its very end, cycle 73, moves them back.
         SUBROUTINE
+        IF (<*) > $8E           ; the loop must not cross a page
+            ALIGN 256
+        ENDIF
 AsKernel
         lda #RAM_PIC
         sta $3E
         ldy #79
-        IF (<*) > $94           ; the loop must not cross a page
-            jmp .go
-            ALIGN 256
-        ENDIF
-.go     sta WSYNC
+        sta WSYNC
 AsS     ldx ZoneOf,y            ; 4
         lda zc,x                ; 8
         sta COLUP0              ; 11

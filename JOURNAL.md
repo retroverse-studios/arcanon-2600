@@ -92,3 +92,9 @@
 **Privacy first (2026-12-27).** Michael asked for this to be said clearly: private, and share it if you want to. The reading page, the front page and the manual now say that no server gets the reading, and why. The reading page has a button to copy the link.
 
 **2026-12-27: the lettering.** The pages fetched their lettering from Google, which could see that somebody was visiting, though not the reading. It is kept on this site now.
+
+**How it works, 2026-12-28.** Michael asked for a short page on how it works in every Fortune Machine, all alike, with a colour for each part. ESPERON had it first. Down on the title opens it: what you do in yellow, what it does in blue, what it is for in green.
+
+- The cartridge only ever said which button to press. It never said what the machine was doing, or what to do with the answer.
+- The part of the cartridge that is always in reach was full to the last byte, and a new page needs seven more there. The kit's table of rooms moved out to the new page's own slice, which left 42 bytes free. Fetching from there takes a few cycles more, and that made the blank picture before the QR code start one line late, for as long as the console was working the code out. A test with buttons pressed at random found it. A jump that did nothing useful is gone, and the picture starts on time again.
+- **The manual, on your phone.** Michael asked if the page could have a code for the manual, for somebody at an emulator with a phone beside them. Down again draws it. The address never changes, so the finished squares are in the cartridge and the console works nothing out.

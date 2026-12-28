@@ -107,7 +107,7 @@ LsCols  ldx #Z_SAY-1
         sta bi                  ; whose zone
         ldy spread
         cmp SpreadN,y
-        lda #$1E                ; the answer
+        lda #$CE                ; the answer
         bcs .put
         txa
         and #2
@@ -126,12 +126,12 @@ LsCols  ldx #Z_SAY-1
         lda lsel
         sec
         sbc SpreadN,y
-        ldx #$78
+        ldx #$08                ; the one you are on is yellow
         stx zc+Z_SAY
         stx zc+Z_SAY+1
         bcc .rts
         tax                     ; 0 or 1
-        lda #$0E
+        lda #$1C
         sta zc+Z_SAY,x
 .rts    rts
 .hue    .byte $76, $8A, $2C, $0E ; the place, the card, and both when chosen

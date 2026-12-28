@@ -14,7 +14,7 @@ all: $(ROM)
 $(GEN)/font.inc: tools/font.py $(KIT)/tools/make_font.py
 	@mkdir -p $(GEN)
 	$(PY) tools/font.py $@
-$(GEN)/cards.inc: tools/data.py tools/font.py tools/cards.py tools/minors.py tools/pack.py tools/readings.py tools/minor_words.py tools/past_words.py tools/reader.py tools/reader_voices.py tools/title.py tools/qr.py
+$(GEN)/cards.inc: tools/data.py tools/font.py tools/cards.py tools/minors.py tools/pack.py tools/readings.py tools/minor_words.py tools/past_words.py tools/reader.py tools/reader_voices.py tools/title.py tools/qr.py tools/ink.py
 	@mkdir -p $(GEN)
 	$(PY) tools/data.py $(GEN)
 
@@ -31,6 +31,7 @@ test: $(ROM)
 	$(CC) -O2 -o build/fair tests/fair.c
 	$(PY) tests/test_game.py
 	$(PY) tests/test_how.py
+	$(PY) tests/test_ink.py
 	$(MAKE) test-report
 
 # The web page's readings, in site/report/, against the same Python. Needs Node.

@@ -22,6 +22,8 @@ Plug a joystick into the left port and turn the console on. Left and right choos
 
 The table starts with the 22. The bottom line takes turns to say how to shuffle and which cards you have.
 
+**The colours of the words.** White tells you something. Yellow is something to do with the stick or fire. In a list, the line you are on is yellow and the others are grey. What the cards and the reader say has colours of its own.
+
 **In a hurry?** Push down on the title screen. One page says what you do, what the cartridge does with it, and what the answer is for. Push down again and it draws a QR code. Point a phone at it, and this manual opens there. Fire goes back.
 
 <div class="pair">

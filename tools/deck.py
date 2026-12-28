@@ -32,7 +32,7 @@ from font import G, cells
 from site_art import picture
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 SITE = "arcanon-2600.retroverse.studio"
 NIGHT, GOLD, PAPER, SOFT = "#170a2b", "#f4cf5c", "#fbf3e4", "#cdbbe4"
 SHEETS = {"a4": (297, 210, 70, 100), "letter": (279.4, 215.9, 66, 94.3)}      # across, down, and a card

@@ -192,7 +192,12 @@ TiColours
 .put    sta zc,x
         dex
         bpl .z
-        rts
+        lda zc+Z_SAY            ; the upper line, once it is lit: white, or yellow for what the stick does
+        beq .out
+        ldx isay
+        lda TiInk,x
+        sta zc+Z_SAY
+.out    rts
 
 ; ---------------------------------------------------------------- drawing
         SUBROUTINE

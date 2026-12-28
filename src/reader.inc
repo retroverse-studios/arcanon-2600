@@ -305,6 +305,6 @@ RdFrom  .byte 0, 1, 1, 2, 2, 5, 3, 4, 4, 5, 5
 RdAdd   .byte 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 2
 RdBit   .byte 1, 2, 4, 8, 16, 32, 64, 128
 ; By zone, three rows each: hello, the remarks, the adding up, the card and its words.
-RdHue   .byte $0E,$0E,0, $2C,$2C,$2A,$2A,0, $5C,$5C,$5A,$5A,0, $88,$88, $1E,$1E, $1A,$1A,$1A,$1A, $76, $78
+RdHue   .byte $0E,$0E,0, $2C,$2C,$2A,$2A,0, $5C,$5C,$5A,$5A,0, $88,$88, $CE,$CE, $CA,$CA,$CA,$CA, $1C, $1C
 RdLineLo LINES 80, $F000, 24, <
 RdLineHi LINES 80, $F000, 24, >

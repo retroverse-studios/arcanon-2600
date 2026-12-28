@@ -444,9 +444,11 @@ TaCols  lda tcols
         sta zc,x
         dex
         bpl .a
-        lda #$0E
+        ldx say                 ; white, or yellow for what the stick and fire do
+        lda TabInk,x
         sta zc+Z_SAY
-        lda #$2C
+        ldx say+1
+        lda TabInk,x
         sta zc+Z_SAY+1
         lda state
         cmp #1

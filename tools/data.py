@@ -6,6 +6,7 @@ import os, sys
 
 import cards, pack, qr, reader, readings as R, title
 from font import cells
+from ink import ink
 
 # The table's own lines. The spreads come first, then these, then a line for each place.
 TABLE = {"SAY_HOLD": "HOLD FIRE TO SHUFFLE", "SAY_THINK": "THINK OF YOUR QUESTION", "SAY_ASK": "ASK A YES OR NO QUESTION",
@@ -152,11 +153,12 @@ def main(out):
         f.write("TiPic\n" + "".join(bytes_(column(shown[0], n)) for n in range(12)))
         f.write("TiEyes\n" + "".join(bytes_(cut(g, title.EYE_COL + c, title.EYE_ROW, title.EYE_ROWS)) for g in shown for c in (0, 1)))
         f.write("TiTails\n" + "".join(bytes_(cut(g, title.TAIL_COL, title.TAIL_ROW, title.TAIL_ROWS)) for g in tails))
+        f.write("TiInk\n" + bytes_([ink(t) for t in title.SAY + [title.FIRE] + title.READERS]))
         f.write("TiWords\n" + "".join(say(t) for t in title.SAY + [title.FIRE] + title.READERS))
     lines = [s for s, _ in R.SPREADS] + list(TABLE.values()) + [R.PLACES[p][0] for p in R.PLACE]
     with open(os.path.join(out, "table_words.inc"), "w") as f:
         f.write(head + "".join(f"{name} = {len(R.SPREADS) + n}\n" for n, name in enumerate(TABLE)))
-        f.write(f"SAY_PICK = {len(R.SPREADS) + len(TABLE)}\nSAYS = {len(lines)}\nTabSay\n" + "".join(say(t) for t in lines))
+        f.write(f"SAY_PICK = {len(R.SPREADS) + len(TABLE)}\nSAYS = {len(lines)}\nTabInk\n" + bytes_([ink(t) for t in lines]) + "TabSay\n" + "".join(say(t) for t in lines))
 
 
 if __name__ == "__main__":

@@ -212,7 +212,7 @@ def list_page(g, spread, took, rng, say, again, voice):
         g.press(fire=True)
         g.until(there)
         say("back to the same line", g.z("lsel") == n)
-    lit = lambda: [g.z("zc", z) == 0x0E for z in (21, 22)]
+    lit = lambda: [g.z("zc", z) == 0x1C for z in (21, 22)]
     way = rng.choice("UD")
     while g.z("lsel") != len(took):
         g.press(way)
@@ -444,7 +444,7 @@ def opening(part):
     if not part:
         out.append((not bad and len(seen) >= 6 and {e for e, _ in seen} == set(range(4)), f"the title is its drawing, {len(seen)} ways {bad[:3]}"))
         out.append((sorted(set(words)) == sorted(title.SAY), f"and says {words}"))
-        out.append(([g.z("zc", i) for i in range(23)] == title.HUE, "in its own colours"))
+        out.append(([g.z("zc", i) for i in range(23) if i != 21] == title.HUE[:21] + title.HUE[22:], "in its own colours"))
     at, ok = 0, True
     for way in "RRRLLRR"[part:]:                        # left and right: who reads
         g.press(way)

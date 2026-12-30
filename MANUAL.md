@@ -2,7 +2,7 @@
 
 A tarot toy for the Atari 2600. Think of a question, hold the button while the cards shuffle, and turn over a card for each place on the table. This manual is for the 128K cartridge, with all 78 cards.
 
-The shuffle is fair. The meanings come from an old tradition, with some jokes added, and there is no scientific evidence that tarot works. Nothing here predicts anything. Please do not choose a house, a doctor or a spouse with it.
+**It is for fun.** The shuffle is fair. The meanings come from an old tradition, with some jokes added, and there is no scientific evidence that tarot works. Nothing here predicts anything. Please do not choose a house, a doctor or a spouse with it.
 
 ## Take a seat
 

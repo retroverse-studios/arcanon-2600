@@ -104,3 +104,5 @@
 - This one was nearly right already, with white over gold, and the others follow it. Its choices were white and are yellow now. The card that everything adds up to was the same yellow as the buttons under it, so it is green.
 
 **2026-12-30, for fun.** Michael wanted to be sure that people know these are for fun. The manual and the web pages said so, and the cartridge did not. He asked for it to be done the same way in all seven. Under WHAT IT IS FOR, the page behind DOWN said "READ A CARD BY ITS PLACE. WHAT COMES TO MIND?" It starts with FUN. IT IS NOT SCIENCE. now. The web page has a part called "What this is", in the same words as the others, where it had one line at the foot.
+
+**A link to the book, 2026-12-31.** Michael asked whether the books for beginners were with the cartridges, the bigger web versions, or both. This one was only with the bigger ARCANON, so the cartridge's page links to it now.

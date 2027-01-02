@@ -30,7 +30,7 @@ import cards
 from site_art import picture
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ART = os.path.join(ROOT, "art", "box.png")
+ART = os.path.join(ROOT, "art", "fool.png")
 SHOTS = os.path.join(ROOT, "site", "img")
 DPI = 300
 W, H = 1500, 2000
@@ -41,7 +41,8 @@ TTC = "/System/Library/Fonts/Supplemental/Futura.ttc"
 TITLE = "ARCANON"
 KIND = "A TAROT TOY  ·  FOR ONE PERSON AND A QUESTION"
 TAG = "Think of a question. Turn over a card."
-FOCUS = 0.47        # how far down the painting each window is centred
+ACROSS = 0.346      # how far across the painting each window is centred: the dog, the Fool and the sun are all in it
+TRIM = 10           # rough edges, as the web page trims them
 _faces = {}
 
 
@@ -70,13 +71,14 @@ def fit(d, text, start, width, *want):
     return font(size, *want)
 
 
-def window(w, h, focus=FOCUS):
+def window(w, h):
     """The painting cut to w by h."""
     art = Image.open(ART).convert("RGB")
+    art = art.crop((TRIM, TRIM, art.width - TRIM, art.height - TRIM))
     s = max(w / art.width, h / art.height)
     art = art.resize((round(art.width * s), round(art.height * s)), Image.LANCZOS)
-    cx = art.width // 2
-    cy = min(art.height - h // 2, max(h // 2, int(art.height * focus)))
+    cx = min(art.width - w // 2, max(w // 2, round(art.width * ACROSS)))
+    cy = art.height // 2
     return art.crop((cx - w // 2, cy - h // 2, cx - w // 2 + w, cy - h // 2 + h))
 
 

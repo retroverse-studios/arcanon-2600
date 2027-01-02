@@ -106,3 +106,5 @@
 **2026-12-30, for fun.** Michael wanted to be sure that people know these are for fun. The manual and the web pages said so, and the cartridge did not. He asked for it to be done the same way in all seven. Under WHAT IT IS FOR, the page behind DOWN said "READ A CARD BY ITS PLACE. WHAT COMES TO MIND?" It starts with FUN. IT IS NOT SCIENCE. now. The web page has a part called "What this is", in the same words as the others, where it had one line at the foot.
 
 **A link to the book, 2026-12-31.** Michael asked whether the books for beginners were with the cartridges, the bigger web versions, or both. This one was only with the bigger ARCANON, so the cartridge's page links to it now.
+
+**The same Fool, 2027-01-02.** The box had one painting and the web page another. Michael liked the one on the page better, and asked if they could match. The left half of it is nearly the shape of the box, with the Fool, the dog and the sun all in it, so it is on the box and the labels now.

@@ -8,7 +8,7 @@ ARCANON is made with the help of generative AI models. This page says what they 
 - **The code.** Wrote the program and the display that draws a card.
 - **The spreads.** Chose the places in each, the way yes or no is answered, how the reader sums up a table, and what the three readers are like.
 - **The code for a phone.** Fitted ASTRON's routine that makes a QR code on the console to this cartridge, and wrote the web page that shows, saves and prints a reading.
-- **The pictures.** Drew the 78 cards, the title screen and the name, as shapes and dots in a Python program. An image model painted the Fool at the top of the web page and the one on the box: [`art/README.md`](art/README.md) has the words it was given.
+- **The pictures.** Drew the 78 cards, the title screen and the name, as shapes and dots in a Python program. An image model painted the Fool at the top of the web page and on the box: [`art/README.md`](art/README.md) has the words it was given.
 - **The things to print.** Laid out the box, the labels, the posters and the pack of cards, with two programs.
 - **The words.** Wrote the 780 readings, what each of the three readers says at the end, the web page, with its short history of tarot, and the documents here.
 - **The manual.** Wrote it, and looked up its history in the sources it lists. Its pictures are the cartridge's own screens.
